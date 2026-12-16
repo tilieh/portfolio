@@ -395,8 +395,59 @@
     .trabalho[hidden] { display: none; }
     .trabalho.entrando { animation: surgir 0.5s ease both; }
     @keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    .trabalho .foto { aspect-ratio: 4 / 5; transition: transform 0.5s cubic-bezier(.2, .7, .2, 1); }
-    .trabalho:hover .foto { transform: scale(1.02); }
+    .video-btn {
+      display: block; width: 100%; padding: 0; border: 0;
+      background: var(--tinta); cursor: pointer;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--raio); overflow: hidden;
+      position: relative;
+      box-shadow: var(--sombra-leve);
+      transition: transform 0.5s cubic-bezier(.2, .7, .2, 1), box-shadow 0.5s;
+    }
+    .video-btn:hover { transform: translateY(-4px); box-shadow: var(--sombra); }
+    .video-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+    .video-btn:hover img { transform: scale(1.04); }
+    .video-btn::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 55%, rgba(20, 17, 13, 0.45));
+      pointer-events: none;
+    }
+    .video-btn .play {
+      position: absolute; left: 50%; top: 50%;
+      width: 58px; height: 58px;
+      transform: translate(-50%, -50%);
+    }
+    .video-btn:hover .play { transform: translate(-50%, -50%) scale(1.1); }
+    .video-btn .play::before { border-width: 9px 0 9px 15px; margin-left: 4px; }
+    .mais-caixa { text-align: center; margin-top: 44px; }
+
+    /* Janela do player de vídeo */
+    .player {
+      border: 0; padding: 0; background: transparent;
+      max-width: 100vw; max-height: 100vh; overflow: visible;
+    }
+    .player::backdrop { background: rgba(20, 17, 13, 0.88); }
+    .player-caixa {
+      height: min(84vh, 820px); aspect-ratio: 9 / 16;
+      max-width: 92vw;
+      border-radius: var(--raio); overflow: hidden; background: #000;
+    }
+    .player.horizontal .player-caixa { height: auto; width: min(92vw, 1100px); aspect-ratio: 16 / 9; }
+    .player-caixa iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .player-barra {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      color: var(--creme); margin-bottom: 12px;
+    }
+    .player-barra strong { font-family: var(--serifada); font-weight: 400; font-size: 1.3rem; }
+    .player-barra a { color: var(--creme); font-size: 0.85rem; }
+    .player-fechar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(243, 238, 233, 0.5); background: transparent;
+      color: var(--creme); font-size: 1.4rem; line-height: 1; cursor: pointer;
+    }
+    .player-fechar:hover { background: var(--creme); color: var(--tinta); }
+    .player :focus-visible { outline-color: var(--creme); }
+
     .trabalho .etiqueta {
       position: absolute; top: 14px; left: 14px; z-index: 1;
       background: var(--papel); color: var(--tinta);
@@ -628,7 +679,7 @@
       <ul class="menu" id="menu">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#destaques">Destaques</a></li>
-        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#trabalhos">Mural</a></li>
         <li><a href="#servicos">Serviços</a></li>
         <li><a href="#numeros">Números</a></li>
         <li><a href="#contato" class="menu-cta">Contato</a></li>
@@ -693,15 +744,28 @@
     <section class="secao" id="trabalhos" aria-labelledby="trabalhos-titulo">
       <div class="container">
         <div class="cabeca-secao">
-          <p class="rotulo reveal">Trabalhos</p>
+          <p class="rotulo reveal">Mural</p>
           <h2 class="titulo-secao reveal" id="trabalhos-titulo"></h2>
           <p class="intro-secao reveal" id="trabalhos-intro"></p>
         </div>
         <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
         <p class="sr-only" id="filtro-aviso" aria-live="polite"></p>
         <ul class="galeria" id="galeria"></ul>
+        <div class="mais-caixa">
+          <button type="button" class="btn btn-vazado" id="mostrar-mais" hidden>Mostrar mais vídeos</button>
+        </div>
       </div>
     </section>
+
+    <!-- Janela que abre o vídeo do mural -->
+    <dialog class="player" id="player" aria-labelledby="player-titulo">
+      <div class="player-barra">
+        <strong id="player-titulo"></strong>
+        <span><a id="player-link" href="#" target="_blank" rel="noopener">Abrir no YouTube</a></span>
+        <button type="button" class="player-fechar" id="player-fechar" aria-label="Fechar vídeo">×</button>
+      </div>
+      <div class="player-caixa" id="player-caixa"></div>
+    </dialog>
 
     <!-- 5. COMO EU TE AJUDO -->
     <section class="secao servicos" id="servicos" aria-labelledby="servicos-titulo">
@@ -820,7 +884,7 @@
       capa: {
         frase: "Vídeos que parecem conversa de amiga e vendem como anúncio. Crio conteúdo autêntico para a sua marca ser vista, lembrada e escolhida.",
         selo: "Agenda aberta para novas campanhas",
-        foto: { imagem: "", gradiente: "pordosol", alt: "Retrato de Tilieh Arnoni sorrindo com um produto na mão" },
+        foto: { imagem: "fotos/capa.jpg", gradiente: "pordosol", alt: "Retrato de Tilieh Arnoni de blusa azul-marinho e colar de pérolas, com a mão no queixo" },
         numeros: [
           { valor: "+150", rotulo: "vídeos entregues" },
           { valor: "+40",  rotulo: "marcas atendidas" },
@@ -893,23 +957,110 @@
         ]
       },
 
-      // EDITE AQUI: galeria de trabalhos por nicho.
-      // "nichos" são os botões de filtro. Cada trabalho precisa ter um "nicho" igual a um deles.
+      // EDITE AQUI: mural de vídeos por nicho.
+      // "nichos" são os botões de filtro, na ordem em que aparecem.
+      // Cada vídeo tem: a marca, o nicho (igual a um dos botões) e o link do YouTube.
+      // "sub" é opcional e cria um subnicho: o vídeo aparece no nicho e também no filtro do subnicho
+      //   (o subnicho precisa estar na lista "nichos" para virar botão).
+      // Para vídeo deitado (não Shorts), acrescente: formato: "horizontal".
+      // "porPagina" é quantos vídeos aparecem antes do botão "Mostrar mais vídeos".
       trabalhos: {
-        titulo: "Trabalhos por *nicho*",
-        intro: "Do skincare ao treino em casa, adapto linguagem, ritmo e estética para o público de cada marca.",
-        nichos: ["Beleza", "Casa", "Comida", "Moda", "Fitness"],
+        titulo: "Mural de *trabalhos*",
+        intro: "Mais de 70 vídeos para marcas de tecnologia, beleza, moda, saúde, gastronomia e muito mais. Escolha um nicho e dê o play.",
+        porPagina: 12,
+        nichos: ["Tecnologia", "Beleza", "Haircare", "Moda", "Saúde", "Experiências", "Gastronomia e bebidas", "Eletrônicos", "Pet", "YouTube"],
         itens: [
-          { nicho: "Beleza",  titulo: "Sérum de vitamina C: antes e depois", descricao: "Vídeo UGC para anúncio",       gradiente: "laranja",  imagem: "", alt: "Frasco de sérum sobre a pia do banheiro" },
-          { nicho: "Beleza",  titulo: "Maquiagem pronta em cinco minutos",   descricao: "Tutorial para reels",          gradiente: "pordosol", imagem: "", alt: "Tilieh aplicando maquiagem em frente ao espelho" },
-          { nicho: "Casa",    titulo: "Organização da despensa",             descricao: "Antes e depois com potes",     gradiente: "areia",    imagem: "", alt: "Despensa organizada com potes de vidro" },
-          { nicho: "Casa",    titulo: "Tour pelo cantinho do café",          descricao: "Publicação no perfil",         gradiente: "nevoa",    imagem: "", alt: "Cantinho do café decorado" },
-          { nicho: "Comida",  titulo: "Receita de 15 minutos",               descricao: "Vídeo UGC com receita",        gradiente: "laranja",  imagem: "", alt: "Prato de massa sendo finalizado" },
-          { nicho: "Comida",  titulo: "Prova às cegas de granola",           descricao: "Corte para anúncio",           gradiente: "areia",    imagem: "", alt: "Tigela de granola com frutas" },
-          { nicho: "Moda",    titulo: "Provador: jeans para todos os corpos", descricao: "Série de três vídeos",        gradiente: "royal",    imagem: "", alt: "Tilieh experimentando calças jeans no provador" },
-          { nicho: "Moda",    titulo: "Três looks com a mesma bolsa",        descricao: "Fotos de produto e reels",     gradiente: "noite",    imagem: "", alt: "Bolsa combinada com três roupas diferentes" },
-          { nicho: "Fitness", titulo: "Treino em casa com elástico",         descricao: "Vídeo UGC para anúncio",       gradiente: "royal",    imagem: "", alt: "Tilieh treinando com elástico na sala" },
-          { nicho: "Fitness", titulo: "Minha garrafinha de todo dia",        descricao: "Unboxing e rotina",            gradiente: "nevoa",    imagem: "", alt: "Garrafa térmica sobre a mesa ao lado de um tapete de yoga" }
+          // Tecnologia
+          { marca: "OLX",                 nicho: "Tecnologia", youtube: "https://youtube.com/shorts/LI9ABCzBU3I" },
+          { marca: "Zap",                 nicho: "Tecnologia", youtube: "https://youtube.com/shorts/hQiPDLo4YF8" },
+          { marca: "Seu Influencer",      nicho: "Tecnologia", youtube: "https://youtube.com/shorts/aXE4-P1ciNU" },
+          { marca: "VB Camisetas",        nicho: "Tecnologia", youtube: "https://youtube.com/shorts/PW5L-0saqAA" },
+          { marca: "Código Cupons",       nicho: "Tecnologia", youtube: "https://youtube.com/shorts/NOtYoBO-NFM" },
+          { marca: "Lexo ADV",            nicho: "Tecnologia", youtube: "https://youtube.com/shorts/eXrrLcv8pSI" },
+          { marca: "Aliança Divergente",  nicho: "Tecnologia", youtube: "https://youtube.com/shorts/4FAPYCjQH8U" },
+          { marca: "Albert",              nicho: "Tecnologia", youtube: "https://youtube.com/shorts/7pfRWMaNrPw" },
+          { marca: "Dona",                nicho: "Tecnologia", youtube: "https://youtube.com/shorts/K2lNdkk8KF8" },
+          { marca: "Praia Bingo",         nicho: "Tecnologia", youtube: "https://youtube.com/shorts/vt0TsfIKBN8" },
+          { marca: "Koin",                nicho: "Tecnologia", youtube: "https://youtube.com/shorts/5iy6r0fG4mg" },
+          { marca: "HostGator",           nicho: "Tecnologia", youtube: "https://youtube.com/shorts/mYpo5z88VS4" },
+          { marca: "HostGator",           nicho: "Tecnologia", youtube: "https://youtube.com/shorts/ySas_QuYVSY" },
+          { marca: "Lobão das Promoções", nicho: "Tecnologia", youtube: "https://youtube.com/shorts/JOoHHLEFdzc" },
+          { marca: "VB Camisetas",        nicho: "Tecnologia", youtube: "https://youtube.com/shorts/XC1ew0aP17I" },
+          { marca: "Sumna",               nicho: "Tecnologia", youtube: "https://youtube.com/shorts/rMgzuBr4Vlc" },
+          { marca: "Bora",                nicho: "Tecnologia", youtube: "https://youtube.com/shorts/m96mn2-VLyQ" },
+
+          // Saúde
+          { marca: "Every Fucking Day",   nicho: "Saúde", youtube: "https://youtube.com/shorts/cgilaVFie7o" },
+          { marca: "Fly Pro",             nicho: "Saúde", youtube: "https://youtube.com/shorts/Z4tBYIu87VM" },
+          { marca: "Glyze",               nicho: "Saúde", youtube: "https://youtube.com/shorts/rfG3SNruHaA" },
+          { marca: "Apis Brasil",         nicho: "Saúde", youtube: "https://youtube.com/shorts/HtSNXdnUefY" },
+          { marca: "+ Life",              nicho: "Saúde", youtube: "https://youtube.com/shorts/RqTmUCM_s98" },
+          { marca: "Apis Brasil",         nicho: "Saúde", youtube: "https://youtube.com/shorts/4UWQ1EYBY0Q" },
+
+          // Beleza
+          { marca: "Blu",                 nicho: "Beleza", youtube: "https://youtube.com/shorts/FMdeOyE7UTU" },
+          { marca: "Amobeleza",           nicho: "Beleza", youtube: "https://youtube.com/shorts/d8elue1KYKk" },
+          { marca: "Rituária",            nicho: "Beleza", youtube: "https://youtube.com/shorts/eKGtKDY_gk8" },
+          { marca: "Blu",                 nicho: "Beleza", youtube: "https://youtube.com/shorts/TNiqrP5aNJs" },
+          { marca: "Rainha Nativa",       nicho: "Beleza", youtube: "https://youtube.com/shorts/ZLQN5JxQkpo" },
+          { marca: "Rainha Nativa",       nicho: "Beleza", youtube: "https://youtube.com/shorts/XQRd1uruBD0" },
+          { marca: "Musquée",             nicho: "Beleza", youtube: "https://youtube.com/shorts/b09o6cZbi9A" },
+          { marca: "Maxfem",              nicho: "Beleza", youtube: "https://youtube.com/shorts/Hbhk7GWkzb4" },
+          { marca: "Skin Beauty",         nicho: "Beleza", youtube: "https://youtube.com/shorts/nf-ijwnog6I" },
+          { marca: "Rainha Nativa",       nicho: "Beleza", youtube: "https://youtube.com/shorts/8pdETGqz3Zk" },
+
+          // Haircare (dentro de Beleza)
+          { marca: "Apis Brasil",         nicho: "Beleza", sub: "Haircare", youtube: "https://youtube.com/shorts/OVV1qksXXZg" },
+          { marca: "Blu",                 nicho: "Beleza", sub: "Haircare", youtube: "https://youtube.com/shorts/l7jdEnDzZQs" },
+          { marca: "Ilike",               nicho: "Beleza", sub: "Haircare", youtube: "https://youtube.com/shorts/8Hk6R78ddsA" },
+          { marca: "Ilike",               nicho: "Beleza", sub: "Haircare", youtube: "https://youtube.com/shorts/xR-zSg08flQ" },
+
+          // Eletrônicos
+          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/OLgBqc5bs2Q" },
+          { marca: "Top Viagens",        nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/z-Z0qdbR_6k" },
+          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/gVd-LBJnJZo" },
+          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/TzIId7lvfpA" },
+          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/W9S-61xAmew" },
+
+          // Experiências
+          { marca: "Rústico e Acústico",  nicho: "Experiências", youtube: "https://youtube.com/shorts/cJtkBQruEeU" },
+          { marca: "Teiu",                nicho: "Experiências", youtube: "https://youtube.com/shorts/4H7mBnNWPsA" },
+          { marca: "Casa Feliz",          nicho: "Experiências", youtube: "https://youtube.com/shorts/y-t7v1AU9RU" },
+          { marca: "Embaúba",             nicho: "Experiências", youtube: "https://youtube.com/shorts/p4gYUJgWkO8" },
+          { marca: "Divino Fogão",        nicho: "Experiências", youtube: "https://youtube.com/shorts/OF8oe3p2bDU" },
+          { marca: "New Mar",             nicho: "Experiências", youtube: "https://youtube.com/shorts/SVhKH7iKLGA" },
+          { marca: "Face e Formas",       nicho: "Experiências", youtube: "https://youtube.com/shorts/RrZv2yK5sVs" },
+          { marca: "Casa Feliz",          nicho: "Experiências", youtube: "https://youtube.com/shorts/drNB191qKS0" },
+
+          // Gastronomia e bebidas
+          { marca: "Ubafit",              nicho: "Gastronomia e bebidas", youtube: "https://youtube.com/shorts/xAYpIUCOazQ" },
+          { marca: "Brussels",            nicho: "Gastronomia e bebidas", youtube: "https://youtube.com/shorts/6hwoMG-ehpk" },
+          { marca: "Ubamate",             nicho: "Gastronomia e bebidas", youtube: "https://youtube.com/shorts/6EAcxtysTds" },
+          { marca: "Ubamate",             nicho: "Gastronomia e bebidas", youtube: "https://youtube.com/shorts/zW2n9r1q-r0" },
+          { marca: "Ubamate",             nicho: "Gastronomia e bebidas", youtube: "https://youtube.com/shorts/mSmuToh4Nuw" },
+
+          // Moda
+          { marca: "La Princesa",         nicho: "Moda", youtube: "https://youtube.com/shorts/MM3OXMISWVE" },
+          { marca: "Jaura",               nicho: "Moda", youtube: "https://youtube.com/shorts/JfPSF2JL1G8" },
+          { marca: "La Princesa",         nicho: "Moda", youtube: "https://youtube.com/shorts/vKdkHAVJIB8" },
+          { marca: "La Princesa",         nicho: "Moda", youtube: "https://youtube.com/shorts/SXsPWM-tuJo" },
+          { marca: "Modelise",            nicho: "Moda", youtube: "https://youtube.com/shorts/GL7Q7LnzYVA" },
+          { marca: "La Princesa",         nicho: "Moda", youtube: "https://youtube.com/shorts/bZwQ069V14k" },
+          { marca: "Cygnuss",             nicho: "Moda", youtube: "https://youtube.com/shorts/gdjgLloglyM" },
+          { marca: "Grupo de Promoções",  nicho: "Moda", youtube: "https://youtube.com/shorts/0fzn_V-DY-E" },
+          { marca: "Colorido",            nicho: "Moda", youtube: "https://youtube.com/shorts/_ekpIAtsNck" },
+          { marca: "M&A Styllus",         nicho: "Moda", youtube: "https://youtube.com/shorts/i8TNlUjeUT4" },
+          { marca: "Sleepo",              nicho: "Moda", youtube: "https://youtube.com/shorts/R8p1iYJ9UUs" },
+          { marca: "Diversitá",           nicho: "Moda", youtube: "https://youtube.com/shorts/snAL-PRvCoU" },
+          { marca: "Cygnuss",             nicho: "Moda", youtube: "https://youtube.com/shorts/4QUORDsYoT8" },
+          { marca: "Shopee",              nicho: "Moda", youtube: "https://youtube.com/shorts/PRNBsG4dYYc" },
+
+          // Pet
+          { marca: "Petsqué",             nicho: "Pet", youtube: "https://youtube.com/shorts/zluee6xLfxM" },
+          { marca: "Bionature",           nicho: "Pet", youtube: "https://youtube.com/shorts/IqRNviN-v2M" },
+
+          // YouTube (vídeo horizontal)
+          { marca: "Cygnuss",             nicho: "YouTube", formato: "horizontal", youtube: "https://youtu.be/wcPp_IaQEoo" }
         ]
       },
 
@@ -1040,31 +1191,107 @@
     $("#trabalhos-intro").textContent = T.intro;
     $("#filtros").innerHTML = ["Todos", ...T.nichos]
       .map((n, i) => `<button type="button" class="filtro" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
-    $("#galeria").innerHTML = T.itens.map((t) => `
-      <li class="trabalho reveal" data-nicho="${esc(t.nicho)}">
-        ${blocoFoto(t, "", `<span class="etiqueta">${esc(t.nicho)}</span>`)}
-        <h3>${fmt(t.titulo)}</h3>
-        <p>${esc(t.descricao)}</p>
-      </li>`).join("");
+    // Descobre o código do vídeo a partir de qualquer link do YouTube
+    function idYoutube(link) {
+      const m = String(link).match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/);
+      return m ? m[1] : String(link).trim();
+    }
+    const videos = T.itens.map((v) => ({ ...v, id: idYoutube(v.youtube), horizontal: v.formato === "horizontal" }));
+
+    // No filtro "Todos", intercala os nichos para o mural começar variado
+    function intercalar(lista) {
+      const grupos = {};
+      lista.forEach((v) => (grupos[v.nicho] = grupos[v.nicho] || []).push(v));
+      const filas = Object.values(grupos);
+      const saida = [];
+      while (filas.some((f) => f.length)) filas.forEach((f) => { if (f.length) saida.push(f.shift()); });
+      return saida;
+    }
+
+    let filtroAtual = "Todos";
+    let quantos = T.porPagina;
+
+    function listaFiltrada() {
+      if (filtroAtual === "Todos") return intercalar(videos);
+      return videos.filter((v) => v.nicho === filtroAtual || v.sub === filtroAtual);
+    }
+
+    function cardVideo(v, i) {
+      // Capa: os Shorts têm uma capa vertical própria; os vídeos deitados usam a capa padrão
+      const capa = `https://i.ytimg.com/vi/${v.id}/${v.horizontal ? "hqdefault" : "oardefault"}.jpg`;
+      const reserva = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+      const nicho = v.sub ? `${v.nicho} · ${v.sub}` : v.nicho;
+      return `
+      <li class="trabalho entrando" style="animation-delay:${(i % T.porPagina) * 0.04}s">
+        <button type="button" class="video-btn" data-id="${esc(v.id)}" data-marca="${esc(v.marca)}" data-horizontal="${v.horizontal}"
+                aria-label="Assistir ao vídeo para ${esc(v.marca)}, nicho ${esc(nicho)}">
+          <img src="${capa}" alt="" loading="lazy" decoding="async"
+               onerror="if(this.src!=='${reserva}')this.src='${reserva}'">
+          <span class="etiqueta">${esc(v.sub || v.nicho)}</span>
+          <span class="play" aria-hidden="true"></span>
+        </button>
+        <h3>${esc(v.marca)}</h3>
+        <p>${esc(nicho)}</p>
+      </li>`;
+    }
+
+    function desenharMural(anunciar) {
+      const lista = listaFiltrada();
+      $("#galeria").innerHTML = lista.slice(0, quantos).map(cardVideo).join("");
+      const resto = lista.length - quantos;
+      const botaoMais = $("#mostrar-mais");
+      botaoMais.hidden = resto <= 0;
+      botaoMais.textContent = `Mostrar mais vídeos (${resto})`;
+      if (anunciar) {
+        $("#filtro-aviso").textContent =
+          `${lista.length} ${lista.length === 1 ? "vídeo" : "vídeos"}${filtroAtual === "Todos" ? "" : " de " + filtroAtual}. Mostrando ${Math.min(quantos, lista.length)}.`;
+      }
+    }
+    desenharMural(false);
 
     $("#filtros").addEventListener("click", (e) => {
       const botao = e.target.closest(".filtro");
       if (!botao) return;
-      const filtro = botao.dataset.filtro;
+      filtroAtual = botao.dataset.filtro;
+      quantos = T.porPagina;
       document.querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
-      let total = 0;
-      document.querySelectorAll(".trabalho").forEach((item) => {
-        const mostrar = filtro === "Todos" || item.dataset.nicho === filtro;
-        item.hidden = !mostrar;
-        item.classList.remove("entrando");
-        if (mostrar) {
-          total++;
-          item.classList.add("visivel");
-          void item.offsetWidth;
-          item.classList.add("entrando");
-        }
-      });
-      $("#filtro-aviso").textContent = `Mostrando ${total} ${total === 1 ? "trabalho" : "trabalhos"}${filtro === "Todos" ? "" : " de " + filtro}.`;
+      desenharMural(true);
+    });
+
+    $("#mostrar-mais").addEventListener("click", () => {
+      const antes = quantos;
+      quantos += T.porPagina;
+      desenharMural(true);
+      // leva o foco para o primeiro vídeo novo (ajuda quem navega pelo teclado)
+      const novo = document.querySelectorAll("#galeria .video-btn")[antes];
+      if (novo) novo.focus({ preventScroll: true });
+    });
+
+    // ---- Player do mural (o vídeo só carrega quando a pessoa clica) ----
+    const player = $("#player");
+    let ultimoBotao = null;
+    $("#galeria").addEventListener("click", (e) => {
+      const b = e.target.closest(".video-btn");
+      if (!b) return;
+      ultimoBotao = b;
+      const id = b.dataset.id;
+      const horizontal = b.dataset.horizontal === "true";
+      $("#player-titulo").textContent = b.dataset.marca;
+      $("#player-link").href = horizontal ? `https://www.youtube.com/watch?v=${id}` : `https://www.youtube.com/shorts/${id}`;
+      player.classList.toggle("horizontal", horizontal);
+      $("#player-caixa").innerHTML =
+        `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
+           title="Vídeo para ${esc(b.dataset.marca)}" referrerpolicy="strict-origin-when-cross-origin"
+           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      if (typeof player.showModal === "function") player.showModal();
+      else window.open($("#player-link").href, "_blank", "noopener");
+    });
+    function fecharPlayer() { if (player.open) player.close(); }
+    $("#player-fechar").addEventListener("click", fecharPlayer);
+    player.addEventListener("click", (e) => { if (e.target === player) fecharPlayer(); });
+    player.addEventListener("close", () => {
+      $("#player-caixa").innerHTML = ""; // para o vídeo ao fechar
+      if (ultimoBotao) ultimoBotao.focus();
     });
 
     // ---- Serviços ----
