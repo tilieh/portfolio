@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tilieh Arnoni | Criadora de conteúdo UGC</title>
+  <meta name="description" content="Tilieh Arnoni, criadora de conteúdo UGC. Vídeos autênticos que fazem marcas venderem mais.">
+
+  <!-- Fontes do Google Fonts: Fraunces (títulos) e Plus Jakarta Sans (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== CORES E MEDIDAS DO SITE ===== */
+    :root {
+      --creme: #f3eee9;
+      --creme-2: #ebe3da;
+      --papel: #faf7f3;
+      --tinta: #14110d;
+      --tinta-2: #4a433b;
+      --azul: #0049a4;
+      --laranja: #df7900;
+      --laranja-texto: #9a5300; /* versão mais escura do laranja, para textos pequenos com bom contraste */
+      --raio: 14px;
+      --raio-grande: 28px;
+      --sombra: 0 14px 40px -18px rgba(20, 17, 13, 0.28);
+      --sombra-leve: 0 6px 20px -12px rgba(20, 17, 13, 0.2);
+      --serifada: "Fraunces", Georgia, serif;
+      --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --altura-menu: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--creme);
+      color: var(--tinta);
+      font-family: var(--sans);
+      font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    h1, h2, h3 {
+      font-family: var(--serifada);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0;
+      font-variation-settings: "opsz" 144;
+    }
+
+    h1 em, h2 em, h3 em { font-style: italic; color: var(--azul); font-weight: 400; }
+
+    p { margin: 0 0 1em; }
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--azul);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .container {
+      width: min(1180px, 100% - 2 * clamp(20px, 5vw, 48px));
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    .pular {
+      position: absolute;
+      left: 16px; top: -60px;
+      background: var(--tinta); color: var(--creme);
+      padding: 10px 18px; border-radius: 999px;
+      z-index: 200; text-decoration: none; font-weight: 600;
+      transition: top 0.2s;
+    }
+    .pular:focus { top: 12px; }
+
+    section { scroll-margin-top: var(--altura-menu); }
+
+    .secao { padding-block: clamp(80px, 11vw, 150px); }
+
+    /* Cabeçalho de cada seção */
+    .rotulo {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--azul);
+      margin-bottom: 20px;
+    }
+    .rotulo::before {
+      content: ""; width: 28px; height: 2px;
+      background: var(--laranja);
+    }
+    .titulo-secao { font-size: clamp(2.3rem, 5.2vw, 4rem); max-width: 16ch; }
+    .intro-secao { color: var(--tinta-2); max-width: 56ch; margin-top: 20px; font-size: 1.05em; }
+    .cabeca-secao { margin-bottom: clamp(40px, 6vw, 72px); }
+
+    /* ===== BOTÕES ===== */
+    .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      font: 600 0.98rem/1 var(--sans);
+      text-decoration: none;
+      border: 1.5px solid var(--tinta);
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-cheio { background: var(--tinta); color: var(--creme); }
+    .btn-cheio:hover { background: var(--azul); border-color: var(--azul); }
+    .btn-vazado { background: transparent; color: var(--tinta); }
+    .btn-vazado:hover { background: var(--tinta); color: var(--creme); }
+
+    /* ===== BLOCOS DE FOTO (GRADIENTES) =====
+       Cada bloco com a classe "foto" simula uma imagem usando um gradiente.
+       Para colocar uma foto real, não precisa mexer aqui: basta preencher o campo
+       "imagem" do item correspondente no objeto CONFIG (lá no script) com o caminho
+       da foto, por exemplo: imagem: "fotos/minha-foto.jpg". */
+    .foto {
+      position: relative;
+      border-radius: var(--raio);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      background-color: var(--creme-2);
+    }
+    .foto.sem-imagem::after {
+      content: "";
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(20, 17, 13, 0.18), transparent 50%);
+      pointer-events: none;
+    }
+
+    /* ===== MENU FIXO ===== */
+    .topo {
+      position: fixed; inset: 0 0 auto 0;
+      z-index: 100;
+      background: rgba(243, 238, 233, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .topo.rolou { border-color: rgba(20, 17, 13, 0.08); box-shadow: 0 6px 24px -18px rgba(20, 17, 13, 0.35); }
+    .nav {
+      height: var(--altura-menu);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .logo {
+      font-family: var(--serifada);
+      font-size: 1.45rem;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .logo em { font-style: italic; color: var(--azul); }
+    .menu {
+      display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .menu a {
+      text-decoration: none;
+      font-size: 0.94rem; font-weight: 500;
+      position: relative; padding: 6px 0;
+    }
+    .menu a:not(.menu-cta)::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 100%; height: 1.5px; background: var(--laranja);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .menu a:not(.menu-cta):hover::after { transform: scaleX(1); }
+    .menu .menu-cta {
+      background: var(--tinta); color: var(--creme);
+      padding: 10px 20px; border-radius: 999px;
+      transition: background 0.3s;
+    }
+    .menu .menu-cta:hover { background: var(--azul); }
+
+    .menu-btn {
+      display: none;
+      width: 46px; height: 46px;
+      border: 1.5px solid var(--tinta); border-radius: 50%;
+      background: transparent; cursor: pointer;
+      position: relative;
+    }
+    .menu-btn span {
+      position: absolute; left: 13px; right: 13px; height: 1.5px;
+      background: var(--tinta);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .menu-btn span:nth-child(1) { top: 16px; }
+    .menu-btn span:nth-child(2) { top: 22px; }
+    .menu-btn span:nth-child(3) { top: 28px; }
+    .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: block; }
+      .menu {
+        position: fixed;
+        top: var(--altura-menu); left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        background: var(--creme);
+        padding: 12px clamp(20px, 5vw, 48px) 28px;
+        border-bottom: 1px solid rgba(20, 17, 13, 0.1);
+        box-shadow: 0 24px 40px -24px rgba(20, 17, 13, 0.35);
+        visibility: hidden; opacity: 0; transform: translateY(-10px);
+        transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+      }
+      .menu.aberto { visibility: visible; opacity: 1; transform: none; }
+      .menu li { border-bottom: 1px solid rgba(20, 17, 13, 0.08); }
+      .menu li:last-child { border: 0; padding-top: 16px; }
+      .menu a { display: block; padding: 16px 0; font-family: var(--serifada); font-size: 1.5rem; }
+      .menu .menu-cta { text-align: center; font-family: var(--sans); font-size: 1rem; padding: 16px; }
+    }
+
+    /* ===== 1. CAPA ===== */
+    .capa { padding-top: calc(var(--altura-menu) + clamp(40px, 7vw, 90px)); }
+    .capa-grade {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(40px, 6vw, 90px);
+      align-items: center;
+    }
+    .capa-sobretitulo {
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--tinta-2);
+      margin-bottom: 22px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .capa-sobretitulo .ponto {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--laranja);
+      box-shadow: 0 0 0 5px rgba(223, 121, 0, 0.18);
+    }
+    .capa h1 { font-size: clamp(3.4rem, 10vw, 7.6rem); line-height: 0.92; margin-bottom: 30px; }
+    .capa h1 em { display: block; }
+    .capa-frase { font-size: clamp(1.08rem, 1rem + 0.5vw, 1.3rem); color: var(--tinta-2); max-width: 34ch; margin-bottom: 34px; }
+    .capa-numeros {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+      margin-top: clamp(40px, 6vw, 64px);
+      padding-top: 26px;
+      border-top: 1px solid rgba(20, 17, 13, 0.18);
+      list-style: none; padding-left: 0;
+    }
+    .capa-numeros strong {
+      display: block;
+      font-family: var(--serifada); font-weight: 400;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1;
+      margin-bottom: 8px;
+    }
+    .capa-numeros span { font-size: 0.88rem; color: var(--tinta-2); }
+
+    .capa-foto-caixa { position: relative; }
+    .capa-foto { aspect-ratio: 4 / 5; border-radius: var(--raio-grande); box-shadow: var(--sombra); }
+    .capa-selo {
+      position: absolute; left: -24px; bottom: 36px;
+      background: var(--papel);
+      padding: 14px 20px; border-radius: 999px;
+      box-shadow: var(--sombra-leve);
+      font-size: 0.88rem; font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .capa-selo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #1f8a4c; }
+    .capa-circulo {
+      position: absolute; top: -26px; right: -18px;
+      width: 110px; height: 110px; border-radius: 50%;
+      border: 1.5px solid var(--laranja);
+      z-index: -1;
+    }
+
+    /* Faixa de marcas */
+    .faixa {
+      margin-top: clamp(60px, 9vw, 110px);
+      border-block: 1px solid rgba(20, 17, 13, 0.15);
+      overflow: hidden;
+      padding-block: 18px;
+    }
+    .faixa-trilho { display: flex; width: max-content; animation: deslizar 38s linear infinite; }
+    .faixa:hover .faixa-trilho { animation-play-state: paused; }
+    .faixa ul { display: flex; list-style: none; margin: 0; padding: 0; }
+    .faixa li {
+      font-family: var(--serifada); font-style: italic;
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      white-space: nowrap;
+      display: flex; align-items: center;
+    }
+    .faixa li::after { content: "✦"; font-style: normal; color: var(--laranja); font-size: 0.7em; margin-inline: clamp(22px, 3vw, 40px); }
+    @keyframes deslizar { to { transform: translateX(-50%); } }
+
+    /* ===== 2. SOBRE ===== */
+    .sobre-grade {
+      display: grid; grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(40px, 7vw, 110px); align-items: center;
+    }
+    .sobre-foto { aspect-ratio: 4 / 5; border-radius: var(--raio-grande); box-shadow: var(--sombra); }
+    .sobre-texto p { color: var(--tinta-2); font-size: 1.06em; }
+    .sobre-texto .titulo-secao { margin-bottom: 30px; }
+    .entregas {
+      margin-top: 34px; padding: 28px;
+      background: var(--papel); border-radius: var(--raio);
+      box-shadow: var(--sombra-leve);
+    }
+    .entregas h3 { font-size: 1.35rem; margin-bottom: 16px; }
+    .entregas ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .entregas li { display: flex; gap: 12px; align-items: baseline; }
+    .entregas li::before { content: "✓"; color: var(--azul); font-weight: 700; flex-shrink: 0; }
+
+    /* ===== 3. DESTAQUES ===== */
+    .destaques { background: var(--papel); }
+    .destaques-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
+    .card-video {
+      display: block; text-decoration: none; color: inherit;
+      border-radius: var(--raio-grande);
+      transition: transform 0.45s cubic-bezier(.2, .7, .2, 1);
+    }
+    .card-video:hover { transform: translateY(-8px); }
+    .card-video .foto {
+      aspect-ratio: 9 / 16; border-radius: var(--raio-grande);
+      box-shadow: var(--sombra);
+      display: grid; place-items: center;
+    }
+    .play {
+      width: 74px; height: 74px; border-radius: 50%;
+      background: rgba(250, 247, 243, 0.92);
+      display: grid; place-items: center;
+      position: relative; z-index: 1;
+      box-shadow: 0 10px 30px -10px rgba(20, 17, 13, 0.45);
+      transition: transform 0.35s, background 0.35s;
+    }
+    .play::before {
+      content: ""; margin-left: 5px;
+      border-style: solid; border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent var(--azul);
+    }
+    .card-video:hover .play { transform: scale(1.1); background: #fff; }
+    .card-video .duracao {
+      position: absolute; left: 16px; bottom: 16px; z-index: 1;
+      background: rgba(20, 17, 13, 0.75); color: #fff;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .card-video .info { padding: 24px 6px 0; }
+    .card-video .numero {
+      font-family: var(--serifada); color: var(--azul);
+      font-size: clamp(2.4rem, 4vw, 3.2rem); line-height: 1;
+    }
+    .card-video .numero-rotulo {
+      display: block; margin-top: 8px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--laranja-texto);
+    }
+    .card-video h3 { font-size: 1.45rem; margin: 18px 0 8px; }
+    .card-video p { color: var(--tinta-2); font-size: 0.95rem; margin: 0; }
+
+    /* ===== 4. TRABALHOS ===== */
+    .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
+    .filtro {
+      padding: 11px 22px; border-radius: 999px;
+      border: 1.5px solid rgba(20, 17, 13, 0.25);
+      background: transparent; color: var(--tinta);
+      font: 500 0.92rem/1 var(--sans);
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+    .filtro:hover { border-color: var(--tinta); }
+    .filtro[aria-pressed="true"] { background: var(--tinta); color: var(--creme); border-color: var(--tinta); }
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+      gap: clamp(18px, 2.4vw, 28px);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .trabalho[hidden] { display: none; }
+    .trabalho.entrando { animation: surgir 0.5s ease both; }
+    @keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .trabalho .foto { aspect-ratio: 4 / 5; transition: transform 0.5s cubic-bezier(.2, .7, .2, 1); }
+    .trabalho:hover .foto { transform: scale(1.02); }
+    .trabalho .etiqueta {
+      position: absolute; top: 14px; left: 14px; z-index: 1;
+      background: var(--papel); color: var(--tinta);
+      font-size: 0.76rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .trabalho h3 { font-size: 1.2rem; margin-top: 16px; }
+    .trabalho p { font-size: 0.88rem; color: var(--tinta-2); margin: 6px 0 0; }
+
+    /* ===== 5. SERVIÇOS ===== */
+    .servicos { background: var(--creme-2); }
+    .servicos-grade {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(18px, 2.4vw, 26px);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .servico {
+      background: var(--papel);
+      border: 1px solid rgba(20, 17, 13, 0.07);
+      border-radius: var(--raio);
+      padding: clamp(28px, 3vw, 38px);
+      box-shadow: var(--sombra-leve);
+      transition: transform 0.4s, border-color 0.4s, box-shadow 0.4s;
+      height: 100%;
+    }
+    .servico:hover { transform: translateY(-4px); border-color: rgba(0, 73, 164, 0.4); box-shadow: var(--sombra); }
+    .servico .num {
+      font-family: var(--serifada); font-style: italic;
+      font-size: 2.6rem; line-height: 1; color: var(--laranja);
+      display: block; margin-bottom: 26px;
+    }
+    .servico h3 { font-size: 1.55rem; margin-bottom: 12px; }
+    .servico p { color: var(--tinta-2); margin: 0; font-size: 0.97rem; }
+
+    /* ===== 6. NÚMEROS E DEPOIMENTOS ===== */
+    .contadores {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      list-style: none; margin: 0; padding: 0;
+      border-block: 1px solid rgba(20, 17, 13, 0.18);
+    }
+    .contador { padding: clamp(28px, 4vw, 44px) clamp(16px, 2vw, 28px); }
+    .contador + .contador { border-left: 1px solid rgba(20, 17, 13, 0.18); }
+    .contador .valor {
+      font-family: var(--serifada); color: var(--azul);
+      font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1;
+      display: block; margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .contador .legenda { color: var(--tinta-2); font-size: 0.94rem; }
+
+    .subtitulo { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: clamp(56px, 8vw, 96px) 0 28px; }
+
+    .resultados {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: clamp(18px, 2.4vw, 26px);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .resultado {
+      background: var(--tinta); color: var(--creme);
+      border-radius: var(--raio); padding: clamp(28px, 3vw, 38px);
+      height: 100%;
+    }
+    .resultado .metrica {
+      font-family: var(--serifada); color: var(--laranja);
+      font-size: clamp(2.6rem, 4.6vw, 3.6rem); line-height: 1;
+      display: block; margin-bottom: 14px;
+    }
+    .resultado p { margin: 0 0 18px; color: #e9e2da; }
+    .resultado .marca { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #c9bfb3; }
+
+    .depoimentos {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: clamp(18px, 2.4vw, 26px);
+    }
+    .depoimento {
+      margin: 0;
+      background: var(--papel);
+      border-radius: var(--raio);
+      padding: clamp(28px, 3vw, 38px);
+      box-shadow: var(--sombra-leve);
+      display: flex; flex-direction: column;
+    }
+    .depoimento .aspas { font-family: var(--serifada); font-size: 4rem; line-height: 0.6; color: var(--azul); height: 34px; }
+    .depoimento blockquote {
+      margin: 0 0 26px;
+      font-family: var(--serifada); font-style: italic;
+      font-size: 1.2rem; line-height: 1.45;
+      flex-grow: 1;
+    }
+    .depoimento figcaption { border-top: 1px solid rgba(20, 17, 13, 0.12); padding-top: 18px; font-size: 0.92rem; }
+    .depoimento figcaption strong { display: block; }
+    .depoimento figcaption span { color: var(--tinta-2); }
+
+    /* ===== 7. CONTATO ===== */
+    .painel {
+      background: var(--azul); color: var(--creme);
+      border-radius: var(--raio-grande);
+      padding: clamp(32px, 6vw, 80px);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(36px, 6vw, 80px);
+      position: relative; overflow: hidden;
+    }
+    .painel::before {
+      content: ""; position: absolute;
+      width: 420px; height: 420px; border-radius: 50%;
+      border: 1.5px solid rgba(243, 238, 233, 0.18);
+      right: -160px; top: -200px;
+    }
+    .painel .rotulo { color: var(--creme); }
+    .painel h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+    .painel h2 em { color: #ffd29e; }
+    .painel .intro-secao { color: #e2e9f4; }
+    .contato-diretos { display: grid; gap: 12px; margin-top: 36px; }
+    .contato-diretos a {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 22px;
+      border: 1.5px solid rgba(243, 238, 233, 0.4);
+      border-radius: var(--raio);
+      text-decoration: none;
+      transition: background 0.3s, border-color 0.3s, color 0.3s;
+      overflow-wrap: anywhere;
+    }
+    .contato-diretos a:hover { background: var(--creme); color: var(--tinta); border-color: var(--creme); }
+    .contato-diretos small { display: block; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.8; margin-bottom: 2px; }
+    .contato-diretos strong { font-weight: 600; }
+    .contato-diretos .seta { font-size: 1.3rem; flex-shrink: 0; }
+    .painel :focus-visible { outline-color: var(--creme); }
+
+    .formulario {
+      background: var(--papel); color: var(--tinta);
+      border-radius: var(--raio); padding: clamp(24px, 3.5vw, 40px);
+      display: grid; gap: 18px; align-content: start;
+      position: relative;
+    }
+    .formulario h3 { font-size: 1.6rem; }
+    .campo label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 8px; }
+    .campo input, .campo textarea {
+      width: 100%;
+      font: 400 1rem/1.5 var(--sans);
+      color: var(--tinta);
+      background: #fff;
+      border: 1.5px solid rgba(20, 17, 13, 0.18);
+      border-radius: 10px;
+      padding: 13px 16px;
+      transition: border-color 0.3s;
+    }
+    .campo textarea { min-height: 130px; resize: vertical; }
+    .campo input:focus, .campo textarea:focus { border-color: var(--azul); outline: 3px solid rgba(0, 73, 164, 0.25); outline-offset: 0; }
+    .formulario .btn { width: 100%; background: var(--laranja); border-color: var(--laranja); color: var(--tinta); }
+    .formulario .btn:hover { background: var(--tinta); border-color: var(--tinta); color: var(--creme); }
+    .formulario :focus-visible { outline-color: var(--azul); }
+    .status { font-size: 0.92rem; color: #1f6b3d; font-weight: 600; min-height: 1.4em; margin: 0; }
+
+    /* ===== 8. RODAPÉ ===== */
+    .rodape { background: var(--tinta); color: var(--creme); padding-block: clamp(56px, 7vw, 80px) 36px; margin-top: clamp(80px, 11vw, 150px); }
+    .rodape-topo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
+    .rodape-nome { font-family: var(--serifada); font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 1; }
+    .rodape-nome em { font-style: italic; color: #ffd29e; }
+    .rodape-redes { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .rodape-redes a {
+      display: inline-block; padding: 10px 20px;
+      border: 1.5px solid rgba(243, 238, 233, 0.35); border-radius: 999px;
+      text-decoration: none; font-size: 0.92rem;
+      transition: background 0.3s, color 0.3s;
+    }
+    .rodape-redes a:hover { background: var(--creme); color: var(--tinta); }
+    .rodape :focus-visible { outline-color: var(--creme); }
+    .rodape-base {
+      margin-top: 48px; padding-top: 24px;
+      border-top: 1px solid rgba(243, 238, 233, 0.15);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 0.86rem; color: #c9bfb3;
+    }
+    .rodape-base p { margin: 0; }
+    .rodape-base a { color: #c9bfb3; }
+
+    /* ===== ANIMAÇÃO DE ENTRADA ===== */
+    .js .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(.2, .7, .2, 1);
+    }
+    .js .reveal.visivel { opacity: 1; transform: none; }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 1000px) {
+      .contadores { grid-template-columns: repeat(2, 1fr); }
+      .contador:nth-child(3) { border-left: 0; }
+      .contador:nth-child(n+3) { border-top: 1px solid rgba(20, 17, 13, 0.18); }
+    }
+    @media (max-width: 900px) {
+      .capa-grade, .sobre-grade, .painel { grid-template-columns: 1fr; }
+      .capa-foto-caixa { max-width: 460px; width: 100%; margin-inline: auto; }
+      .sobre-foto { max-width: 460px; width: 100%; margin-inline: auto; }
+      .destaques-grade { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; gap: 56px; }
+      .capa-selo { left: 12px; }
+      .capa-circulo { right: -6px; }
+    }
+    @media (max-width: 520px) {
+      .capa-numeros { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+      .capa-numeros span { font-size: 0.78rem; }
+      .contadores { grid-template-columns: 1fr; }
+      .contador + .contador { border-left: 0; border-top: 1px solid rgba(20, 17, 13, 0.18); }
+      .botoes .btn { flex: 1 1 100%; }
+      .entregas { padding: 22px; }
+    }
+
+    /* Para quem prefere menos movimento na tela */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .js .reveal { opacity: 1; transform: none; }
+      .faixa-trilho { flex-wrap: wrap; width: auto; }
+      .faixa-trilho ul[aria-hidden="true"] { display: none; }
+      .faixa ul { flex-wrap: wrap; justify-content: center; row-gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- 1. CAPA: menu fixo -->
+  <header class="topo" id="topo">
+    <nav class="nav container" aria-label="Menu principal">
+      <a href="#capa" class="logo" id="logo"></a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="menu" id="menu">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#destaques">Destaques</a></li>
+        <li><a href="#trabalhos">Trabalhos</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#numeros">Números</a></li>
+        <li><a href="#contato" class="menu-cta">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. CAPA: primeira dobra e faixa de marcas -->
+    <section class="capa" id="capa" aria-labelledby="capa-titulo">
+      <div class="container capa-grade">
+        <div>
+          <p class="capa-sobretitulo reveal"><span class="ponto" aria-hidden="true"></span><span id="capa-profissao"></span></p>
+          <h1 id="capa-titulo" class="reveal"></h1>
+          <p class="capa-frase reveal" id="capa-frase"></p>
+          <div class="botoes reveal">
+            <a href="#contato" class="btn btn-cheio">Falar comigo</a>
+            <a href="#trabalhos" class="btn btn-vazado">Ver os trabalhos</a>
+          </div>
+          <ul class="capa-numeros reveal" id="capa-numeros"></ul>
+        </div>
+        <div class="capa-foto-caixa reveal">
+          <span class="capa-circulo" aria-hidden="true"></span>
+          <div class="foto capa-foto" id="capa-foto"></div>
+          <p class="capa-selo" id="capa-selo"></p>
+        </div>
+      </div>
+      <div class="faixa" aria-label="Marcas com quem já trabalhei">
+        <div class="faixa-trilho" id="faixa-trilho"></div>
+      </div>
+    </section>
+
+    <!-- 2. SOBRE MIM -->
+    <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container sobre-grade">
+        <div class="foto sobre-foto reveal" id="sobre-foto"></div>
+        <div class="sobre-texto">
+          <p class="rotulo reveal">Sobre mim</p>
+          <h2 class="titulo-secao reveal" id="sobre-titulo"></h2>
+          <div id="sobre-paragrafos"></div>
+          <div class="entregas reveal">
+            <h3 id="entregas-titulo"></h3>
+            <ul id="entregas-lista"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONTEÚDOS DE DESTAQUE -->
+    <section class="secao destaques" id="destaques" aria-labelledby="destaques-titulo">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="rotulo reveal">Destaques</p>
+          <h2 class="titulo-secao reveal" id="destaques-titulo"></h2>
+          <p class="intro-secao reveal" id="destaques-intro"></p>
+        </div>
+        <div class="destaques-grade" id="destaques-grade"></div>
+      </div>
+    </section>
+
+    <!-- 4. TRABALHOS POR NICHO -->
+    <section class="secao" id="trabalhos" aria-labelledby="trabalhos-titulo">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="rotulo reveal">Trabalhos</p>
+          <h2 class="titulo-secao reveal" id="trabalhos-titulo"></h2>
+          <p class="intro-secao reveal" id="trabalhos-intro"></p>
+        </div>
+        <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
+        <p class="sr-only" id="filtro-aviso" aria-live="polite"></p>
+        <ul class="galeria" id="galeria"></ul>
+      </div>
+    </section>
+
+    <!-- 5. COMO EU TE AJUDO -->
+    <section class="secao servicos" id="servicos" aria-labelledby="servicos-titulo">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="rotulo reveal">Serviços</p>
+          <h2 class="titulo-secao reveal" id="servicos-titulo"></h2>
+          <p class="intro-secao reveal" id="servicos-intro"></p>
+        </div>
+        <ul class="servicos-grade" id="servicos-grade"></ul>
+      </div>
+    </section>
+
+    <!-- 6. NÚMEROS E DEPOIMENTOS -->
+    <section class="secao" id="numeros" aria-labelledby="numeros-titulo">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="rotulo reveal">Números</p>
+          <h2 class="titulo-secao reveal" id="numeros-titulo"></h2>
+          <p class="intro-secao reveal" id="numeros-intro"></p>
+        </div>
+        <ul class="contadores reveal" id="contadores"></ul>
+
+        <h3 class="subtitulo reveal">Resultados de <em>campanha</em></h3>
+        <ul class="resultados" id="resultados"></ul>
+
+        <h3 class="subtitulo reveal">O que as marcas <em>dizem</em></h3>
+        <div class="depoimentos" id="depoimentos"></div>
+      </div>
+    </section>
+
+    <!-- 7. BORA CRIAR JUNTOS -->
+    <section class="secao" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <div class="painel reveal">
+          <div>
+            <p class="rotulo">Contato</p>
+            <h2 id="contato-titulo"></h2>
+            <p class="intro-secao" id="contato-intro"></p>
+            <div class="contato-diretos" id="contato-diretos"></div>
+          </div>
+          <form class="formulario" id="formulario" novalidate>
+            <h3>Me conta sobre a sua <em>marca</em></h3>
+            <div class="campo">
+              <label for="f-nome">Seu nome</label>
+              <input id="f-nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="f-email">Seu e-mail</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+            </div>
+            <div class="campo">
+              <label for="f-mensagem">Mensagem</label>
+              <textarea id="f-mensagem" name="mensagem" required placeholder="Qual é o produto, o objetivo da campanha e o prazo?"></textarea>
+            </div>
+            <button type="submit" class="btn">Enviar mensagem</button>
+            <p class="status" id="status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. RODAPÉ -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape-topo">
+        <p class="rodape-nome" id="rodape-nome"></p>
+        <ul class="rodape-redes" id="rodape-redes" aria-label="Redes sociais"></ul>
+      </div>
+      <div class="rodape-base">
+        <p id="direitos"></p>
+        <p><a href="#capa">Voltar ao topo ↑</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ==========================================================
+       CONFIGURAÇÃO DO SITE
+       Todo o conteúdo do site fica aqui. Edite só os textos entre aspas.
+       Dica: coloque uma palavra entre asteriscos, como *assim*, para ela
+       aparecer em itálico azul nos títulos.
+       ========================================================== */
+    const CONFIG = {
+
+      // EDITE AQUI: seus dados principais.
+      perfil: {
+        nome: "Tilieh Arnoni",
+        profissao: "Criadora de conteúdo UGC",
+        email: "tilieh@gmail.com",
+        whatsapp: "12997892121",          // só números, com DDD
+        instagram: "tilieharnoni",        // sem o @
+        tiktok: "tilieharnoni"            // sem o @ (deixe "" para esconder)
+      },
+
+      // EDITE AQUI: as cores dos blocos que simulam fotos.
+      // Cada item do site escolhe um destes nomes no campo "gradiente".
+      gradientes: {
+        royal:    "linear-gradient(160deg, #0049a4 0%, #2f72cf 55%, #a9c4ea 100%)",
+        laranja:  "linear-gradient(160deg, #df7900 0%, #f0a24a 55%, #f7dfbf 100%)",
+        noite:    "linear-gradient(165deg, #14110d 0%, #2c2b3c 55%, #0049a4 100%)",
+        pordosol: "linear-gradient(160deg, #0049a4 0%, #7b4d7c 50%, #df7900 100%)",
+        areia:    "linear-gradient(160deg, #eadfd1 0%, #d6bf9f 55%, #b48d66 100%)",
+        nevoa:    "linear-gradient(160deg, #f3eee9 0%, #d3ddeb 50%, #86a3cd 100%)"
+      },
+
+      /* COMO TROCAR UM BLOCO DE GRADIENTE POR FOTO REAL:
+         1. Coloque a foto na mesma pasta deste arquivo (ou numa pasta "fotos").
+         2. No item desejado, preencha o campo imagem com o caminho do arquivo,
+            por exemplo: imagem: "fotos/capa.jpg"
+         3. Pronto. Quando "imagem" está preenchido, a foto substitui o gradiente.
+         Não esqueça de descrever a foto no campo "alt" (ajuda quem usa leitor de tela). */
+
+      // EDITE AQUI: a primeira dobra do site (capa).
+      capa: {
+        frase: "Vídeos que parecem conversa de amiga e vendem como anúncio. Crio conteúdo autêntico para a sua marca ser vista, lembrada e escolhida.",
+        selo: "Agenda aberta para novas campanhas",
+        foto: { imagem: "", gradiente: "pordosol", alt: "Retrato de Tilieh Arnoni sorrindo com um produto na mão" },
+        numeros: [
+          { valor: "+150", rotulo: "vídeos entregues" },
+          { valor: "+40",  rotulo: "marcas atendidas" },
+          { valor: "+8M",  rotulo: "views somadas" }
+        ]
+      },
+
+      // EDITE AQUI: nomes das marcas que aparecem na faixa da capa.
+      // Atenção: os nomes abaixo são exemplos. Troque pelos nomes reais das marcas atendidas.
+      marcas: ["Aurora Cosméticos", "Casa Lume", "Grão Bom", "Vento Moda", "Pulso Fit", "Nativa Skin", "Ateliê Flor", "Café da Serra"],
+
+      // EDITE AQUI: seção Sobre mim.
+      sobre: {
+        titulo: "Prazer, eu sou a *Tilieh*",
+        foto: { imagem: "", gradiente: "areia", alt: "Tilieh Arnoni gravando um vídeo em casa com luz natural" },
+        paragrafos: [
+          "Sou criadora de conteúdo UGC e transformo produtos em histórias que as pessoas param para assistir. Meu trabalho é fazer a sua marca soar como a recomendação de alguém de confiança, porque é isso que faz alguém clicar e comprar.",
+          "Gravo em casa, com luz natural e roteiro pensado para os primeiros três segundos. Cada vídeo nasce de um briefing estudado e chega pronto para rodar no orgânico ou no tráfego pago, sem retrabalho para o seu time."
+        ],
+        entregasTitulo: "O que vai junto com cada vídeo",
+        entregas: [
+          "Roteiro aprovado por você antes da gravação",
+          "Três opções de gancho para testar nos anúncios",
+          "Versões com e sem legenda",
+          "Arquivos em alta qualidade nos formatos 9:16, 4:5 e 1:1",
+          "Uma rodada de ajustes inclusa"
+        ]
+      },
+
+      // EDITE AQUI: seus três melhores conteúdos.
+      // "link" é o endereço do vídeo (Instagram, TikTok, Drive...).
+      // "imagem" é a capa vertical do vídeo (formato 9:16). Deixe "" para usar o gradiente.
+      destaques: {
+        titulo: "Conteúdos em *destaque*",
+        intro: "Três vídeos que mostram o que acontece quando conteúdo autêntico encontra uma estratégia bem feita.",
+        itens: [
+          {
+            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
+            imagem: "",                                   // CAPA DO VÍDEO AQUI
+            gradiente: "royal",
+            alt: "Capa do vídeo de rotina de skincare",
+            duracao: "0:30",
+            numero: "+2,4M",
+            rotuloNumero: "views no reels",
+            titulo: "Rotina de skincare em 30 segundos",
+            contexto: "Vídeo orgânico para marca de dermocosméticos que virou o anúncio campeão da campanha."
+          },
+          {
+            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
+            imagem: "",                                   // CAPA DO VÍDEO AQUI
+            gradiente: "laranja",
+            alt: "Capa do vídeo de unboxing de cafeteira",
+            duracao: "0:42",
+            numero: "4,8%",
+            rotuloNumero: "taxa de cliques no anúncio",
+            titulo: "Unboxing da cafeteira que mudou minha manhã",
+            contexto: "Criativo para tráfego pago com custo por clique 32% menor que a média da conta."
+          },
+          {
+            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
+            imagem: "",                                   // CAPA DO VÍDEO AQUI
+            gradiente: "noite",
+            alt: "Capa do vídeo de looks da semana",
+            duracao: "0:55",
+            numero: "+18 mil",
+            rotuloNumero: "salvamentos",
+            titulo: "Cinco looks com as mesmas peças",
+            contexto: "Conteúdo de moda que levou o perfil da marca ao maior pico de seguidores do ano."
+          }
+        ]
+      },
+
+      // EDITE AQUI: galeria de trabalhos por nicho.
+      // "nichos" são os botões de filtro. Cada trabalho precisa ter um "nicho" igual a um deles.
+      trabalhos: {
+        titulo: "Trabalhos por *nicho*",
+        intro: "Do skincare ao treino em casa, adapto linguagem, ritmo e estética para o público de cada marca.",
+        nichos: ["Beleza", "Casa", "Comida", "Moda", "Fitness"],
+        itens: [
+          { nicho: "Beleza",  titulo: "Sérum de vitamina C: antes e depois", descricao: "Vídeo UGC para anúncio",       gradiente: "laranja",  imagem: "", alt: "Frasco de sérum sobre a pia do banheiro" },
+          { nicho: "Beleza",  titulo: "Maquiagem pronta em cinco minutos",   descricao: "Tutorial para reels",          gradiente: "pordosol", imagem: "", alt: "Tilieh aplicando maquiagem em frente ao espelho" },
+          { nicho: "Casa",    titulo: "Organização da despensa",             descricao: "Antes e depois com potes",     gradiente: "areia",    imagem: "", alt: "Despensa organizada com potes de vidro" },
+          { nicho: "Casa",    titulo: "Tour pelo cantinho do café",          descricao: "Publicação no perfil",         gradiente: "nevoa",    imagem: "", alt: "Cantinho do café decorado" },
+          { nicho: "Comida",  titulo: "Receita de 15 minutos",               descricao: "Vídeo UGC com receita",        gradiente: "laranja",  imagem: "", alt: "Prato de massa sendo finalizado" },
+          { nicho: "Comida",  titulo: "Prova às cegas de granola",           descricao: "Corte para anúncio",           gradiente: "areia",    imagem: "", alt: "Tigela de granola com frutas" },
+          { nicho: "Moda",    titulo: "Provador: jeans para todos os corpos", descricao: "Série de três vídeos",        gradiente: "royal",    imagem: "", alt: "Tilieh experimentando calças jeans no provador" },
+          { nicho: "Moda",    titulo: "Três looks com a mesma bolsa",        descricao: "Fotos de produto e reels",     gradiente: "noite",    imagem: "", alt: "Bolsa combinada com três roupas diferentes" },
+          { nicho: "Fitness", titulo: "Treino em casa com elástico",         descricao: "Vídeo UGC para anúncio",       gradiente: "royal",    imagem: "", alt: "Tilieh treinando com elástico na sala" },
+          { nicho: "Fitness", titulo: "Minha garrafinha de todo dia",        descricao: "Unboxing e rotina",            gradiente: "nevoa",    imagem: "", alt: "Garrafa térmica sobre a mesa ao lado de um tapete de yoga" }
+        ]
+      },
+
+      // EDITE AQUI: seus serviços.
+      servicos: {
+        titulo: "Como eu te *ajudo*",
+        intro: "Escolha um formato avulso ou monte um pacote. Todos incluem roteiro, gravação, edição e entrega pronta para publicar.",
+        itens: [
+          { titulo: "Vídeo UGC", descricao: "Vídeos curtos e naturais, com roteiro e gancho pensados para prender a atenção e mostrar o produto em uso real." },
+          { titulo: "Corte para anúncio", descricao: "Edição com variações de gancho, legenda e chamada para ação, prontas para testar no Meta Ads e no TikTok Ads." },
+          { titulo: "Fotos de produto", descricao: "Fotos em ambiente real e com luz natural para site, marketplace, catálogo e redes sociais." },
+          { titulo: "Unboxing", descricao: "A primeira impressão do cliente gravada com emoção genuína, do pacote fechado até o primeiro uso." },
+          { titulo: "Publicação no perfil", descricao: "Seu conteúdo publicado no meu perfil, para uma audiência engajada que confia nas minhas indicações." },
+          { titulo: "Pacote mensal", descricao: "Volume fixo de vídeos por mês, calendário combinado com antecedência e prioridade na minha agenda." }
+        ]
+      },
+
+      // EDITE AQUI: números, resultados de campanha e depoimentos.
+      // Nos contadores: "valor" é só o número (use ponto para decimal, ex.: 4.9),
+      // "casas" é quantas casas decimais mostrar, "antes" e "depois" são textos ao redor do número.
+      numeros: {
+        titulo: "Resultados que *falam* por mim",
+        intro: "Conteúdo bonito é bom. Conteúdo que traz resultado é melhor ainda. Veja o que as marcas conquistaram com os meus vídeos.",
+        contadores: [
+          { valor: 4.9, casas: 1, antes: "",  depois: "/5",    legenda: "nota média dada pelas marcas" },
+          { valor: 87,  casas: 0, antes: "",  depois: "%",     legenda: "das marcas voltam a me contratar" },
+          { valor: 5,   casas: 0, antes: "",  depois: " dias", legenda: "de prazo médio de entrega" },
+          { valor: 3.1, casas: 1, antes: "+", depois: "M",     legenda: "de alcance no meu maior vídeo" }
+        ],
+        // Atenção: resultados e depoimentos abaixo são exemplos. Troque pelos dados reais das suas campanhas.
+        resultados: [
+          { metrica: "+38%", texto: "de aumento nas vendas no mês da campanha com quatro vídeos UGC.", marca: "Marca de dermocosméticos" },
+          { metrica: "27%",  texto: "de redução no custo por aquisição usando meus cortes para anúncio.", marca: "E-commerce de casa e decoração" },
+          { metrica: "3x",   texto: "mais retorno sobre o investimento em anúncios em relação aos criativos de estúdio.", marca: "Marca de moda feminina" }
+        ],
+        depoimentos: [
+          { texto: "A Tilieh entende o briefing de primeira. Os vídeos dela viraram nossos melhores criativos e baixaram o custo das campanhas.", nome: "Camila Rocha", empresa: "Gerente de marketing, Aurora Cosméticos" },
+          { texto: "Entrega no prazo, comunicação fácil e um conteúdo que parece espontâneo de verdade. Já estamos no terceiro pacote com ela.", nome: "Rafael Mendes", empresa: "Fundador, Casa Lume" },
+          { texto: "O unboxing que ela gravou foi o vídeo mais compartilhado da nossa história. Profissional do início ao fim.", nome: "Juliana Prado", empresa: "Coordenadora de mídia, Vento Moda" }
+        ]
+      },
+
+      // EDITE AQUI: seção de contato.
+      contato: {
+        titulo: "Bora criar *juntos*?",
+        intro: "Me conta sobre a sua marca e o produto que você quer mostrar. Respondo em até 24 horas úteis com ideias e uma proposta sob medida.",
+        mensagemWhatsapp: "Olá, Tilieh! Vi seu portfólio e quero conversar sobre uma campanha.",
+        assuntoEmail: "Proposta de parceria"
+      }
+    };
+    /* ================= FIM DA CONFIGURAÇÃO =================
+       Daqui para baixo é o funcionamento do site. Não precisa mexer. */
+
+    document.documentElement.classList.add("js");
+
+    const $ = (seletor) => document.querySelector(seletor);
+
+    // Protege os textos e transforma *palavra* em itálico
+    function esc(t) {
+      return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function fmt(t) { return esc(t).replace(/\*(.+?)\*/g, "<em>$1</em>"); }
+
+    // Monta um bloco de foto: usa a imagem se existir, senão o gradiente
+    function aplicarFoto(el, item) {
+      if (item.imagem) {
+        el.style.backgroundImage = "url('" + encodeURI(item.imagem) + "')";
+      } else {
+        el.style.backgroundImage = CONFIG.gradientes[item.gradiente] || CONFIG.gradientes.royal;
+        el.classList.add("sem-imagem");
+      }
+      el.setAttribute("role", "img");
+      el.setAttribute("aria-label", item.alt || "");
+    }
+    function blocoFoto(item, classe = "", conteudo = "") {
+      const estilo = item.imagem
+        ? "background-image:url('" + encodeURI(item.imagem) + "')"
+        : "background-image:" + (CONFIG.gradientes[item.gradiente] || CONFIG.gradientes.royal);
+      return `<div class="foto ${classe} ${item.imagem ? "" : "sem-imagem"}" style="${estilo}" role="img" aria-label="${esc(item.alt || "")}">${conteudo}</div>`;
+    }
+
+    const P = CONFIG.perfil;
+    const partesNome = P.nome.trim().split(" ");
+    const ultimoNome = partesNome.pop();
+    const nomeEstilizado = `${esc(partesNome.join(" "))} <em>${esc(ultimoNome)}</em>`;
+    const linkWhats = "https://wa.me/55" + P.whatsapp.replace(/\D/g, "") + "?text=" + encodeURIComponent(CONFIG.contato.mensagemWhatsapp);
+    const linkInsta = "https://www.instagram.com/" + P.instagram + "/";
+    const telefoneBonito = P.whatsapp.replace(/\D/g, "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+
+    // ---- Capa ----
+    $("#logo").innerHTML = nomeEstilizado;
+    $("#capa-profissao").textContent = P.profissao;
+    $("#capa-titulo").innerHTML = nomeEstilizado;
+    $("#capa-frase").textContent = CONFIG.capa.frase;
+    $("#capa-selo").textContent = CONFIG.capa.selo;
+    aplicarFoto($("#capa-foto"), CONFIG.capa.foto);
+    $("#capa-numeros").innerHTML = CONFIG.capa.numeros
+      .map((n) => `<li><strong>${esc(n.valor)}</strong><span>${esc(n.rotulo)}</span></li>`).join("");
+
+    const listaMarcas = CONFIG.marcas.map((m) => `<li>${esc(m)}</li>`).join("");
+    $("#faixa-trilho").innerHTML = `<ul>${listaMarcas}</ul><ul aria-hidden="true">${listaMarcas}</ul>`;
+
+    // ---- Sobre ----
+    $("#sobre-titulo").innerHTML = fmt(CONFIG.sobre.titulo);
+    aplicarFoto($("#sobre-foto"), CONFIG.sobre.foto);
+    $("#sobre-paragrafos").innerHTML = CONFIG.sobre.paragrafos.map((p) => `<p class="reveal">${fmt(p)}</p>`).join("");
+    $("#entregas-titulo").textContent = CONFIG.sobre.entregasTitulo;
+    $("#entregas-lista").innerHTML = CONFIG.sobre.entregas.map((e) => `<li>${esc(e)}</li>`).join("");
+
+    // ---- Destaques ----
+    $("#destaques-titulo").innerHTML = fmt(CONFIG.destaques.titulo);
+    $("#destaques-intro").textContent = CONFIG.destaques.intro;
+    $("#destaques-grade").innerHTML = CONFIG.destaques.itens.map((d) => `
+      <a class="card-video reveal" href="${esc(d.link)}" target="_blank" rel="noopener"
+         aria-label="Assistir: ${esc(d.titulo)}. ${esc(d.numero)} ${esc(d.rotuloNumero)}. Abre em nova aba">
+        ${blocoFoto(d, "", `<span class="play" aria-hidden="true"></span>${d.duracao ? `<span class="duracao" aria-hidden="true">${esc(d.duracao)}</span>` : ""}`)}
+        <div class="info">
+          <span class="numero">${esc(d.numero)}</span>
+          <span class="numero-rotulo">${esc(d.rotuloNumero)}</span>
+          <h3>${fmt(d.titulo)}</h3>
+          <p>${esc(d.contexto)}</p>
+        </div>
+      </a>`).join("");
+
+    // ---- Trabalhos ----
+    const T = CONFIG.trabalhos;
+    $("#trabalhos-titulo").innerHTML = fmt(T.titulo);
+    $("#trabalhos-intro").textContent = T.intro;
+    $("#filtros").innerHTML = ["Todos", ...T.nichos]
+      .map((n, i) => `<button type="button" class="filtro" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
+    $("#galeria").innerHTML = T.itens.map((t) => `
+      <li class="trabalho reveal" data-nicho="${esc(t.nicho)}">
+        ${blocoFoto(t, "", `<span class="etiqueta">${esc(t.nicho)}</span>`)}
+        <h3>${fmt(t.titulo)}</h3>
+        <p>${esc(t.descricao)}</p>
+      </li>`).join("");
+
+    $("#filtros").addEventListener("click", (e) => {
+      const botao = e.target.closest(".filtro");
+      if (!botao) return;
+      const filtro = botao.dataset.filtro;
+      document.querySelectorAll(".filtro").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
+      let total = 0;
+      document.querySelectorAll(".trabalho").forEach((item) => {
+        const mostrar = filtro === "Todos" || item.dataset.nicho === filtro;
+        item.hidden = !mostrar;
+        item.classList.remove("entrando");
+        if (mostrar) {
+          total++;
+          item.classList.add("visivel");
+          void item.offsetWidth;
+          item.classList.add("entrando");
+        }
+      });
+      $("#filtro-aviso").textContent = `Mostrando ${total} ${total === 1 ? "trabalho" : "trabalhos"}${filtro === "Todos" ? "" : " de " + filtro}.`;
+    });
+
+    // ---- Serviços ----
+    $("#servicos-titulo").innerHTML = fmt(CONFIG.servicos.titulo);
+    $("#servicos-intro").textContent = CONFIG.servicos.intro;
+    $("#servicos-grade").innerHTML = CONFIG.servicos.itens.map((s, i) => `
+      <li class="reveal">
+        <article class="servico">
+          <span class="num" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span>
+          <h3>${fmt(s.titulo)}</h3>
+          <p>${esc(s.descricao)}</p>
+        </article>
+      </li>`).join("");
+
+    // ---- Números e depoimentos ----
+    const N = CONFIG.numeros;
+    const formatar = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    $("#numeros-titulo").innerHTML = fmt(N.titulo);
+    $("#numeros-intro").textContent = N.intro;
+    $("#contadores").innerHTML = N.contadores.map((c) => {
+      const final = c.antes + formatar(c.valor, c.casas) + c.depois;
+      return `<li class="contador">
+        <span class="valor" aria-hidden="true" data-valor="${c.valor}" data-casas="${c.casas}" data-antes="${esc(c.antes)}" data-depois="${esc(c.depois)}">${esc(final)}</span>
+        <span class="sr-only">${esc(final)}</span>
+        <span class="legenda">${esc(c.legenda)}</span>
+      </li>`;
+    }).join("");
+    $("#resultados").innerHTML = N.resultados.map((r) => `
+      <li class="reveal">
+        <article class="resultado">
+          <span class="metrica">${esc(r.metrica)}</span>
+          <p>${esc(r.texto)}</p>
+          <span class="marca">${esc(r.marca)}</span>
+        </article>
+      </li>`).join("");
+    $("#depoimentos").innerHTML = N.depoimentos.map((d) => `
+      <figure class="depoimento reveal">
+        <span class="aspas" aria-hidden="true">“</span>
+        <blockquote><p>${esc(d.texto)}</p></blockquote>
+        <figcaption><strong>${esc(d.nome)}</strong><span>${esc(d.empresa)}</span></figcaption>
+      </figure>`).join("");
+
+    function animarContador(el) {
+      const alvo = parseFloat(el.dataset.valor);
+      const casas = parseInt(el.dataset.casas, 10) || 0;
+      const duracao = 1700;
+      const inicio = performance.now();
+      function passo(agora) {
+        const p = Math.min((agora - inicio) / duracao, 1);
+        const suave = 1 - Math.pow(1 - p, 3);
+        el.textContent = el.dataset.antes + formatar(alvo * suave, casas) + el.dataset.depois;
+        if (p < 1) requestAnimationFrame(passo);
+      }
+      requestAnimationFrame(passo);
+    }
+
+    // ---- Contato ----
+    $("#contato-titulo").innerHTML = fmt(CONFIG.contato.titulo);
+    $("#contato-intro").textContent = CONFIG.contato.intro;
+    $("#contato-diretos").innerHTML = `
+      <a href="${linkWhats}" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>${esc(telefoneBonito)}</strong></span><span class="seta" aria-hidden="true">↗</span></a>
+      <a href="mailto:${esc(P.email)}"><span><small>E-mail</small><strong>${esc(P.email)}</strong></span><span class="seta" aria-hidden="true">↗</span></a>
+      <a href="${linkInsta}" target="_blank" rel="noopener"><span><small>Instagram</small><strong>@${esc(P.instagram)}</strong></span><span class="seta" aria-hidden="true">↗</span></a>`;
+
+    $("#formulario").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const status = $("#status");
+      if (!form.checkValidity()) {
+        status.style.color = "#a12a1a";
+        status.textContent = "Preencha nome, um e-mail válido e a mensagem, por favor.";
+        form.querySelector(":invalid").focus();
+        return;
+      }
+      const nome = form.nome.value.trim();
+      const email = form.email.value.trim();
+      const mensagem = form.mensagem.value.trim();
+      const corpo = `Olá, Tilieh!\n\n${mensagem}\n\n${nome}\n${email}`;
+      window.location.href = `mailto:${P.email}?subject=${encodeURIComponent(CONFIG.contato.assuntoEmail + ": " + nome)}&body=${encodeURIComponent(corpo)}`;
+      status.style.color = "";
+      status.textContent = "Prontinho! Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só clicar em enviar.";
+      form.reset();
+    });
+
+    // ---- Rodapé ----
+    $("#rodape-nome").innerHTML = nomeEstilizado;
+    const redes = [{ nome: "Instagram", url: linkInsta }];
+    if (P.tiktok) redes.push({ nome: "TikTok", url: "https://www.tiktok.com/@" + P.tiktok });
+    redes.push({ nome: "WhatsApp", url: linkWhats }, { nome: "E-mail", url: "mailto:" + P.email });
+    $("#rodape-redes").innerHTML = redes.map((r) =>
+      `<li><a href="${esc(r.url)}"${r.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(r.nome)}</a></li>`).join("");
+    $("#direitos").textContent = `© ${new Date().getFullYear()} ${P.nome}. Todos os direitos reservados.`;
+
+    // ---- Menu fixo e menu-sanduíche ----
+    const topo = $("#topo");
+    const menu = $("#menu");
+    const menuBtn = $("#menu-btn");
+    function fecharMenu() {
+      menu.classList.remove("aberto");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Abrir menu");
+    }
+    menuBtn.addEventListener("click", () => {
+      const abrir = !menu.classList.contains("aberto");
+      menu.classList.toggle("aberto", abrir);
+      menuBtn.setAttribute("aria-expanded", String(abrir));
+      menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+    });
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) fecharMenu(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); menuBtn.focus(); }
+    });
+    window.addEventListener("resize", () => { if (window.innerWidth > 900) fecharMenu(); });
+    window.addEventListener("scroll", () => topo.classList.toggle("rolou", window.scrollY > 10), { passive: true });
+
+    // ---- Animações de entrada (IntersectionObserver) ----
+    const poucoMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // pequeno atraso em cascata para itens lado a lado
+    document.querySelectorAll(".destaques-grade, .galeria, .servicos-grade, .resultados, .depoimentos").forEach((grupo) => {
+      [...grupo.children].forEach((filho, i) => { filho.style.transitionDelay = (i % 3) * 0.12 + "s"; });
+    });
+
+    if ("IntersectionObserver" in window && !poucoMovimento) {
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((ent) => {
+          if (ent.isIntersecting) {
+            ent.target.classList.add("visivel");
+            observador.unobserve(ent.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".reveal").forEach((el) => observador.observe(el));
+
+      const observaContador = new IntersectionObserver((entradas) => {
+        entradas.forEach((ent) => {
+          if (ent.isIntersecting) {
+            ent.target.querySelectorAll(".valor").forEach(animarContador);
+            observaContador.unobserve(ent.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      observaContador.observe($("#contadores"));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visivel"));
+    }
+  </script>
+</body>
+</html>
