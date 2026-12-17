@@ -6,6 +6,27 @@
   <title>Tilieh Arnoni | Estrategista e UGC creator</title>
   <meta name="description" content="Tilieh Arnoni, estrategista e UGC creator. Vídeos autênticos que fazem marcas venderem mais.">
 
+  <!-- Ícone da aba do navegador e da tela inicial do celular (monograma TA) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="fotos/icone-32.png">
+  <link rel="apple-touch-icon" href="fotos/icone-180.png">
+  <meta name="theme-color" content="#0049a4">
+
+  <!-- Cartão que aparece quando o link é compartilhado (WhatsApp, LinkedIn, Instagram...).
+       ATENÇÃO: quando o site passar para portfolio.tilieharnoni.com.br,
+       troque o endereço https://tilieh.github.io/portfolio/ nas três linhas abaixo. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Tilieh Arnoni">
+  <meta property="og:title" content="Tilieh Arnoni | Estrategista e UGC creator">
+  <meta property="og:description" content="+170 vídeos e +100 marcas atendidas. Conteúdo autêntico com estratégia, que faz marcas venderem mais.">
+  <meta property="og:url" content="https://tilieh.github.io/portfolio/">
+  <meta property="og:image" content="https://tilieh.github.io/portfolio/fotos/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tilieh Arnoni, estrategista e UGC creator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://tilieh.github.io/portfolio/fotos/compartilhar.jpg">
+
   <!-- Fontes do Google Fonts: Lora (títulos e números) e Montserrat (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,6 +50,7 @@
       --serifada: "Lora", Georgia, serif;
       --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
       --altura-menu: 72px;
+      --margem: clamp(20px, 5vw, 48px); /* espaço nas laterais da página */
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -69,7 +91,7 @@
     }
 
     .container {
-      width: min(1180px, 100% - 2 * clamp(20px, 5vw, 48px));
+      width: min(1180px, 100% - 2 * var(--margem));
       margin-inline: auto;
     }
 
@@ -174,6 +196,41 @@
       white-space: nowrap;
     }
     .logo em { font-style: italic; color: var(--azul); }
+    .logo { display: inline-flex; align-items: center; gap: 12px; }
+    /* Monograma TA: círculo azul com o T reto e o A em itálico */
+    .monograma { width: 40px; height: 40px; flex: none; transition: transform 0.4s; }
+    .logo:hover .monograma { transform: rotate(-8deg); }
+
+    /* Botão de idioma PT / EN */
+    .menu { margin-left: auto; }
+    .idioma {
+      display: inline-flex; align-items: center; gap: 2px; flex: none;
+      padding: 3px; border-radius: 999px;
+      background: #fff; box-shadow: var(--sombra-leve);
+      border: 1px solid rgba(20, 17, 13, 0.08);
+    }
+    .idioma button {
+      display: inline-flex; align-items: baseline; gap: 5px;
+      border: 0; background: transparent; color: var(--tinta-2);
+      font-family: var(--sans); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.02em;
+      padding: 7px 13px; border-radius: 999px; cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+    .idioma button small { font-size: 0.62rem; font-weight: 700; opacity: 0.75; }
+    .idioma button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+    .idioma button:not([aria-pressed="true"]):hover { color: var(--azul); }
+
+    /* ===== ONDA: elemento gráfico que lembra o mar e o surf ===== */
+    .onda { display: block; width: 100%; height: 28px; overflow: visible; }
+    .onda path { fill: none; stroke: currentColor; stroke-width: 1.6; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+    .onda-divisor { color: var(--azul); opacity: 0.55; max-width: 520px; margin: 0 auto clamp(56px, 8vw, 96px); }
+    .contadores-caixa { position: relative; }
+    .contadores-caixa .onda {
+      position: absolute; left: 0; right: 0; top: 50%; height: 60px;
+      transform: translateY(-50%); color: var(--laranja); opacity: 0.35;
+      pointer-events: none; z-index: 0;
+    }
+    .contadores-caixa .contadores { position: relative; z-index: 1; }
     .menu {
       display: flex; align-items: center; gap: clamp(16px, 2.4vw, 34px);
       list-style: none; margin: 0; padding: 0;
@@ -216,8 +273,10 @@
     .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
     .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-    @media (max-width: 900px) {
-      .menu-btn { display: block; }
+    @media (max-width: 1080px) {
+      .menu-btn { display: block; order: 3; }
+      .idioma { order: 2; margin-left: auto; }
+      .nav { gap: 14px; }
       .menu {
         position: fixed;
         top: var(--altura-menu); left: 0; right: 0;
@@ -394,7 +453,8 @@
 
     /* ===== 3. DESTAQUES ===== */
     .destaques { background: var(--papel); }
-    .destaques-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); }
+    /* As colunas se ajustam à quantidade de destaques (2 ou 3) e ficam centralizadas. */
+    .destaques-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 360px)); justify-content: center; gap: clamp(20px, 3vw, 36px); }
     .card-video {
       display: block; text-decoration: none; color: inherit;
       border-radius: var(--raio-grande);
@@ -451,6 +511,8 @@
     }
     .filtro:hover { border-color: var(--tinta); }
     .filtro[aria-pressed="true"] { background: var(--tinta); color: var(--creme); border-color: var(--tinta); }
+    .filtro small { font-size: 0.72em; font-weight: 600; opacity: 0.55; margin-left: 2px; }
+    .dica-arraste { display: none; }
     .galeria {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
@@ -548,6 +610,47 @@
     .servico h3 { font-size: 1.55rem; margin-bottom: 12px; }
     .servico p { color: var(--tinta-2); margin: 0; font-size: 0.97rem; }
 
+    /* ===== FOTOS ===== */
+    .fotos-grade {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: clamp(10px, 1.6vw, 20px);
+      list-style: none; margin: 0; padding: 0;
+    }
+    .foto-btn {
+      display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+      aspect-ratio: 9 / 16; overflow: hidden;
+      border-radius: var(--raio); background: var(--creme-2);
+      box-shadow: var(--sombra-leve);
+    }
+    .foto-btn img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.8s cubic-bezier(.2, .7, .2, 1), filter 0.4s;
+    }
+    .foto-btn:hover img { transform: scale(1.04); }
+    .foto-btn:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+
+    /* Visualizador de fotos (abre ao clicar) */
+    .visor {
+      border: 0; padding: 0; background: transparent;
+      width: min(94vw, 560px); max-height: 94vh; overflow: visible;
+    }
+    .visor::backdrop { background: rgba(20, 17, 13, 0.88); }
+    .visor img {
+      display: block; width: 100%; max-height: 86vh; object-fit: contain;
+      border-radius: var(--raio);
+    }
+    .visor-barra {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      color: var(--creme); margin-top: 12px; font-size: 0.9rem;
+    }
+    .visor button {
+      width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+      border: 1.5px solid rgba(243, 238, 233, 0.5); background: rgba(20, 17, 13, 0.4);
+      color: var(--creme); font-size: 1.3rem; line-height: 1;
+    }
+    .visor button:hover { background: var(--azul); border-color: var(--azul); }
+    .visor .visor-fechar { position: absolute; top: -14px; right: -14px; background: var(--tinta); }
+
     /* ===== 6. NÚMEROS E DEPOIMENTOS ===== */
     .contadores {
       display: grid; grid-template-columns: repeat(4, 1fr);
@@ -623,7 +726,29 @@
       right: -160px; top: -200px;
     }
     .painel .rotulo { color: var(--creme); }
-    .painel h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+    .painel h2 { font-size: clamp(2.4rem, 4.2vw, 3.5rem); }
+
+    /* Foto do contato: recorte em arco, com borda creme e um anel pêssego atrás */
+    .contato-cabeca {
+      display: grid; grid-template-columns: 1fr auto;
+      gap: clamp(18px, 3vw, 32px); align-items: end;
+    }
+    .contato-foto { position: relative; margin: 0; width: clamp(112px, 11vw, 150px); }
+    .contato-foto[hidden] { display: none; }
+    .contato-foto::before {
+      content: ""; position: absolute; top: -16px; right: -18px;
+      width: 78%; aspect-ratio: 1; border-radius: 50%;
+      border: 1.5px solid #ffd29e;
+    }
+    .contato-foto img {
+      position: relative; display: block; width: 100%; height: auto;
+      aspect-ratio: 3 / 4; object-fit: cover; object-position: center 30%;
+      border-radius: 999px 999px 18px 18px;
+      border: 4px solid var(--creme);
+      box-shadow: 0 22px 40px -20px rgba(0, 0, 0, 0.55);
+      transform: rotate(3deg); transition: transform 0.5s;
+    }
+    .contato-foto:hover img { transform: rotate(0deg); }
     .painel h2 em { color: #ffd29e; }
     .painel .intro-secao { color: #e2e9f4; }
     .contato-local {
@@ -706,6 +831,7 @@
     /* ===== RESPONSIVO ===== */
     @media (max-width: 1000px) {
       .contadores { grid-template-columns: repeat(2, 1fr); }
+      .fotos-grade { grid-template-columns: repeat(3, 1fr); }
       .contador:nth-child(3) { border-left: 0; }
       .contador:nth-child(n+3) { border-top: 1px solid rgba(20, 17, 13, 0.18); }
     }
@@ -716,6 +842,62 @@
       .destaques-grade { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; gap: 56px; }
       .capa-selo { left: 12px; }
       .capa-circulo { right: -6px; }
+    }
+    @media (max-width: 600px) {
+      /* --- Celular: destaques em carrossel, deslizando para o lado --- */
+      .destaques-grade {
+        display: flex; justify-content: flex-start; gap: 16px; max-width: none;
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+        margin-inline: calc(-1 * var(--margem)); padding: 6px var(--margem) 18px;
+        scroll-padding-inline: var(--margem);
+      }
+      .destaques-grade::-webkit-scrollbar { display: none; }
+      .destaques-grade .card-video { flex: 0 0 78%; scroll-snap-align: start; }
+      .card-video:hover { transform: none; }
+      .card-video h3 { font-size: 1.2rem; margin-top: 12px; }
+      .card-video p { font-size: 0.86rem; }
+      .dica-arraste {
+        display: block; text-align: center; margin: 6px 0 0;
+        font-size: 0.82rem; color: var(--tinta-2);
+      }
+
+      /* --- Celular: filtros numa linha só, deslizando para o lado --- */
+      .filtros {
+        flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+        margin-inline: calc(-1 * var(--margem)); padding: 4px var(--margem) 8px;
+        margin-bottom: 22px;
+      }
+      .filtros::-webkit-scrollbar { display: none; }
+      .filtro { flex: none; padding: 9px 16px; font-size: 0.86rem; }
+
+      /* --- Celular: mural em duas colunas, com o nome por cima do vídeo --- */
+      .galeria { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .trabalho { position: relative; }
+      .trabalho .etiqueta { display: none; }
+      .video-btn { border-radius: 16px; }
+      .video-btn:hover { transform: none; }
+      .video-btn .play { width: 44px; height: 44px; }
+      .video-btn .play::before { border-width: 7px 0 7px 12px; margin-left: 3px; }
+      .trabalho-info {
+        position: absolute; left: 8px; right: 8px; bottom: 8px;
+        padding: 8px 11px; border-radius: 12px;
+        background: rgba(250, 247, 243, 0.84);
+        -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        pointer-events: none; /* o toque passa para o vídeo */
+      }
+      .trabalho .trabalho-info h3 { font-size: 0.95rem; margin: 0; line-height: 1.2; }
+      .trabalho .trabalho-info p { font-size: 0.72rem; margin: 2px 0 0; line-height: 1.3; }
+      .mais-caixa { margin-top: 28px; }
+
+      .fotos-grade { grid-template-columns: repeat(2, 1fr); }
+      .contato-cabeca { grid-template-columns: 1fr; }
+      .contato-foto { order: -1; margin: 10px 0 18px; }
+      .visor .visor-fechar { top: 8px; right: 8px; }
+    }
+    @media (max-width: 440px) {
+      .logo > span { display: none; } /* em telas bem pequenas, o menu mostra só o monograma */
+      .idioma button { padding: 7px 10px; }
+      .idioma button small { display: none; }
     }
     @media (max-width: 520px) {
       .capa-numeros { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
@@ -738,23 +920,29 @@
   </style>
 </head>
 <body>
-  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
 
   <!-- 1. CAPA: menu fixo -->
   <header class="topo" id="topo">
-    <nav class="nav container" aria-label="Menu principal">
+    <nav class="nav container" aria-label="Menu principal" data-i18n-aria="menuAria">
       <a href="#capa" class="logo" id="logo"></a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
         <span></span><span></span><span></span>
       </button>
       <ul class="menu" id="menu">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#destaques">Destaques</a></li>
-        <li><a href="#trabalhos">Mural</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#numeros">Números</a></li>
-        <li><a href="#contato" class="menu-cta">Contato</a></li>
+        <li><a href="#sobre" data-i18n="menuSobre">Sobre</a></li>
+        <li><a href="#destaques" data-i18n="menuDestaques">Destaques</a></li>
+        <li><a href="#trabalhos" data-i18n="menuMural">Mural</a></li>
+        <li><a href="#fotos" data-i18n="menuFotos">Fotos</a></li>
+        <li><a href="#servicos" data-i18n="menuServicos">Serviços</a></li>
+        <li><a href="#numeros" data-i18n="menuNumeros">Números</a></li>
+        <li><a href="#contato" class="menu-cta" data-i18n="menuContato">Contato</a></li>
       </ul>
+      <!-- Botão de idioma: troca o site inteiro entre português e inglês -->
+      <div class="idioma" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR"><small>BR</small>PT</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en"><small>US</small>EN</button>
+      </div>
     </nav>
   </header>
 
@@ -767,8 +955,8 @@
           <h1 id="capa-titulo" class="reveal"></h1>
           <p class="capa-frase reveal" id="capa-frase"></p>
           <div class="botoes reveal">
-            <a href="#contato" class="btn btn-cheio">Falar comigo</a>
-            <a href="#trabalhos" class="btn btn-vazado">Ver os trabalhos</a>
+            <a href="#contato" class="btn btn-cheio" data-i18n="btnFalar">Falar comigo</a>
+            <a href="#trabalhos" class="btn btn-vazado" data-i18n="btnTrabalhos">Ver os trabalhos</a>
           </div>
           <ul class="capa-numeros reveal" id="capa-numeros"></ul>
         </div>
@@ -779,7 +967,7 @@
         </div>
       </div>
       <div class="faixa">
-        <p class="faixa-titulo" id="faixa-titulo">Marcas com quem já trabalhei</p>
+        <p class="faixa-titulo" id="faixa-titulo" data-i18n="faixaTitulo">Marcas com quem já trabalhei</p>
         <div class="faixa-trilho" id="faixa-trilho"></div>
       </div>
     </section>
@@ -789,11 +977,11 @@
       <div class="container sobre-grade">
         <div class="sobre-lado reveal">
           <div class="foto sobre-foto" id="sobre-foto"></div>
-          <ul class="fatos" id="sobre-fatos" aria-label="Um pouco sobre mim"></ul>
+          <ul class="fatos" id="sobre-fatos" aria-label="Um pouco sobre mim" data-i18n-aria="fatosAria"></ul>
           <figure class="certificado" id="sobre-certificado" hidden></figure>
         </div>
         <div class="sobre-texto">
-          <p class="rotulo reveal">Sobre mim</p>
+          <p class="rotulo reveal" data-i18n="rotSobre">Sobre mim</p>
           <h2 class="titulo-secao reveal" id="sobre-titulo"></h2>
           <div id="sobre-paragrafos"></div>
           <div class="entregas reveal">
@@ -808,11 +996,12 @@
     <section class="secao destaques" id="destaques" aria-labelledby="destaques-titulo">
       <div class="container">
         <div class="cabeca-secao">
-          <p class="rotulo reveal">Destaques</p>
+          <p class="rotulo reveal" data-i18n="rotDestaques">Destaques</p>
           <h2 class="titulo-secao reveal" id="destaques-titulo"></h2>
           <p class="intro-secao reveal" id="destaques-intro"></p>
         </div>
         <div class="destaques-grade" id="destaques-grade"></div>
+        <p class="dica-arraste" id="dica-arraste" aria-hidden="true" data-i18n="dicaArraste">arraste para o lado →</p>
       </div>
     </section>
 
@@ -820,11 +1009,11 @@
     <section class="secao" id="trabalhos" aria-labelledby="trabalhos-titulo">
       <div class="container">
         <div class="cabeca-secao">
-          <p class="rotulo reveal">Mural</p>
+          <p class="rotulo reveal" data-i18n="rotMural">Mural</p>
           <h2 class="titulo-secao reveal" id="trabalhos-titulo"></h2>
           <p class="intro-secao reveal" id="trabalhos-intro"></p>
         </div>
-        <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho"></div>
+        <div class="filtros reveal" id="filtros" role="group" aria-label="Filtrar trabalhos por nicho" data-i18n-aria="filtrosAria"></div>
         <p class="sr-only" id="filtro-aviso" aria-live="polite"></p>
         <ul class="galeria" id="galeria"></ul>
         <div class="mais-caixa">
@@ -837,17 +1026,43 @@
     <dialog class="player" id="player" aria-labelledby="player-titulo">
       <div class="player-barra">
         <strong id="player-titulo"></strong>
-        <span><a id="player-link" href="#" target="_blank" rel="noopener">Abrir no YouTube</a></span>
-        <button type="button" class="player-fechar" id="player-fechar" aria-label="Fechar vídeo">×</button>
+        <span><a id="player-link" href="#" target="_blank" rel="noopener" data-i18n="abrirYoutube">Abrir no YouTube</a></span>
+        <button type="button" class="player-fechar" id="player-fechar" aria-label="Fechar vídeo" data-i18n-aria="fecharVideo">×</button>
       </div>
       <div class="player-caixa" id="player-caixa"></div>
+    </dialog>
+
+    <!-- 4B. FOTOS -->
+    <section class="secao" id="fotos" aria-labelledby="fotos-titulo">
+      <div class="container">
+        <div class="cabeca-secao">
+          <p class="rotulo reveal" data-i18n="rotFotos">Fotos</p>
+          <h2 class="titulo-secao reveal" id="fotos-titulo"></h2>
+          <p class="intro-secao reveal" id="fotos-intro"></p>
+        </div>
+        <ul class="fotos-grade" id="fotos-grade"></ul>
+        <div class="mais-caixa">
+          <button type="button" class="btn btn-vazado" id="mais-fotos" hidden></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Janela que mostra a foto grande -->
+    <dialog class="visor" id="visor" aria-label="Foto">
+      <img id="visor-img" src="" alt="">
+      <div class="visor-barra">
+        <button type="button" id="visor-anterior" aria-label="Foto anterior" data-i18n-aria="fotoAnterior">‹</button>
+        <span id="visor-contagem" aria-live="polite"></span>
+        <button type="button" id="visor-proxima" aria-label="Próxima foto" data-i18n-aria="fotoProxima">›</button>
+      </div>
+      <button type="button" class="visor-fechar" id="visor-fechar" aria-label="Fechar foto" data-i18n-aria="fecharFoto">×</button>
     </dialog>
 
     <!-- 5. COMO EU TE AJUDO -->
     <section class="secao servicos" id="servicos" aria-labelledby="servicos-titulo">
       <div class="container">
         <div class="cabeca-secao">
-          <p class="rotulo reveal">Serviços</p>
+          <p class="rotulo reveal" data-i18n="rotServicos">Serviços</p>
           <h2 class="titulo-secao reveal" id="servicos-titulo"></h2>
           <p class="intro-secao reveal" id="servicos-intro"></p>
         </div>
@@ -859,16 +1074,19 @@
     <section class="secao" id="numeros" aria-labelledby="numeros-titulo">
       <div class="container">
         <div class="cabeca-secao">
-          <p class="rotulo reveal">Números</p>
+          <p class="rotulo reveal" data-i18n="rotNumeros">Números</p>
           <h2 class="titulo-secao reveal" id="numeros-titulo"></h2>
           <p class="intro-secao reveal" id="numeros-intro"></p>
         </div>
-        <ul class="contadores reveal" id="contadores"></ul>
+        <div class="contadores-caixa reveal">
+          <svg class="onda" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 34 C 100 14, 200 14, 300 30 S 500 50, 600 32 S 800 10, 900 28 S 1100 50, 1200 26"/></svg>
+          <ul class="contadores" id="contadores"></ul>
+        </div>
 
-        <h3 class="subtitulo reveal">Resultados de <em>campanha</em></h3>
+        <h3 class="subtitulo reveal" data-i18n-html="subResultados">Resultados de <em>campanha</em></h3>
         <ul class="resultados" id="resultados"></ul>
 
-        <h3 class="subtitulo reveal">O que as marcas <em>dizem</em></h3>
+        <h3 class="subtitulo reveal" data-i18n-html="subDepoimentos">O que as marcas <em>dizem</em></h3>
         <div class="depoimentos" id="depoimentos"></div>
       </div>
     </section>
@@ -876,29 +1094,35 @@
     <!-- 7. BORA CRIAR JUNTOS -->
     <section class="secao" id="contato" aria-labelledby="contato-titulo">
       <div class="container">
+        <svg class="onda onda-divisor reveal" viewBox="0 0 520 28" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 14 C 45 2, 85 2, 130 14 S 215 26, 260 14 S 345 2, 390 14 S 475 26, 518 14"/></svg>
         <div class="painel reveal">
           <div>
-            <p class="rotulo">Contato</p>
-            <h2 id="contato-titulo"></h2>
+            <div class="contato-cabeca">
+              <div>
+                <p class="rotulo" data-i18n="rotContato">Contato</p>
+                <h2 id="contato-titulo"></h2>
+              </div>
+              <figure class="contato-foto" id="contato-foto" hidden></figure>
+            </div>
             <p class="intro-secao" id="contato-intro"></p>
             <p class="contato-local" id="contato-local" hidden></p>
             <div class="contato-diretos" id="contato-diretos"></div>
           </div>
           <form class="formulario" id="formulario" novalidate>
-            <h3>Me conta sobre a sua <em>marca</em></h3>
+            <h3 data-i18n-html="formTitulo">Me conta sobre a sua <em>marca</em></h3>
             <div class="campo">
-              <label for="f-nome">Seu nome</label>
+              <label for="f-nome" data-i18n="formNome">Seu nome</label>
               <input id="f-nome" name="nome" type="text" autocomplete="name" required>
             </div>
             <div class="campo">
-              <label for="f-email">Seu e-mail</label>
+              <label for="f-email" data-i18n="formEmail">Seu e-mail</label>
               <input id="f-email" name="email" type="email" autocomplete="email" required>
             </div>
             <div class="campo">
-              <label for="f-mensagem">Mensagem</label>
-              <textarea id="f-mensagem" name="mensagem" required placeholder="Qual é o produto, o objetivo da campanha e o prazo?"></textarea>
+              <label for="f-mensagem" data-i18n="formMensagem">Mensagem</label>
+              <textarea id="f-mensagem" name="mensagem" required placeholder="Qual é o produto, o objetivo da campanha e o prazo?" data-i18n-ph="formPlaceholder"></textarea>
             </div>
-            <button type="submit" class="btn">Enviar mensagem</button>
+            <button type="submit" class="btn" data-i18n="formEnviar">Enviar mensagem</button>
             <p class="status" id="status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -911,11 +1135,11 @@
     <div class="container">
       <div class="rodape-topo">
         <p class="rodape-nome" id="rodape-nome"></p>
-        <ul class="rodape-redes" id="rodape-redes" aria-label="Redes sociais"></ul>
+        <ul class="rodape-redes" id="rodape-redes" aria-label="Redes sociais" data-i18n-aria="redesAria"></ul>
       </div>
       <div class="rodape-base">
         <p id="direitos"></p>
-        <p><a href="#capa">Voltar ao topo ↑</a></p>
+        <p><a href="#capa" data-i18n="voltarTopo">Voltar ao topo ↑</a></p>
       </div>
     </div>
   </footer>
@@ -1009,9 +1233,10 @@
           "Com ganchos criativos e narrativas envolventes, gero desejo pelo seu produto ou serviço com estratégia, de forma autêntica e natural."
         ],
         // Tópicos embaixo da foto. "largo: true" faz o tópico ocupar a linha inteira.
-        // Ícones disponíveis: formacao, local, edicao, investidora, idade, surf, planeta
+        // Ícones disponíveis: formacao, gestao, local, edicao, investidora, idade, surf, planeta
         fatos: [
           { icone: "formacao",    titulo: "Formada em marketing", detalhe: "Especialização em estratégia de conteúdo", largo: true },
+          { icone: "gestao",      titulo: "UGC manager", detalhe: "Gestão de campanhas com vários creators", largo: true },
           { icone: "local",       titulo: "Ubatuba e Campinas, SP", detalhe: "Gravações no litoral e no interior", largo: true },
           { icone: "idade",       titulo: "37 anos" },
           { icone: "edicao",      titulo: "Edição criativa" },
@@ -1067,18 +1292,8 @@
             rotuloNumero: "visualizações no Instagram",
             titulo: "Casa Feliz: hospedagem em Ubatuba",
             contexto: "Orgânico e viral: 283 mil curtidas e 53,7 mil compartilhamentos, que viraram 114 mil novos seguidores para a marca e 19,4 mil cliques no link da bio."
-          },
-          {
-            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
-            imagem: "",                                   // CAPA DO VÍDEO AQUI
-            gradiente: "noite",
-            alt: "Capa do vídeo de looks da semana",
-            duracao: "0:55",
-            numero: "+18 mil",
-            rotuloNumero: "salvamentos",
-            titulo: "Cinco looks com as mesmas peças",
-            contexto: "Conteúdo de moda que levou o perfil da marca ao maior pico de seguidores do ano."
           }
+          // Para um 3º destaque, copie o bloco { ... } acima, cole depois de uma vírgula e troque os dados.
         ]
       },
 
@@ -1198,16 +1413,50 @@
         ]
       },
 
+      // EDITE AQUI: galeria de fotos (aparece depois do mural).
+      // As fotos ficam em fotos/galeria/: "NN.jpg" é a foto grande e "NN-p.jpg" a miniatura da grade.
+      // Para acrescentar uma foto, salve as duas versões e copie uma linha da lista.
+      // "porPagina" é quantas fotos aparecem antes do botão "Mostrar mais fotos".
+      fotos: {
+        titulo: "Galeria de *fotos*",
+        intro: "Fotos de produto, looks e lifestyle, com luz natural e cenários reais, prontas para site, catálogo e redes sociais.",
+        porPagina: 8,
+        itens: [
+          { imagem: "fotos/galeria/09.jpg", alt: "Tilieh sentada na grama segurando uma lata de Uba Mate" },
+          { imagem: "fotos/galeria/06.jpg", alt: "Tilieh de vestido longo verde com fenda, em uma sala clara" },
+          { imagem: "fotos/galeria/07.jpg", alt: "Tilieh de jardineira tomando um shake de proteína, com o pote em primeiro plano" },
+          { imagem: "fotos/galeria/16.jpg", alt: "Tilieh sorrindo com um frasco e um pote de produtos capilares rosa" },
+          { imagem: "fotos/galeria/23.jpg", alt: "Detalhe de sandálias de salto azul-claro e pulseira dourada" },
+          { imagem: "fotos/galeria/21.jpg", alt: "Look com camiseta estampada e saia preta transpassada" },
+          { imagem: "fotos/galeria/22.jpg", alt: "Detalhe de sandálias brancas com tachas em piso de pedra" },
+          { imagem: "fotos/galeria/03.jpg", alt: "Tilieh de olhos fechados encostando um pote de Gummy Night no rosto" },
+          { imagem: "fotos/galeria/04.jpg", alt: "Tilieh de biquíni na praia ao pôr do sol, mostrando uma garrafa térmica" },
+          { imagem: "fotos/galeria/05.jpg", alt: "Tilieh espiando por trás de um pote de máscara capilar rosa" },
+          { imagem: "fotos/galeria/08.jpg", alt: "Três frascos de limpador perfumado Coperalcool, com Tilieh limpando a casa ao fundo" },
+          { imagem: "fotos/galeria/10.jpg", alt: "Look com blusa preta de tule e calça jeans" },
+          { imagem: "fotos/galeria/11.jpg", alt: "Tilieh aplicando sérum com conta-gotas no rosto, ao ar livre" },
+          { imagem: "fotos/galeria/12.jpg", alt: "Duas mulheres no sofá com vários pacotes de snacks Iracema na mesa" },
+          { imagem: "fotos/galeria/13.jpg", alt: "Tilieh segurando dois potes de própolis verde na frente do rosto" },
+          { imagem: "fotos/galeria/14.jpg", alt: "Look com blazer azul-marinho, camiseta estampada e calça jeans" },
+          { imagem: "fotos/galeria/15.jpg", alt: "Tilieh aplicando loção corporal Skin Beauty na perna" },
+          { imagem: "fotos/galeria/17.jpg", alt: "Detalhe de sandálias douradas com flores e calça verde" },
+          { imagem: "fotos/galeria/18.jpg", alt: "Tilieh despejando areia higiênica para gatos em uma caixa" },
+          { imagem: "fotos/galeria/20.jpg", alt: "Tilieh dando um beijo em um frasco de produto capilar rosa" },
+          { imagem: "fotos/galeria/01.jpg", alt: "Tilieh segurando três cremes para as mãos coloridos perto do rosto" },
+          { imagem: "fotos/galeria/02.jpg", alt: "Tilieh com vestido longo azul de cetim" }
+        ]
+      },
+
       // EDITE AQUI: seus serviços.
       servicos: {
         titulo: "Como eu te *ajudo*",
-        intro: "Escolha um formato avulso ou monte um pacote. Todos incluem roteiro, gravação, edição e entrega pronta para publicar.",
+        intro: "Da criação do vídeo à gestão de campanhas com vários creators. Escolha um formato avulso ou monte um pacote sob medida.",
         itens: [
           { titulo: "Vídeo UGC", descricao: "Vídeos curtos e naturais, com roteiro e gancho pensados para prender a atenção e mostrar o produto em uso real." },
+          { titulo: "Gerenciamento de campanhas", descricao: "Seleciono creators alinhados à sua marca, escrevo briefings e roteiros que convertem e cuido de prazos, revisões e direitos de uso, com tudo organizado para o seu time." },
           { titulo: "Corte para anúncio", descricao: "Edição com variações de gancho, legenda e chamada para ação, prontas para testar no Meta Ads e no TikTok Ads." },
           { titulo: "Fotos de produto", descricao: "Fotos em ambiente real e com luz natural para site, marketplace, catálogo e redes sociais." },
-          { titulo: "Unboxing", descricao: "A primeira impressão do cliente gravada com emoção genuína, do pacote fechado até o primeiro uso." },
-          { titulo: "Publicação no perfil", descricao: "Seu conteúdo publicado no meu perfil, para uma audiência engajada que confia nas minhas indicações." },
+          { titulo: "Publicidade", descricao: "Seu conteúdo publicado no meu perfil, para uma audiência engajada que confia nas minhas indicações." },
           { titulo: "Pacote mensal", descricao: "Volume fixo de vídeos por mês, calendário combinado com antecedência e prioridade na minha agenda." }
         ]
       },
@@ -1247,8 +1496,230 @@
         titulo: "Bora criar *juntos*?",
         intro: "Me conta sobre a sua marca e o produto que você quer mostrar. Respondo em até 24 horas úteis com ideias e uma proposta sob medida.",
         local: "Atendo marcas de todo o Brasil, com base em Ubatuba e Campinas, SP.",
+        // Foto ao lado do título. Deixe imagem: "" para esconder.
+        foto: { imagem: "fotos/contato.jpg", alt: "Tilieh Arnoni de blusa verde tirando uma selfie no espelho com o celular" },
         mensagemWhatsapp: "Olá, Tilieh! Vi seu portfólio e quero conversar sobre uma campanha.",
         assuntoEmail: "Proposta de parceria"
+      }
+    };
+
+    /* ==========================================================
+       VERSÃO EM INGLÊS (botão EN no topo)
+       Aqui ficam só os TEXTOS traduzidos. Links, fotos, logos e números
+       continuam vindo da configuração em português acima.
+       As listas seguem a MESMA ORDEM das listas em português:
+       o 1º item daqui traduz o 1º item de lá, e assim por diante.
+       Se você mudar um texto em português, lembre de mudar aqui também.
+       ========================================================== */
+    const CONFIG_EN = {
+      perfil: { profissao: "Strategist and UGC creator" },
+
+      capa: {
+        frase: "Videos that feel like a chat with a friend and sell like an ad. I create authentic content so your brand gets seen, remembered and chosen.",
+        selo: "Booking new campaigns",
+        foto: { alt: "Portrait of Tilieh Arnoni in a navy top and pearl necklace, with her hand on her chin" },
+        numeros: [
+          { rotulo: "videos delivered" },
+          { rotulo: "brands served" },
+          { valor: "+8 years", rotulo: "in marketing and strategy" }
+        ]
+      },
+
+      sobre: {
+        titulo: "Nice to meet you, I'm *Tily*",
+        foto: { alt: "Tilieh Arnoni smiling in a navy blazer, holding a laptop against a white wall" },
+        paragrafos: [
+          "I graduated in marketing 8 years ago and specialized in content strategy.",
+          "A digital native, I've been passionate about audiovisual since I was a kid, when taking photos, filming and editing was my favorite hobby. That genuine joy grew into a real ease with technology and digital communication.",
+          "Today I live a lifestyle connected to nature, documenting my day to day of content creation, surfing, workouts, health and entrepreneurship, inspiring other women.",
+          "With creative hooks and engaging storytelling, I spark desire for your product or service with strategy, in an authentic and natural way."
+        ],
+        fatos: [
+          { titulo: "Marketing graduate", detalhe: "Specialized in content strategy" },
+          { titulo: "UGC manager", detalhe: "Campaign management with multiple creators" },
+          { titulo: "Ubatuba and Campinas, Brazil", detalhe: "Shooting on the coast and inland" },
+          { titulo: "37 years old" },
+          { titulo: "Creative editing" },
+          { titulo: "Surfer" },
+          { titulo: "Investor" },
+          { titulo: "Cares for herself and the planet" }
+        ],
+        certificado: {
+          titulo: "Content Strategy Program",
+          legenda: "Certificate",
+          alt: "Certificate of completion of the Content Strategy Program, issued to Tilieh Arnoni Moraes"
+        },
+        entregasTitulo: "What comes with every video",
+        entregas: [
+          "Script approved by you before filming",
+          "Versions with and without captions",
+          "High-quality files in 9:16, 4:5 and 1:1",
+          "One round of revisions included"
+        ]
+      },
+
+      destaques: {
+        titulo: "Featured *content*",
+        intro: "Videos that show what happens when authentic content meets a well-built strategy.",
+        itens: [
+          {
+            alt: "Cover of the video Bra: problem vs. solution, for Cygnuss",
+            numero: "629",
+            rotuloNumero: "purchases attributed to the ad",
+            titulo: "Cygnuss: bra, problem vs. solution",
+            contexto: "Paid media: 1.1 million impressions and 25K link clicks, with a 2.27% CTR, from April to July 2026."
+          },
+          {
+            alt: "Cover of the video A stay in Ubatuba, for Casa Feliz",
+            numero: "+3.9M",
+            rotuloNumero: "views on Instagram",
+            titulo: "Casa Feliz: a stay in Ubatuba",
+            contexto: "Organic and viral: 283K likes and 53.7K shares, which turned into 114K new followers for the brand and 19.4K link-in-bio clicks."
+          }
+        ]
+      },
+
+      trabalhos: {
+        titulo: "Video *wall*",
+        intro: "Nearly 80 videos for brands in tech, beauty, fashion, home, health, food and much more. Pick a niche and hit play.",
+        // nome de cada nicho em inglês (os filtros continuam funcionando igual)
+        nomesNichos: {
+          "Tecnologia": "Tech", "Beleza": "Beauty", "Haircare": "Haircare", "Moda": "Fashion",
+          "Casa & decor": "Home & decor", "Saúde": "Health", "Experiências": "Experiences",
+          "Gastronomia e bebidas": "Food & drinks", "Eletrônicos": "Electronics", "Pet": "Pets", "YouTube": "YouTube"
+        }
+      },
+
+      fotos: {
+        titulo: "Photo *gallery*",
+        intro: "Product, fashion and lifestyle photos with natural light and real settings, ready for websites, catalogs and social media.",
+        itens: [
+          { alt: "Tilieh sitting on the grass holding a can of Uba Mate" },
+          { alt: "Tilieh in a long green slit dress in a bright living room" },
+          { alt: "Tilieh in overalls drinking a protein shake, with the tub in the foreground" },
+          { alt: "Tilieh smiling with a bottle and a jar of pink hair care products" },
+          { alt: "Close-up of light blue heeled sandals and a gold bracelet" },
+          { alt: "Outfit with a graphic tee and a black wrap skirt" },
+          { alt: "Close-up of white studded sandals on a stone floor" },
+          { alt: "Tilieh with her eyes closed, holding a jar of Gummy Night to her face" },
+          { alt: "Tilieh in a bikini on the beach at sunset, showing an insulated bottle" },
+          { alt: "Tilieh peeking over a pink hair mask jar" },
+          { alt: "Three bottles of Coperalcool scented cleaner, with Tilieh cleaning in the background" },
+          { alt: "Outfit with a black mesh top and jeans" },
+          { alt: "Tilieh applying a serum with a dropper, outdoors" },
+          { alt: "Two women on a sofa with several Iracema snack packs on the table" },
+          { alt: "Tilieh holding two jars of green propolis in front of her face" },
+          { alt: "Outfit with a navy blazer, graphic tee and jeans" },
+          { alt: "Tilieh applying Skin Beauty body lotion on her leg" },
+          { alt: "Close-up of gold flower sandals and green trousers" },
+          { alt: "Tilieh pouring cat litter into a litter box" },
+          { alt: "Tilieh kissing a pink hair care bottle" },
+          { alt: "Tilieh holding three colorful hand creams next to her face" },
+          { alt: "Tilieh in a long blue satin dress" }
+        ]
+      },
+
+      servicos: {
+        titulo: "How I can *help*",
+        intro: "From creating the video to managing campaigns with multiple creators. Choose a single format or build a custom package.",
+        itens: [
+          { titulo: "UGC video", descricao: "Short, natural videos with scripts and hooks designed to grab attention and show your product in real use." },
+          { titulo: "Campaign management", descricao: "I select creators aligned with your brand, write briefs and scripts that convert, and handle deadlines, revisions and usage rights, all organized for your team." },
+          { titulo: "Ad cuts", descricao: "Edits with hook variations, captions and calls to action, ready to test on Meta Ads and TikTok Ads." },
+          { titulo: "Product photos", descricao: "Photos in real settings with natural light for websites, marketplaces, catalogs and social media." },
+          { titulo: "Sponsored posts", descricao: "Your content published on my profile, for an engaged audience that trusts my recommendations." },
+          { titulo: "Monthly package", descricao: "A fixed number of videos per month, a calendar planned in advance and priority in my schedule." }
+        ]
+      },
+
+      numeros: {
+        titulo: "Results that *speak* for me",
+        intro: "Beautiful content is good. Content that drives results is even better. Here's what brands achieved with my videos.",
+        contadores: [
+          { legenda: "views on a single organic reel" },
+          { legenda: "impressions in a paid media campaign" },
+          { legenda: "link CTR on an ad" },
+          { legenda: "niches served, from tech to pets" }
+        ],
+        resultados: [
+          { metrica: "629",   texto: "purchases attributed to the ad, with 25K link clicks and 507K people reached in 4 months.", marca: "Cygnuss · Paid media" },
+          { metrica: "+114K", texto: "new followers for the brand and 19.4K link-in-bio clicks from a single reel.", marca: "Casa Feliz · Organic on Instagram" },
+          { metrica: "53.7K", texto: "shares and 25.1K saves: content people send to their friends and keep for later.", marca: "Casa Feliz · Organic on Instagram" }
+        ],
+        // Depoimentos traduzidos (os originais em português estão na configuração acima)
+        depoimentos: [
+          { texto: "Just stopping by to say you absolutely NAILED these videos once again! Loved the editing, the voiceover, the attention to detail, and how you made 2 completely different and dynamic videos even with the same products. Totally approved!", empresa: "UGC client" },
+          { texto: "Tilieh is very professional. She understood the brief right away and was always quick with replies and deliveries. We'll definitely work with her again. The material turned out great!", empresa: "5-star review" },
+          { texto: "Tilieh always nails it! She delivers exactly what we need, brilliantly! Not to mention how lovely she is. Our favorite UGC creator.", empresa: "5-star review" },
+          { texto: "The team here loved it too. They said you speak really well, so naturally. Someone I sent it to said they wanted to try the conditioner. Great communication!" },
+          { texto: "Loved it! Beautiful, just beautiful. That's exactly what I wanted, for you to do it your own way." },
+          { texto: "Hiii, we just checked everything and it's simply flawless as always, sooo much quality, and you can tell it's made with so much dedication and care! All approved!", empresa: "UGC client" }
+        ]
+      },
+
+      contato: {
+        titulo: "Let's create *together*",
+        intro: "Tell me about your brand and the product you want to showcase. I reply within one business day with ideas and a tailored proposal.",
+        local: "I work with brands all over Brazil, based in Ubatuba and Campinas, São Paulo.",
+        foto: { alt: "Tilieh Arnoni in a green top taking a mirror selfie with her phone" },
+        mensagemWhatsapp: "Hi Tilieh! I saw your portfolio and I'd like to talk about a campaign.",
+        assuntoEmail: "Partnership proposal"
+      }
+    };
+
+    // Textos fixos da página (menu, botões, formulário...) nos dois idiomas
+    const TEXTOS = {
+      pt: {
+        tituloPagina: "Tilieh Arnoni | Estrategista e UGC creator",
+        descricaoPagina: "Tilieh Arnoni, estrategista e UGC creator. Vídeos autênticos que fazem marcas venderem mais.",
+        pular: "Pular para o conteúdo", menuAria: "Menu principal", abrirMenu: "Abrir menu", fecharMenu: "Fechar menu",
+        menuSobre: "Sobre", menuDestaques: "Destaques", menuMural: "Mural", menuFotos: "Fotos",
+        menuServicos: "Serviços", menuNumeros: "Números", menuContato: "Contato",
+        dicaArraste: "arraste para o lado →",
+        btnFalar: "Falar comigo", btnTrabalhos: "Ver os trabalhos", faixaTitulo: "Marcas com quem já trabalhei",
+        rotSobre: "Sobre mim", rotDestaques: "Destaques", rotMural: "Mural", rotFotos: "Fotos",
+        rotServicos: "Serviços", rotNumeros: "Números", rotContato: "Contato",
+        fatosAria: "Um pouco sobre mim", filtrosAria: "Filtrar trabalhos por nicho",
+        certAria: "Ver o certificado em tamanho grande (abre em nova aba)",
+        assistirDestaque: "Assistir", abreNovaAba: "Abre em nova aba",
+        todos: "Todos", mostrarMais: "Mostrar mais vídeos", assistirVideo: "Assistir ao vídeo para", nicho: "nicho",
+        video: "vídeo", videos: "vídeos", de: "de", mostrando: "Mostrando", videoPara: "Vídeo para",
+        abrirYoutube: "Abrir no YouTube", fecharVideo: "Fechar vídeo",
+        maisFotos: "Mostrar mais fotos", ampliarFoto: "Ampliar foto", fotoAnterior: "Foto anterior",
+        fotoProxima: "Próxima foto", fecharFoto: "Fechar foto",
+        subResultados: "Resultados de <em>campanha</em>", subDepoimentos: "O que as marcas <em>dizem</em>",
+        formTitulo: "Me conta sobre a sua <em>marca</em>", formNome: "Seu nome", formEmail: "Seu e-mail",
+        formMensagem: "Mensagem", formPlaceholder: "Qual é o produto, o objetivo da campanha e o prazo?",
+        formEnviar: "Enviar mensagem", formErro: "Preencha nome, um e-mail válido e a mensagem, por favor.",
+        formOk: "Prontinho! Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só clicar em enviar.",
+        saudacaoEmail: "Olá, Tilieh!", redesAria: "Redes sociais", voltarTopo: "Voltar ao topo ↑",
+        direitos: "Todos os direitos reservados."
+      },
+      en: {
+        tituloPagina: "Tilieh Arnoni | Strategist and UGC creator",
+        descricaoPagina: "Tilieh Arnoni, strategist and UGC creator. Authentic videos that help brands sell more.",
+        pular: "Skip to content", menuAria: "Main menu", abrirMenu: "Open menu", fecharMenu: "Close menu",
+        menuSobre: "About", menuDestaques: "Featured", menuMural: "Videos", menuFotos: "Photos",
+        menuServicos: "Services", menuNumeros: "Results", menuContato: "Contact",
+        dicaArraste: "swipe for more →",
+        btnFalar: "Let's talk", btnTrabalhos: "See my work", faixaTitulo: "Brands I've worked with",
+        rotSobre: "About me", rotDestaques: "Featured", rotMural: "Videos", rotFotos: "Photos",
+        rotServicos: "Services", rotNumeros: "Results", rotContato: "Contact",
+        fatosAria: "A little about me", filtrosAria: "Filter videos by niche",
+        certAria: "View the certificate in full size (opens in a new tab)",
+        assistirDestaque: "Watch", abreNovaAba: "Opens in a new tab",
+        todos: "All", mostrarMais: "Show more videos", assistirVideo: "Watch the video for", nicho: "niche",
+        video: "video", videos: "videos", de: "in", mostrando: "Showing", videoPara: "Video for",
+        abrirYoutube: "Open on YouTube", fecharVideo: "Close video",
+        maisFotos: "Show more photos", ampliarFoto: "Enlarge photo", fotoAnterior: "Previous photo",
+        fotoProxima: "Next photo", fecharFoto: "Close photo",
+        subResultados: "Campaign <em>results</em>", subDepoimentos: "What brands <em>say</em>",
+        formTitulo: "Tell me about your <em>brand</em>", formNome: "Your name", formEmail: "Your email",
+        formMensagem: "Message", formPlaceholder: "What's the product, the campaign goal and the deadline?",
+        formEnviar: "Send message", formErro: "Please fill in your name, a valid email and the message.",
+        formOk: "All set! Your email app opened with the message filled in. Just hit send.",
+        saudacaoEmail: "Hi Tilieh,", redesAria: "Social media", voltarTopo: "Back to top ↑",
+        direitos: "All rights reserved."
       }
     };
     /* ================= FIM DA CONFIGURAÇÃO =================
@@ -1263,6 +1734,61 @@
       return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
     function fmt(t) { return esc(t).replace(/\*(.+?)\*/g, "<em>$1</em>"); }
+
+    // ---- Idioma (PT / EN) ----
+    // A escolha vem do endereço (?lang=en), senão da última escolha da pessoa, senão português.
+    const IDIOMAS = ["pt", "en"];
+    function idiomaEscolhido() {
+      const daUrl = new URLSearchParams(location.search).get("lang");
+      if (IDIOMAS.includes(daUrl)) return daUrl;
+      try { const salvo = localStorage.getItem("idioma"); if (IDIOMAS.includes(salvo)) return salvo; } catch (e) {}
+      return "pt";
+    }
+    const LANG = idiomaEscolhido();
+    const TX = TEXTOS[LANG];
+
+    // Coloca os textos em inglês por cima da configuração em português (listas pela mesma ordem)
+    function mesclar(base, extra) {
+      Object.keys(extra).forEach((k) => {
+        const v = extra[k];
+        if (Array.isArray(v) && Array.isArray(base[k])) {
+          v.forEach((item, i) => {
+            if (item && typeof item === "object" && base[k][i] && typeof base[k][i] === "object") mesclar(base[k][i], item);
+            else if (item !== undefined) base[k][i] = item;
+          });
+        } else if (v && typeof v === "object" && !Array.isArray(v) && base[k] && typeof base[k] === "object") {
+          mesclar(base[k], v);
+        } else {
+          base[k] = v;
+        }
+      });
+    }
+    if (LANG === "en") mesclar(CONFIG, CONFIG_EN);
+
+    document.documentElement.lang = LANG === "en" ? "en" : "pt-BR";
+    document.title = TX.tituloPagina;
+    document.querySelector('meta[name="description"]').setAttribute("content", TX.descricaoPagina);
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = TX[el.dataset.i18n]; });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = TX[el.dataset.i18nHtml]; });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", TX[el.dataset.i18nAria]); });
+    document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.setAttribute("placeholder", TX[el.dataset.i18nPh]); });
+    $("#menu-btn").setAttribute("aria-label", TX.abrirMenu);
+
+    function trocarIdioma(novo) {
+      if (novo === LANG) return;
+      try {
+        localStorage.setItem("idioma", novo);
+        sessionStorage.setItem("rolagem", String(window.scrollY)); // volta para o mesmo ponto da página
+      } catch (e) {}
+      const url = new URL(location.href);
+      url.searchParams.set("lang", novo);
+      url.hash = "";
+      location.replace(url.href);
+    }
+    document.querySelectorAll(".idioma button").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === LANG));
+      b.addEventListener("click", () => trocarIdioma(b.dataset.lang));
+    });
 
     // Monta um bloco de foto: usa a imagem se existir, senão o gradiente
     function aplicarFoto(el, item) {
@@ -1291,7 +1817,14 @@
     const telefoneBonito = P.whatsapp.replace(/\D/g, "").replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
 
     // ---- Capa ----
-    $("#logo").innerHTML = nomeEstilizado;
+    // Monograma TA ao lado do nome no menu
+    const monograma = `<svg class="monograma" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+      <circle cx="20" cy="20" r="20" fill="#0049a4"/>
+      <text x="20" y="26.5" text-anchor="middle" font-family="Lora, Georgia, serif" font-size="19" letter-spacing="-1">
+        <tspan fill="#f3eee9" font-weight="500">T</tspan><tspan fill="#ffd29e" font-style="italic">A</tspan>
+      </text>
+    </svg>`;
+    $("#logo").innerHTML = monograma + `<span>${nomeEstilizado}</span>`;
     $("#capa-profissao").textContent = P.profissao;
     $("#capa-titulo").innerHTML = nomeEstilizado;
     $("#capa-frase").textContent = CONFIG.capa.frase;
@@ -1319,6 +1852,7 @@
 
     const ICONES = {
       formacao:    '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.2 8.5 2.2 12 0v-4.5"/><path d="M22 9.5V15"/>',
+      gestao:      '<circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 13.8c2.6.2 4.5 2.3 4.5 5"/>',
       local:       '<path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/>',
       edicao:      '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
       investidora: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
@@ -1336,7 +1870,7 @@
     if (cert && cert.imagem) {
       const caixa = $("#sobre-certificado");
       caixa.innerHTML = `
-        <a href="${esc(cert.imagem)}" target="_blank" rel="noopener" aria-label="Ver o certificado em tamanho grande (abre em nova aba)">
+        <a href="${esc(cert.imagem)}" target="_blank" rel="noopener" aria-label="${esc(TX.certAria)}">
           <img src="${esc(cert.imagem)}" alt="${esc(cert.alt)}" width="944" height="672" loading="lazy">
         </a>
         <figcaption><strong>${esc(cert.titulo)}</strong><span>${esc(cert.legenda)}</span></figcaption>`;
@@ -1348,7 +1882,7 @@
     $("#destaques-intro").textContent = CONFIG.destaques.intro;
     $("#destaques-grade").innerHTML = CONFIG.destaques.itens.map((d) => `
       <a class="card-video reveal" href="${esc(d.link)}" target="_blank" rel="noopener"
-         aria-label="Assistir: ${esc(d.titulo)}. ${esc(d.numero)} ${esc(d.rotuloNumero)}. Abre em nova aba">
+         aria-label="${esc(TX.assistirDestaque)}: ${esc(d.titulo.replace(/\*/g, ""))}. ${esc(d.numero)} ${esc(d.rotuloNumero)}. ${esc(TX.abreNovaAba)}">
         ${blocoFoto(d, "", `<span class="play" aria-hidden="true"></span>${d.duracao ? `<span class="duracao" aria-hidden="true">${esc(d.duracao)}</span>` : ""}`)}
         <div class="info">
           <span class="numero">${esc(d.numero)}</span>
@@ -1358,12 +1892,19 @@
         </div>
       </a>`).join("");
 
+    // a dica "arraste para o lado" só aparece se houver mais de um destaque
+    if (CONFIG.destaques.itens.length < 2) $("#dica-arraste").remove();
+
     // ---- Trabalhos ----
     const T = CONFIG.trabalhos;
     $("#trabalhos-titulo").innerHTML = fmt(T.titulo);
     $("#trabalhos-intro").textContent = T.intro;
+    // nome do nicho no idioma escolhido (por dentro, os filtros usam sempre o nome em português)
+    const nomeNicho = (n) => (n === "Todos" ? TX.todos : (T.nomesNichos && T.nomesNichos[n]) || n);
+    // quantos vídeos cada filtro tem (aparece pequeno ao lado do nome)
+    const contarNicho = (n) => n === "Todos" ? T.itens.length : T.itens.filter((v) => v.nicho === n || v.sub === n).length;
     $("#filtros").innerHTML = ["Todos", ...T.nichos]
-      .map((n, i) => `<button type="button" class="filtro" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join("");
+      .map((n, i) => `<button type="button" class="filtro" data-filtro="${esc(n)}" aria-pressed="${i === 0}">${esc(nomeNicho(n))} <small aria-hidden="true">${contarNicho(n)}</small></button>`).join("");
     // Descobre o código do vídeo a partir de qualquer link do YouTube
     function idYoutube(link) {
       const m = String(link).match(/(?:shorts\/|youtu\.be\/|[?&]v=|embed\/)([\w-]{11})/);
@@ -1393,18 +1934,20 @@
       // Capa: os Shorts têm uma capa vertical própria; os vídeos deitados usam a capa padrão
       const capa = `https://i.ytimg.com/vi/${v.id}/${v.horizontal ? "hqdefault" : "oardefault"}.jpg`;
       const reserva = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
-      const nicho = v.sub ? `${v.nicho} · ${v.sub}` : v.nicho;
+      const nicho = v.sub ? `${nomeNicho(v.nicho)} · ${nomeNicho(v.sub)}` : nomeNicho(v.nicho);
       return `
       <li class="trabalho entrando" style="animation-delay:${(i % T.porPagina) * 0.04}s">
         <button type="button" class="video-btn" data-id="${esc(v.id)}" data-marca="${esc(v.marca)}" data-horizontal="${v.horizontal}"
-                aria-label="Assistir ao vídeo para ${esc(v.marca)}, nicho ${esc(nicho)}">
+                aria-label="${esc(TX.assistirVideo)} ${esc(v.marca)}, ${esc(TX.nicho)} ${esc(nicho)}">
           <img src="${capa}" alt="" loading="lazy" decoding="async"
                onerror="if(this.src!=='${reserva}')this.src='${reserva}'">
-          <span class="etiqueta">${esc(v.sub || v.nicho)}</span>
+          <span class="etiqueta">${esc(nomeNicho(v.sub || v.nicho))}</span>
           <span class="play" aria-hidden="true"></span>
         </button>
-        <h3>${esc(v.marca)}</h3>
-        <p>${esc(nicho)}</p>
+        <div class="trabalho-info">
+          <h3>${esc(v.marca)}</h3>
+          <p>${esc(nicho)}</p>
+        </div>
       </li>`;
     }
 
@@ -1414,10 +1957,10 @@
       const resto = lista.length - quantos;
       const botaoMais = $("#mostrar-mais");
       botaoMais.hidden = resto <= 0;
-      botaoMais.textContent = `Mostrar mais vídeos (${resto})`;
+      botaoMais.textContent = `${TX.mostrarMais} (${resto})`;
       if (anunciar) {
         $("#filtro-aviso").textContent =
-          `${lista.length} ${lista.length === 1 ? "vídeo" : "vídeos"}${filtroAtual === "Todos" ? "" : " de " + filtroAtual}. Mostrando ${Math.min(quantos, lista.length)}.`;
+          `${lista.length} ${lista.length === 1 ? TX.video : TX.videos}${filtroAtual === "Todos" ? "" : " " + TX.de + " " + nomeNicho(filtroAtual)}. ${TX.mostrando} ${Math.min(quantos, lista.length)}.`;
       }
     }
     desenharMural(false);
@@ -1454,7 +1997,7 @@
       player.classList.toggle("horizontal", horizontal);
       $("#player-caixa").innerHTML =
         `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1"
-           title="Vídeo para ${esc(b.dataset.marca)}" referrerpolicy="strict-origin-when-cross-origin"
+           title="${esc(TX.videoPara)} ${esc(b.dataset.marca)}" referrerpolicy="strict-origin-when-cross-origin"
            allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
       if (typeof player.showModal === "function") player.showModal();
       else window.open($("#player-link").href, "_blank", "noopener");
@@ -1466,6 +2009,65 @@
       $("#player-caixa").innerHTML = ""; // para o vídeo ao fechar
       if (ultimoBotao) ultimoBotao.focus();
     });
+
+    // ---- Fotos ----
+    const F = CONFIG.fotos;
+    $("#fotos-titulo").innerHTML = fmt(F.titulo);
+    $("#fotos-intro").textContent = F.intro;
+    let fotosVisiveis = F.porPagina;
+    // a miniatura tem o mesmo nome da foto grande, com "-p" no final
+    const miniatura = (caminho) => caminho.replace(/(\.\w+)$/, "-p$1");
+
+    function desenharFotos() {
+      $("#fotos-grade").innerHTML = F.itens.slice(0, fotosVisiveis).map((f, i) => `
+        <li class="trabalho entrando" style="animation-delay:${(i % F.porPagina) * 0.04}s">
+          <button type="button" class="foto-btn" data-indice="${i}" aria-label="${esc(TX.ampliarFoto)}: ${esc(f.alt)}">
+            <img src="${esc(miniatura(f.imagem))}" alt="" width="560" height="996" loading="lazy" decoding="async">
+          </button>
+        </li>`).join("");
+      const resto = F.itens.length - fotosVisiveis;
+      const botao = $("#mais-fotos");
+      botao.hidden = resto <= 0;
+      botao.textContent = `${TX.maisFotos} (${resto})`;
+    }
+    desenharFotos();
+
+    $("#mais-fotos").addEventListener("click", () => {
+      const antes = fotosVisiveis;
+      fotosVisiveis += F.porPagina;
+      desenharFotos();
+      const nova = document.querySelectorAll("#fotos-grade .foto-btn")[antes];
+      if (nova) nova.focus({ preventScroll: true });
+    });
+
+    // Visualizador: abre a foto grande, com setas para passar
+    const visor = $("#visor");
+    let fotoAtual = 0;
+    let botaoFoto = null;
+    function mostrarFoto(i) {
+      fotoAtual = (i + F.itens.length) % F.itens.length;
+      const f = F.itens[fotoAtual];
+      $("#visor-img").src = f.imagem;
+      $("#visor-img").alt = f.alt;
+      $("#visor-contagem").textContent = `${fotoAtual + 1} / ${F.itens.length}`;
+    }
+    $("#fotos-grade").addEventListener("click", (e) => {
+      const b = e.target.closest(".foto-btn");
+      if (!b) return;
+      botaoFoto = b;
+      mostrarFoto(Number(b.dataset.indice));
+      if (typeof visor.showModal === "function") visor.showModal();
+      else window.open(F.itens[fotoAtual].imagem, "_blank", "noopener");
+    });
+    $("#visor-anterior").addEventListener("click", () => mostrarFoto(fotoAtual - 1));
+    $("#visor-proxima").addEventListener("click", () => mostrarFoto(fotoAtual + 1));
+    $("#visor-fechar").addEventListener("click", () => visor.close());
+    visor.addEventListener("click", (e) => { if (e.target === visor) visor.close(); });
+    visor.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mostrarFoto(fotoAtual - 1);
+      if (e.key === "ArrowRight") mostrarFoto(fotoAtual + 1);
+    });
+    visor.addEventListener("close", () => { if (botaoFoto) botaoFoto.focus(); });
 
     // ---- Serviços ----
     $("#servicos-titulo").innerHTML = fmt(CONFIG.servicos.titulo);
@@ -1481,7 +2083,7 @@
 
     // ---- Números e depoimentos ----
     const N = CONFIG.numeros;
-    const formatar = (v, casas) => v.toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
+    const formatar = (v, casas) => v.toLocaleString(LANG === "en" ? "en-US" : "pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas });
     $("#numeros-titulo").innerHTML = fmt(N.titulo);
     $("#numeros-intro").textContent = N.intro;
     $("#contadores").innerHTML = N.contadores.map((c) => {
@@ -1524,6 +2126,11 @@
     // ---- Contato ----
     $("#contato-titulo").innerHTML = fmt(CONFIG.contato.titulo);
     $("#contato-intro").textContent = CONFIG.contato.intro;
+    const fotoContato = CONFIG.contato.foto;
+    if (fotoContato && fotoContato.imagem) {
+      $("#contato-foto").innerHTML = `<img src="${esc(fotoContato.imagem)}" alt="${esc(fotoContato.alt)}" width="660" height="880" loading="lazy">`;
+      $("#contato-foto").hidden = false;
+    }
     if (CONFIG.contato.local) {
       $("#contato-local").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES.local}</svg><span>${esc(CONFIG.contato.local)}</span>`;
       $("#contato-local").hidden = false;
@@ -1539,17 +2146,17 @@
       const status = $("#status");
       if (!form.checkValidity()) {
         status.style.color = "#a12a1a";
-        status.textContent = "Preencha nome, um e-mail válido e a mensagem, por favor.";
+        status.textContent = TX.formErro;
         form.querySelector(":invalid").focus();
         return;
       }
       const nome = form.nome.value.trim();
       const email = form.email.value.trim();
       const mensagem = form.mensagem.value.trim();
-      const corpo = `Olá, Tilieh!\n\n${mensagem}\n\n${nome}\n${email}`;
+      const corpo = `${TX.saudacaoEmail}\n\n${mensagem}\n\n${nome}\n${email}`;
       window.location.href = `mailto:${P.email}?subject=${encodeURIComponent(CONFIG.contato.assuntoEmail + ": " + nome)}&body=${encodeURIComponent(corpo)}`;
       status.style.color = "";
-      status.textContent = "Prontinho! Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só clicar em enviar.";
+      status.textContent = TX.formOk;
       form.reset();
     });
 
@@ -1560,7 +2167,7 @@
     redes.push({ nome: "WhatsApp", url: linkWhats }, { nome: "E-mail", url: "mailto:" + P.email });
     $("#rodape-redes").innerHTML = redes.map((r) =>
       `<li><a href="${esc(r.url)}"${r.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${esc(r.nome)}</a></li>`).join("");
-    $("#direitos").textContent = `© ${new Date().getFullYear()} ${P.nome}. Todos os direitos reservados.`;
+    $("#direitos").textContent = `© ${new Date().getFullYear()} ${P.nome}. ${TX.direitos}`;
 
     // ---- Menu fixo e menu-sanduíche ----
     const topo = $("#topo");
@@ -1569,19 +2176,19 @@
     function fecharMenu() {
       menu.classList.remove("aberto");
       menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.setAttribute("aria-label", "Abrir menu");
+      menuBtn.setAttribute("aria-label", TX.abrirMenu);
     }
     menuBtn.addEventListener("click", () => {
       const abrir = !menu.classList.contains("aberto");
       menu.classList.toggle("aberto", abrir);
       menuBtn.setAttribute("aria-expanded", String(abrir));
-      menuBtn.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+      menuBtn.setAttribute("aria-label", abrir ? TX.fecharMenu : TX.abrirMenu);
     });
     menu.addEventListener("click", (e) => { if (e.target.closest("a")) fecharMenu(); });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.classList.contains("aberto")) { fecharMenu(); menuBtn.focus(); }
     });
-    window.addEventListener("resize", () => { if (window.innerWidth > 900) fecharMenu(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 1080) fecharMenu(); });
     window.addEventListener("scroll", () => topo.classList.toggle("rolou", window.scrollY > 10), { passive: true });
 
     // ---- Animações de entrada (IntersectionObserver) ----
@@ -1615,6 +2222,16 @@
     } else {
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visivel"));
     }
+
+    // Depois de trocar o idioma, volta para o mesmo ponto da página
+    try {
+      const rolagem = sessionStorage.getItem("rolagem");
+      if (rolagem !== null) {
+        sessionStorage.removeItem("rolagem");
+        if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+        window.scrollTo({ top: Number(rolagem), behavior: "instant" });
+      }
+    } catch (e) {}
   </script>
 </body>
 </html>
