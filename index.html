@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tilieh Arnoni | Criadora de conteúdo UGC</title>
-  <meta name="description" content="Tilieh Arnoni, criadora de conteúdo UGC. Vídeos autênticos que fazem marcas venderem mais.">
+  <title>Tilieh Arnoni | Estrategista e UGC creator</title>
+  <meta name="description" content="Tilieh Arnoni, estrategista e UGC creator. Vídeos autênticos que fazem marcas venderem mais.">
 
-  <!-- Fontes do Google Fonts: Fraunces (títulos) e Plus Jakarta Sans (textos) -->
+  <!-- Fontes do Google Fonts: Lora (títulos e números) e Montserrat (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ===== CORES E MEDIDAS DO SITE ===== */
@@ -26,8 +26,8 @@
       --raio-grande: 28px;
       --sombra: 0 14px 40px -18px rgba(20, 17, 13, 0.28);
       --sombra-leve: 0 6px 20px -12px rgba(20, 17, 13, 0.2);
-      --serifada: "Fraunces", Georgia, serif;
-      --sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serifada: "Lora", Georgia, serif;
+      --sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
       --altura-menu: 72px;
     }
 
@@ -40,8 +40,9 @@
       background: var(--creme);
       color: var(--tinta);
       font-family: var(--sans);
-      font-size: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem);
-      line-height: 1.65;
+      /* a Montserrat é mais larga: tamanho um pouco menor e mais respiro entre linhas */
+      font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.02rem);
+      line-height: 1.75;
       overflow-x: hidden;
     }
 
@@ -49,11 +50,10 @@
 
     h1, h2, h3 {
       font-family: var(--serifada);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
       margin: 0;
-      font-variation-settings: "opsz" 144;
     }
 
     h1 em, h2 em, h3 em { font-style: italic; color: var(--azul); font-weight: 400; }
@@ -254,7 +254,7 @@
       width: 9px; height: 9px; border-radius: 50%; background: var(--laranja);
       box-shadow: 0 0 0 5px rgba(223, 121, 0, 0.18);
     }
-    .capa h1 { font-size: clamp(3.4rem, 10vw, 7.6rem); line-height: 0.92; margin-bottom: 30px; }
+    .capa h1 { font-size: clamp(3.2rem, 9.4vw, 7.2rem); line-height: 1; letter-spacing: -0.025em; margin-bottom: 30px; }
     .capa h1 em { display: block; }
     .capa-frase { font-size: clamp(1.08rem, 1rem + 0.5vw, 1.3rem); color: var(--tinta-2); max-width: 34ch; margin-bottom: 34px; }
     .capa-numeros {
@@ -291,31 +291,96 @@
     }
 
     /* Faixa de marcas */
+    /* Faixa de marcas em círculos.
+       Cada logo é uma imagem quadrada de 300 x 300 px (PNG com fundo transparente);
+       o círculo é recortado aqui pelo CSS. Marca sem logo mostra o nome dentro do círculo. */
     .faixa {
       margin-top: clamp(60px, 9vw, 110px);
       border-block: 1px solid rgba(20, 17, 13, 0.15);
       overflow: hidden;
-      padding-block: 18px;
+      padding-block: 26px;
     }
-    .faixa-trilho { display: flex; width: max-content; animation: deslizar 38s linear infinite; }
+    .faixa-titulo {
+      text-align: center; margin: 0 0 20px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--tinta-2);
+    }
+    .faixa-trilho { display: flex; width: max-content; animation: deslizar 90s linear infinite; }
     .faixa:hover .faixa-trilho { animation-play-state: paused; }
     .faixa ul { display: flex; list-style: none; margin: 0; padding: 0; }
-    .faixa li {
-      font-family: var(--serifada); font-style: italic;
-      font-size: clamp(1.15rem, 2vw, 1.5rem);
-      white-space: nowrap;
-      display: flex; align-items: center;
+    .faixa li { padding-inline: clamp(10px, 1.4vw, 16px); }
+    .marca-circulo {
+      width: clamp(78px, 8vw, 100px); aspect-ratio: 1;
+      border-radius: 50%; overflow: hidden;
+      background: var(--papel);
+      border: 1px solid rgba(20, 17, 13, 0.1);
+      box-shadow: var(--sombra-leve);
+      display: grid; place-items: center;
+      transition: transform 0.35s cubic-bezier(.2, .7, .2, 1);
     }
-    .faixa li::after { content: "✦"; font-style: normal; color: var(--laranja); font-size: 0.7em; margin-inline: clamp(22px, 3vw, 40px); }
+    .marca-circulo:hover { transform: scale(1.06); }
+    .marca-circulo img { width: 100%; height: 100%; object-fit: cover; }
+    /* Com logo, a imagem preenche o círculo inteiro, sem fundo nem borda */
+    .marca-circulo.com-logo { background: transparent; border: 0; }
+    .marca-circulo span {
+      font-family: var(--serifada); font-style: italic;
+      font-size: clamp(0.78rem, 1vw, 0.9rem); line-height: 1.15;
+      text-align: center; padding: 10px;
+      overflow-wrap: anywhere;
+    }
     @keyframes deslizar { to { transform: translateX(-50%); } }
 
     /* ===== 2. SOBRE ===== */
     .sobre-grade {
       display: grid; grid-template-columns: 0.9fr 1.1fr;
-      gap: clamp(40px, 7vw, 110px); align-items: center;
+      gap: clamp(40px, 7vw, 110px); align-items: start;
     }
-    .sobre-foto { aspect-ratio: 4 / 5; border-radius: var(--raio-grande); box-shadow: var(--sombra); }
+    /* proporção igual à da foto (1051 x 1436), para mostrar o recorte inteiro */
+    .sobre-foto { aspect-ratio: 1051 / 1436; border-radius: var(--raio-grande); box-shadow: var(--sombra); background-position: center top; }
     .sobre-texto p { color: var(--tinta-2); font-size: 1.06em; }
+    /* a última frase do texto ganha destaque, como uma assinatura */
+    #sobre-paragrafos p:last-child {
+      font-family: var(--serifada); font-style: italic;
+      font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem); line-height: 1.5;
+      color: var(--tinta);
+      border-left: 2px solid var(--laranja); padding-left: 20px;
+      margin-top: 1.6em;
+    }
+
+    /* Tópicos sobre a Tily, embaixo da foto */
+    .fatos {
+      list-style: none; margin: 22px 0 0; padding: 0;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    }
+    .fato {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--papel);
+      border: 1px solid rgba(20, 17, 13, 0.07);
+      border-radius: var(--raio);
+      padding: 12px 14px;
+      font-size: 0.9rem; font-weight: 600; line-height: 1.3;
+    }
+    .fato.largo { grid-column: 1 / -1; }
+    .fato small { display: block; font-weight: 400; color: var(--tinta-2); font-size: 0.82rem; margin-top: 2px; }
+    .fato .icone {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 50%; display: grid; place-items: center;
+      background: rgba(0, 73, 164, 0.08); color: var(--azul);
+    }
+    .fato svg { width: 20px; height: 20px; }
+
+    /* Certificado de formação, embaixo dos tópicos */
+    .certificado { margin: 22px 0 0; }
+    .certificado a {
+      display: block; border-radius: var(--raio); overflow: hidden;
+      background: #fff; border: 1px solid rgba(20, 17, 13, 0.08);
+      box-shadow: var(--sombra-leve);
+      transition: transform 0.35s cubic-bezier(.2, .7, .2, 1), box-shadow 0.35s;
+    }
+    .certificado a:hover { transform: translateY(-3px); box-shadow: var(--sombra); }
+    .certificado img { width: 100%; height: auto; }
+    .certificado figcaption { font-size: 0.85rem; color: var(--tinta-2); margin-top: 10px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .certificado figcaption strong { color: var(--tinta); font-weight: 600; }
     .sobre-texto .titulo-secao { margin-bottom: 30px; }
     .entregas {
       margin-top: 34px; padding: 28px;
@@ -561,6 +626,12 @@
     .painel h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
     .painel h2 em { color: #ffd29e; }
     .painel .intro-secao { color: #e2e9f4; }
+    .contato-local {
+      display: flex; align-items: center; gap: 10px;
+      margin: 18px 0 0; font-size: 0.92rem; font-weight: 500; color: #e2e9f4;
+    }
+    .contato-local[hidden] { display: none; }
+    .contato-local svg { width: 20px; height: 20px; flex-shrink: 0; color: #ffd29e; }
     .contato-diretos { display: grid; gap: 12px; margin-top: 36px; }
     .contato-diretos a {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
@@ -641,7 +712,7 @@
     @media (max-width: 900px) {
       .capa-grade, .sobre-grade, .painel { grid-template-columns: 1fr; }
       .capa-foto-caixa { max-width: 460px; width: 100%; margin-inline: auto; }
-      .sobre-foto { max-width: 460px; width: 100%; margin-inline: auto; }
+      .sobre-lado { max-width: 460px; width: 100%; margin-inline: auto; }
       .destaques-grade { grid-template-columns: 1fr; max-width: 400px; margin-inline: auto; gap: 56px; }
       .capa-selo { left: 12px; }
       .capa-circulo { right: -6px; }
@@ -707,7 +778,8 @@
           <p class="capa-selo" id="capa-selo"></p>
         </div>
       </div>
-      <div class="faixa" aria-label="Marcas com quem já trabalhei">
+      <div class="faixa">
+        <p class="faixa-titulo" id="faixa-titulo">Marcas com quem já trabalhei</p>
         <div class="faixa-trilho" id="faixa-trilho"></div>
       </div>
     </section>
@@ -715,7 +787,11 @@
     <!-- 2. SOBRE MIM -->
     <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container sobre-grade">
-        <div class="foto sobre-foto reveal" id="sobre-foto"></div>
+        <div class="sobre-lado reveal">
+          <div class="foto sobre-foto" id="sobre-foto"></div>
+          <ul class="fatos" id="sobre-fatos" aria-label="Um pouco sobre mim"></ul>
+          <figure class="certificado" id="sobre-certificado" hidden></figure>
+        </div>
         <div class="sobre-texto">
           <p class="rotulo reveal">Sobre mim</p>
           <h2 class="titulo-secao reveal" id="sobre-titulo"></h2>
@@ -805,6 +881,7 @@
             <p class="rotulo">Contato</p>
             <h2 id="contato-titulo"></h2>
             <p class="intro-secao" id="contato-intro"></p>
+            <p class="contato-local" id="contato-local" hidden></p>
             <div class="contato-diretos" id="contato-diretos"></div>
           </div>
           <form class="formulario" id="formulario" novalidate>
@@ -855,11 +932,11 @@
       // EDITE AQUI: seus dados principais.
       perfil: {
         nome: "Tilieh Arnoni",
-        profissao: "Criadora de conteúdo UGC",
+        profissao: "Estrategista e UGC creator",
         email: "tilieh@gmail.com",
         whatsapp: "12997892121",          // só números, com DDD
         instagram: "tilieharnoni",        // sem o @
-        tiktok: "tilieharnoni"            // sem o @ (deixe "" para esconder)
+        tiktok: "ugctilieharnoni"         // sem o @ (deixe "" para esconder)
       },
 
       // EDITE AQUI: as cores dos blocos que simulam fotos.
@@ -886,28 +963,73 @@
         selo: "Agenda aberta para novas campanhas",
         foto: { imagem: "fotos/capa.jpg", gradiente: "pordosol", alt: "Retrato de Tilieh Arnoni de blusa azul-marinho e colar de pérolas, com a mão no queixo" },
         numeros: [
-          { valor: "+150", rotulo: "vídeos entregues" },
-          { valor: "+40",  rotulo: "marcas atendidas" },
-          { valor: "+8M",  rotulo: "views somadas" }
+          { valor: "+170", rotulo: "vídeos entregues" },
+          { valor: "+100", rotulo: "marcas atendidas" },
+          { valor: "+8 anos", rotulo: "marketing e estratégia" }
         ]
       },
 
-      // EDITE AQUI: nomes das marcas que aparecem na faixa da capa.
-      // Atenção: os nomes abaixo são exemplos. Troque pelos nomes reais das marcas atendidas.
-      marcas: ["Aurora Cosméticos", "Casa Lume", "Grão Bom", "Vento Moda", "Pulso Fit", "Nativa Skin", "Ateliê Flor", "Café da Serra"],
+      // EDITE AQUI: marcas que aparecem em círculos na faixa da capa.
+      // Para colocar o logo: salve uma imagem quadrada de 300 x 300 px em fotos/marcas/
+      // e escreva o caminho em "logo". A arte precisa ocupar o quadrado inteiro, até as bordas:
+      // o site recorta o círculo sozinho. Marca sem logo não aparece na faixa.
+      marcas: [
+        { nome: "OLX",            logo: "fotos/marcas/olx.png" },
+        { nome: "HostGator",      logo: "fotos/marcas/hostgator.png" },
+        { nome: "L'Oréal",        logo: "fotos/marcas/loreal.png" },
+        { nome: "Ypê",            logo: "fotos/marcas/ype.png" },
+        { nome: "Zap",            logo: "fotos/marcas/zap.png" },
+        { nome: "Hinode",         logo: "fotos/marcas/hinode.png" },
+        { nome: "Sallve",         logo: "fotos/marcas/sallve.png" },
+        { nome: "Open English",   logo: "fotos/marcas/open-english.png" },
+        { nome: "Iracema",        logo: "fotos/marcas/iracema.png" },
+        { nome: "Ademicon",       logo: "fotos/marcas/ademicon.png" },
+        { nome: "Amobeleza",      logo: "fotos/marcas/amobeleza.png" },
+        { nome: "Brussels",       logo: "fotos/marcas/brussels.png" },
+        { nome: "Coperalcool",    logo: "fotos/marcas/coperalcool.png" },
+        { nome: "Divino Fogão",   logo: "fotos/marcas/divino-fogao.png" },
+        { nome: "Guday",          logo: "fotos/marcas/guday.png" },
+        { nome: "Gummy",          logo: "fotos/marcas/gummy.png" },
+        { nome: "Naturalis",      logo: "fotos/marcas/naturalis.png" },
+        { nome: "O Novo Mercado", logo: "fotos/marcas/o-novo-mercado.png" },
+        { nome: "Pet Society",    logo: "fotos/marcas/pet-society.png" },
+        { nome: "Saint Germain",  logo: "fotos/marcas/saint-germain.png" },
+        { nome: "Sofá na Caixa",  logo: "fotos/marcas/sofa-na-caixa.png" }
+      ],
 
       // EDITE AQUI: seção Sobre mim.
       sobre: {
-        titulo: "Prazer, eu sou a *Tilieh*",
-        foto: { imagem: "", gradiente: "areia", alt: "Tilieh Arnoni gravando um vídeo em casa com luz natural" },
+        titulo: "Prazer, eu sou a *Tily*",
+        foto: { imagem: "fotos/sobre-mim.jpg", gradiente: "areia", alt: "Tilieh Arnoni sorrindo de blazer azul-marinho, segurando um notebook encostada numa parede branca" },
+        // A última frase aparece em destaque, em itálico.
         paragrafos: [
-          "Sou criadora de conteúdo UGC e transformo produtos em histórias que as pessoas param para assistir. Meu trabalho é fazer a sua marca soar como a recomendação de alguém de confiança, porque é isso que faz alguém clicar e comprar.",
-          "Gravo em casa, com luz natural e roteiro pensado para os primeiros três segundos. Cada vídeo nasce de um briefing estudado e chega pronto para rodar no orgânico ou no tráfego pago, sem retrabalho para o seu time."
+          "Sou formada em marketing há 8 anos, com especialização em estratégia de conteúdo.",
+          "Nativa digital e apaixonada por audiovisual desde criança, quando fotografar, gravar e editar era meu hobby favorito. Esse prazer genuíno se transformou na minha grande facilidade com tecnologia e comunicação digital.",
+          "Hoje, vivo um lifestyle conectado à natureza, documentando meu dia a dia de criação de conteúdo, surf, treinos, saúde e empreendedorismo, inspirando outras mulheres.",
+          "Com ganchos criativos e narrativas envolventes, gero desejo pelo seu produto ou serviço com estratégia, de forma autêntica e natural."
         ],
+        // Tópicos embaixo da foto. "largo: true" faz o tópico ocupar a linha inteira.
+        // Ícones disponíveis: formacao, local, edicao, investidora, idade, surf, planeta
+        fatos: [
+          { icone: "formacao",    titulo: "Formada em marketing", detalhe: "Especialização em estratégia de conteúdo", largo: true },
+          { icone: "local",       titulo: "Ubatuba e Campinas, SP", detalhe: "Gravações no litoral e no interior", largo: true },
+          { icone: "idade",       titulo: "37 anos" },
+          { icone: "edicao",      titulo: "Edição criativa" },
+          { icone: "surf",        titulo: "Surfista" },
+          { icone: "investidora", titulo: "Investidora" },
+          { icone: "planeta",     titulo: "Cuida dela e do planeta", largo: true }
+        ],
+        // Certificado embaixo dos tópicos. Clicando nele, abre a imagem grande.
+        // Deixe imagem: "" para esconder.
+        certificado: {
+          imagem: "fotos/certificado.jpg",
+          titulo: "Formação em Estratégia de Conteúdo",
+          legenda: "Certificado",
+          alt: "Certificado de conclusão da Formação em Estratégia de Conteúdo, em nome de Tilieh Arnoni Moraes"
+        },
         entregasTitulo: "O que vai junto com cada vídeo",
         entregas: [
           "Roteiro aprovado por você antes da gravação",
-          "Três opções de gancho para testar nos anúncios",
           "Versões com e sem legenda",
           "Arquivos em alta qualidade nos formatos 9:16, 4:5 e 1:1",
           "Uma rodada de ajustes inclusa"
@@ -919,29 +1041,32 @@
       // "imagem" é a capa vertical do vídeo (formato 9:16). Deixe "" para usar o gradiente.
       destaques: {
         titulo: "Conteúdos em *destaque*",
-        intro: "Três vídeos que mostram o que acontece quando conteúdo autêntico encontra uma estratégia bem feita.",
+        intro: "Vídeos que mostram o que acontece quando conteúdo autêntico encontra uma estratégia bem feita.",
+        // Capa de um Short do YouTube: https://i.ytimg.com/vi/CODIGO-DO-VIDEO/oardefault.jpg
         itens: [
           {
-            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
-            imagem: "",                                   // CAPA DO VÍDEO AQUI
+            // Cygnuss: anúncio em mídia paga (dados do relatório de anúncios, abr a jul de 2026)
+            link: "https://www.youtube.com/shorts/4QUORDsYoT8",        // LINK DO VÍDEO AQUI
+            imagem: "https://i.ytimg.com/vi/4QUORDsYoT8/oardefault.jpg", // CAPA DO VÍDEO AQUI
             gradiente: "royal",
-            alt: "Capa do vídeo de rotina de skincare",
-            duracao: "0:30",
-            numero: "+2,4M",
-            rotuloNumero: "views no reels",
-            titulo: "Rotina de skincare em 30 segundos",
-            contexto: "Vídeo orgânico para marca de dermocosméticos que virou o anúncio campeão da campanha."
+            alt: "Capa do vídeo Sutiã: problema x solução, para a Cygnuss",
+            duracao: "",
+            numero: "629",
+            rotuloNumero: "compras atribuídas ao anúncio",
+            titulo: "Cygnuss: sutiã, problema x solução",
+            contexto: "Mídia paga: 1,1 milhão de impressões e 25 mil cliques no link, com CTR de 2,27%, de abril a julho de 2026."
           },
           {
-            link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
-            imagem: "",                                   // CAPA DO VÍDEO AQUI
+            // Casa Feliz: reels orgânico no Instagram (dados dos insights do reel)
+            link: "https://www.instagram.com/p/DWTuerYjkGC/",           // LINK DO VÍDEO AQUI
+            imagem: "https://i.ytimg.com/vi/y-t7v1AU9RU/oardefault.jpg", // CAPA DO VÍDEO AQUI
             gradiente: "laranja",
-            alt: "Capa do vídeo de unboxing de cafeteira",
-            duracao: "0:42",
-            numero: "4,8%",
-            rotuloNumero: "taxa de cliques no anúncio",
-            titulo: "Unboxing da cafeteira que mudou minha manhã",
-            contexto: "Criativo para tráfego pago com custo por clique 32% menor que a média da conta."
+            alt: "Capa do vídeo Hospedagem em Ubatuba, para a Casa Feliz",
+            duracao: "",
+            numero: "+3,9M",
+            rotuloNumero: "visualizações no Instagram",
+            titulo: "Casa Feliz: hospedagem em Ubatuba",
+            contexto: "Orgânico e viral: 283 mil curtidas e 53,7 mil compartilhamentos, que viraram 114 mil novos seguidores para a marca e 19,4 mil cliques no link da bio."
           },
           {
             link: "https://instagram.com/tilieharnoni",   // LINK DO VÍDEO AQUI
@@ -966,9 +1091,9 @@
       // "porPagina" é quantos vídeos aparecem antes do botão "Mostrar mais vídeos".
       trabalhos: {
         titulo: "Mural de *trabalhos*",
-        intro: "Mais de 70 vídeos para marcas de tecnologia, beleza, moda, saúde, gastronomia e muito mais. Escolha um nicho e dê o play.",
+        intro: "Quase 80 vídeos para marcas de tecnologia, beleza, moda, casa, saúde, gastronomia e muito mais. Escolha um nicho e dê o play.",
         porPagina: 12,
-        nichos: ["Tecnologia", "Beleza", "Haircare", "Moda", "Saúde", "Experiências", "Gastronomia e bebidas", "Eletrônicos", "Pet", "YouTube"],
+        nichos: ["Tecnologia", "Beleza", "Haircare", "Moda", "Casa & decor", "Saúde", "Experiências", "Gastronomia e bebidas", "Eletrônicos", "Pet", "YouTube"],
         itens: [
           // Tecnologia
           { marca: "OLX",                 nicho: "Tecnologia", youtube: "https://youtube.com/shorts/LI9ABCzBU3I" },
@@ -1055,6 +1180,15 @@
           { marca: "Cygnuss",             nicho: "Moda", youtube: "https://youtube.com/shorts/4QUORDsYoT8" },
           { marca: "Shopee",              nicho: "Moda", youtube: "https://youtube.com/shorts/PRNBsG4dYYc" },
 
+          // Casa & decor
+          { marca: "Coperalcool",         nicho: "Casa & decor", youtube: "https://youtube.com/shorts/kA_3XNSZ0dk" },
+          { marca: "Liectroux",           nicho: "Casa & decor", youtube: "https://youtube.com/shorts/-upOTryDKko" },
+          { marca: "Liectroux",           nicho: "Casa & decor", youtube: "https://youtube.com/shorts/3qupVW5v7F4" },
+          { marca: "Liectroux",           nicho: "Casa & decor", youtube: "https://youtube.com/shorts/OJdJEYFalYY" },
+          { marca: "Sofá na Caixa",       nicho: "Casa & decor", youtube: "https://youtube.com/shorts/dAg5JWzVY3Q" },
+          { marca: "H2O Purificadores",   nicho: "Casa & decor", youtube: "https://youtube.com/shorts/IbcFffzfNf0" },
+          { marca: "Coperalcool",         nicho: "Casa & decor", youtube: "https://youtube.com/shorts/f1qblYcdl0g" },
+
           // Pet
           { marca: "Petsqué",             nicho: "Pet", youtube: "https://youtube.com/shorts/zluee6xLfxM" },
           { marca: "Bionature",           nicho: "Pet", youtube: "https://youtube.com/shorts/IqRNviN-v2M" },
@@ -1085,21 +1219,26 @@
         titulo: "Resultados que *falam* por mim",
         intro: "Conteúdo bonito é bom. Conteúdo que traz resultado é melhor ainda. Veja o que as marcas conquistaram com os meus vídeos.",
         contadores: [
-          { valor: 4.9, casas: 1, antes: "",  depois: "/5",    legenda: "nota média dada pelas marcas" },
-          { valor: 87,  casas: 0, antes: "",  depois: "%",     legenda: "das marcas voltam a me contratar" },
-          { valor: 5,   casas: 0, antes: "",  depois: " dias", legenda: "de prazo médio de entrega" },
-          { valor: 3.1, casas: 1, antes: "+", depois: "M",     legenda: "de alcance no meu maior vídeo" }
+          // Dados reais: Casa Feliz (insights do reel) e Cygnuss (relatório de anúncios, abr a jul de 2026)
+          { valor: 3.9,  casas: 1, antes: "+", depois: "M", legenda: "de visualizações em um único reels orgânico" },
+          { valor: 1.1,  casas: 1, antes: "+", depois: "M", legenda: "de impressões em uma campanha de mídia paga" },
+          { valor: 2.27, casas: 2, antes: "",  depois: "%", legenda: "de CTR de link em anúncio" },
+          { valor: 9,    casas: 0, antes: "",  depois: "",  legenda: "nichos atendidos, de tecnologia a pet" }
         ],
-        // Atenção: resultados e depoimentos abaixo são exemplos. Troque pelos dados reais das suas campanhas.
+        // Resultados reais de campanha.
         resultados: [
-          { metrica: "+38%", texto: "de aumento nas vendas no mês da campanha com quatro vídeos UGC.", marca: "Marca de dermocosméticos" },
-          { metrica: "27%",  texto: "de redução no custo por aquisição usando meus cortes para anúncio.", marca: "E-commerce de casa e decoração" },
-          { metrica: "3x",   texto: "mais retorno sobre o investimento em anúncios em relação aos criativos de estúdio.", marca: "Marca de moda feminina" }
+          { metrica: "629",      texto: "compras atribuídas ao anúncio, com 25 mil cliques no link e 507 mil pessoas alcançadas em 4 meses.", marca: "Cygnuss · Mídia paga" },
+          { metrica: "+114 mil", texto: "novos seguidores para a marca e 19,4 mil cliques no link da bio a partir de um único reels.", marca: "Casa Feliz · Orgânico no Instagram" },
+          { metrica: "53,7 mil", texto: "compartilhamentos e 25,1 mil salvamentos: conteúdo que as pessoas mandam para os amigos e guardam para depois.", marca: "Casa Feliz · Orgânico no Instagram" }
         ],
+        // Depoimentos reais de clientes (transcritos das mensagens e avaliações).
         depoimentos: [
-          { texto: "A Tilieh entende o briefing de primeira. Os vídeos dela viraram nossos melhores criativos e baixaram o custo das campanhas.", nome: "Camila Rocha", empresa: "Gerente de marketing, Aurora Cosméticos" },
-          { texto: "Entrega no prazo, comunicação fácil e um conteúdo que parece espontâneo de verdade. Já estamos no terceiro pacote com ela.", nome: "Rafael Mendes", empresa: "Fundador, Casa Lume" },
-          { texto: "O unboxing que ela gravou foi o vídeo mais compartilhado da nossa história. Profissional do início ao fim.", nome: "Juliana Prado", empresa: "Coordenadora de mídia, Vento Moda" }
+          { texto: "Passando pra dizer que mais uma vez você arrasou DEMAIS nesses vídeos! Amei a edição, a narração, a riqueza de detalhes, e também como conseguiu fazer 2 vídeos super diferentes e dinâmicos mesmo se tratando dos mesmos produtos. Aprovadíssimos!", nome: "Rituária", empresa: "Cliente de UGC" },
+          { texto: "Tilieh é muito profissional. Entendeu o briefing de primeira e sempre foi muito ágil nos retornos e nas entregas. Voltaremos a ter demandas com ela. Material ficou muito bom!", nome: "dottie", empresa: "Avaliação 5 estrelas" },
+          { texto: "A Tilieh sempre arrasa! Entrega exatamente o que precisamos de forma excelente! Além da simpatia. Nossa UGC preferida.", nome: "Ápice34", empresa: "Avaliação 5 estrelas" },
+          { texto: "A turminha também gostou aqui. Disseram que você fala super bem, natural. Uma pessoa que mandei disse que ficou com vontade de conhecer o condicionador. Comunicou super bem!", nome: "Pedro Henrique", empresa: "Apis Brasil" },
+          { texto: "Ameeei! Lindo, lindo. Eu queria exatamente isso, que você fizesse do seu jeitinho.", nome: "Dra. Karen", empresa: "Face e Formas" },
+          { texto: "Oiiii, acabamos de conferir tudo e tá simplesmente impecável como sempre, muuuuita qualidade, e dá pra ver que são feitos com muita dedicação e carinho! Todos aprovados!", nome: "Rituária", empresa: "Cliente de UGC" }
         ]
       },
 
@@ -1107,6 +1246,7 @@
       contato: {
         titulo: "Bora criar *juntos*?",
         intro: "Me conta sobre a sua marca e o produto que você quer mostrar. Respondo em até 24 horas úteis com ideias e uma proposta sob medida.",
+        local: "Atendo marcas de todo o Brasil, com base em Ubatuba e Campinas, SP.",
         mensagemWhatsapp: "Olá, Tilieh! Vi seu portfólio e quero conversar sobre uma campanha.",
         assuntoEmail: "Proposta de parceria"
       }
@@ -1160,8 +1300,15 @@
     $("#capa-numeros").innerHTML = CONFIG.capa.numeros
       .map((n) => `<li><strong>${esc(n.valor)}</strong><span>${esc(n.rotulo)}</span></li>`).join("");
 
-    const listaMarcas = CONFIG.marcas.map((m) => `<li>${esc(m)}</li>`).join("");
-    $("#faixa-trilho").innerHTML = `<ul>${listaMarcas}</ul><ul aria-hidden="true">${listaMarcas}</ul>`;
+    // só entram na faixa as marcas que têm logo
+    const marcas = CONFIG.marcas.filter((m) => m && m.logo);
+    const listaMarcas = marcas.map((m) => `<li><div class="marca-circulo${m.logo ? " com-logo" : ""}">${m.logo
+      ? `<img src="${esc(m.logo)}" alt="${esc(m.nome)}" width="300" height="300" loading="lazy">`
+      : `<span>${esc(m.nome)}</span>`}</div></li>`).join("");
+    $("#faixa-trilho").innerHTML =
+      `<ul aria-labelledby="faixa-titulo">${listaMarcas}</ul><ul aria-hidden="true">${listaMarcas}</ul>`;
+    // velocidade constante, não importa quantas marcas existam
+    $("#faixa-trilho").style.animationDuration = Math.max(30, marcas.length * 2.2) + "s";
 
     // ---- Sobre ----
     $("#sobre-titulo").innerHTML = fmt(CONFIG.sobre.titulo);
@@ -1169,6 +1316,32 @@
     $("#sobre-paragrafos").innerHTML = CONFIG.sobre.paragrafos.map((p) => `<p class="reveal">${fmt(p)}</p>`).join("");
     $("#entregas-titulo").textContent = CONFIG.sobre.entregasTitulo;
     $("#entregas-lista").innerHTML = CONFIG.sobre.entregas.map((e) => `<li>${esc(e)}</li>`).join("");
+
+    const ICONES = {
+      formacao:    '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.2 8.5 2.2 12 0v-4.5"/><path d="M22 9.5V15"/>',
+      local:       '<path d="M12 21s-7-6.2-7-11.2a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.6"/>',
+      edicao:      '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
+      investidora: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+      idade:       '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      surf:        '<path d="M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/><path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+      planeta:     '<path d="M5 20c0-9 6-15 15-15 0 9-6 15-15 15z"/><path d="M5 20l8-8"/>'
+    };
+    $("#sobre-fatos").innerHTML = (CONFIG.sobre.fatos || []).map((f) => `
+      <li class="fato${f.largo ? " largo" : ""}">
+        <span class="icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONES[f.icone] || ICONES.edicao}</svg></span>
+        <span>${esc(f.titulo)}${f.detalhe ? `<small>${esc(f.detalhe)}</small>` : ""}</span>
+      </li>`).join("");
+
+    const cert = CONFIG.sobre.certificado;
+    if (cert && cert.imagem) {
+      const caixa = $("#sobre-certificado");
+      caixa.innerHTML = `
+        <a href="${esc(cert.imagem)}" target="_blank" rel="noopener" aria-label="Ver o certificado em tamanho grande (abre em nova aba)">
+          <img src="${esc(cert.imagem)}" alt="${esc(cert.alt)}" width="944" height="672" loading="lazy">
+        </a>
+        <figcaption><strong>${esc(cert.titulo)}</strong><span>${esc(cert.legenda)}</span></figcaption>`;
+      caixa.hidden = false;
+    }
 
     // ---- Destaques ----
     $("#destaques-titulo").innerHTML = fmt(CONFIG.destaques.titulo);
@@ -1351,6 +1524,10 @@
     // ---- Contato ----
     $("#contato-titulo").innerHTML = fmt(CONFIG.contato.titulo);
     $("#contato-intro").textContent = CONFIG.contato.intro;
+    if (CONFIG.contato.local) {
+      $("#contato-local").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES.local}</svg><span>${esc(CONFIG.contato.local)}</span>`;
+      $("#contato-local").hidden = false;
+    }
     $("#contato-diretos").innerHTML = `
       <a href="${linkWhats}" target="_blank" rel="noopener"><span><small>WhatsApp</small><strong>${esc(telefoneBonito)}</strong></span><span class="seta" aria-hidden="true">↗</span></a>
       <a href="mailto:${esc(P.email)}"><span><small>E-mail</small><strong>${esc(P.email)}</strong></span><span class="seta" aria-hidden="true">↗</span></a>
