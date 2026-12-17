@@ -69,6 +69,7 @@
     }
 
     img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; } /* garante que nada escondido apareça (ex.: botão "Mostrar mais") */
 
     h1, h2, h3 {
       font-family: var(--serifada);
@@ -520,6 +521,10 @@
       list-style: none; margin: 0; padding: 0;
     }
     .trabalho[hidden] { display: none; }
+    /* Vídeo deitado (formato: "horizontal"): ocupa duas colunas, no formato 16:9 */
+    .galeria { grid-auto-flow: dense; }
+    .trabalho.horizontal { grid-column: span 2; }
+    .trabalho.horizontal .video-btn { aspect-ratio: 16 / 9; }
     .trabalho.entrando { animation: surgir 0.5s ease both; }
     @keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     .video-btn {
@@ -1926,7 +1931,8 @@
     let quantos = T.porPagina;
 
     function listaFiltrada() {
-      if (filtroAtual === "Todos") return intercalar(videos);
+      // no "Todos", os vídeos deitados vão para o fim do mural
+      if (filtroAtual === "Todos") return [...intercalar(videos.filter((v) => !v.horizontal)), ...videos.filter((v) => v.horizontal)];
       return videos.filter((v) => v.nicho === filtroAtual || v.sub === filtroAtual);
     }
 
@@ -1936,7 +1942,7 @@
       const reserva = `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
       const nicho = v.sub ? `${nomeNicho(v.nicho)} · ${nomeNicho(v.sub)}` : nomeNicho(v.nicho);
       return `
-      <li class="trabalho entrando" style="animation-delay:${(i % T.porPagina) * 0.04}s">
+      <li class="trabalho entrando${v.horizontal ? " horizontal" : ""}" style="animation-delay:${(i % T.porPagina) * 0.04}s">
         <button type="button" class="video-btn" data-id="${esc(v.id)}" data-marca="${esc(v.marca)}" data-horizontal="${v.horizontal}"
                 aria-label="${esc(TX.assistirVideo)} ${esc(v.marca)}, ${esc(TX.nicho)} ${esc(nicho)}">
           <img src="${capa}" alt="" loading="lazy" decoding="async"
