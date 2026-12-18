@@ -800,6 +800,7 @@
     .formulario .btn { width: 100%; background: var(--laranja); border-color: var(--laranja); color: var(--tinta); }
     .formulario .btn:hover { background: var(--tinta); border-color: var(--tinta); color: var(--creme); }
     .formulario :focus-visible { outline-color: var(--azul); }
+    .aviso-dados { font-size: 0.82rem; margin: 0; }
     .status { font-size: 0.92rem; color: #1f6b3d; font-weight: 600; min-height: 1.4em; margin: 0; }
 
     /* ===== 8. RODAPÉ ===== */
@@ -1127,6 +1128,7 @@
               <textarea id="f-mensagem" name="mensagem" required placeholder="Qual é o produto, o objetivo da campanha e o prazo?" data-i18n-ph="formPlaceholder"></textarea>
             </div>
             <button type="submit" class="btn" data-i18n="formEnviar">Enviar mensagem</button>
+            <p class="aviso-dados" data-i18n="formDados">Seus dados ficam guardados só para eu responder você.</p>
             <p class="status" id="status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -1143,6 +1145,7 @@
       </div>
       <div class="rodape-base">
         <p id="direitos"></p>
+        <p data-i18n="avisoVisitas">Este site conta visitas e cliques sem identificar você.</p>
         <p><a href="#capa" data-i18n="voltarTopo">Voltar ao topo ↑</a></p>
       </div>
     </div>
@@ -1697,6 +1700,8 @@
         subResultados: "Resultados de <em>campanha</em>", subDepoimentos: "O que as marcas <em>dizem</em>",
         formTitulo: "Me conta sobre a sua <em>marca</em>", formNome: "Seu nome", formEmail: "Seu e-mail",
         formMensagem: "Mensagem", formPlaceholder: "Qual é o produto, o objetivo da campanha e o prazo?",
+        formDados: "Seus dados ficam guardados só para eu responder você.",
+        avisoVisitas: "Este site conta visitas e cliques sem identificar você.",
         formEnviar: "Enviar mensagem", formErro: "Preencha nome, um e-mail válido e a mensagem, por favor.",
         formOk: "Prontinho! Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só clicar em enviar.",
         saudacaoEmail: "Olá, Tilieh!", redesAria: "Redes sociais", voltarTopo: "Voltar ao topo ↑",
@@ -1723,6 +1728,8 @@
         subResultados: "Campaign <em>results</em>", subDepoimentos: "What brands <em>say</em>",
         formTitulo: "Tell me about your <em>brand</em>", formNome: "Your name", formEmail: "Your email",
         formMensagem: "Message", formPlaceholder: "What's the product, the campaign goal and the deadline?",
+        formDados: "Your details are stored only so I can reply to you.",
+        avisoVisitas: "This site counts visits and clicks without identifying you.",
         formEnviar: "Send message", formErro: "Please fill in your name, a valid email and the message.",
         formOk: "All set! Your email app opened with the message filled in. Just hit send.",
         saudacaoEmail: "Hi Tilieh,", redesAria: "Social media", voltarTopo: "Back to top ↑",
@@ -2161,6 +2168,8 @@
       const nome = form.nome.value.trim();
       const email = form.email.value.trim();
       const mensagem = form.mensagem.value.trim();
+      registrar("button_click", "contact_form");
+      enviarAoPainel("registrar_mensagem", { p_nome: nome, p_email: email, p_mensagem: mensagem });
       const corpo = `${TX.saudacaoEmail}\n\n${mensagem}\n\n${nome}\n${email}`;
       window.location.href = `mailto:${P.email}?subject=${encodeURIComponent(CONFIG.contato.assuntoEmail + ": " + nome)}&body=${encodeURIComponent(corpo)}`;
       status.style.color = "";
@@ -2231,6 +2240,96 @@
       document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visivel"));
     }
 
+    // ---- Ligação com o painel (/login) ----
+    // Envia visitas, cliques, vídeos vistos e mensagens para o Supabase.
+    // A chave abaixo é a pública (anon). A chave secreta NUNCA pode vir para cá.
+    // Para desligar o envio, troque "ligado: true" por "ligado: false".
+    const PAINEL = {
+      ligado: true,
+      dominio: "portfolio.tilieharnoni.com.br",
+      url: "https://jgrheufvekvvpppmkloz.supabase.co",
+      chave: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpncmhldWZ2ZWt2dnBwcG1rbG96Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDExNDQsImV4cCI6MjExMzAxNzE0NH0.AthjBqgTdH7P8VWrYwufnd-OVpWnBP70N_7LAR-gl0A"
+    };
+
+    // Não conta: testes no computador, robôs e o navegador em que a dona está logada no painel
+    function deveContar() {
+      if (!PAINEL.ligado || location.hostname !== PAINEL.dominio || navigator.webdriver) return false;
+      try { if (localStorage.getItem("sb-jgrheufvekvvpppmkloz-auth-token")) return false; } catch (e) {}
+      return true;
+    }
+
+    // Número aleatório que só serve para não contar a mesma pessoa duas vezes
+    function idVisitante() {
+      try {
+        let id = localStorage.getItem("visitante");
+        if (!id) {
+          id = Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+          localStorage.setItem("visitante", id);
+        }
+        return id;
+      } catch (e) { return null; }
+    }
+
+    // Se o envio falhar, o site segue funcionando normalmente
+    function enviarAoPainel(funcao, dados) {
+      if (!deveContar()) return;
+      try {
+        fetch(`${PAINEL.url}/rest/v1/rpc/${funcao}`, {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json", apikey: PAINEL.chave, Authorization: "Bearer " + PAINEL.chave },
+          body: JSON.stringify(dados)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    function registrar(tipo, nome, meta) {
+      enviarAoPainel("registrar_evento", {
+        p_tipo: tipo, p_nome: nome || null, p_sessao: idVisitante(), p_pagina: location.pathname, p_meta: meta || {}
+      });
+    }
+
+    // Uma visita por aba aberta: recarregar ou trocar o idioma não conta de novo
+    (function () {
+      try {
+        if (sessionStorage.getItem("visita")) return;
+        if (deveContar()) sessionStorage.setItem("visita", "1");
+      } catch (e) {}
+      registrar("page_view", "portfolio");
+    })();
+
+    // Descobre o nome do botão clicado, do jeito que ele aparece no painel
+    function nomeDoClique(el) {
+      const link = el.getAttribute("href") || "";
+      if (link.startsWith("https://wa.me/")) return "contact_whatsapp";
+      if (link.startsWith("mailto:")) return "contact_email";
+      if (link === linkInsta) return "contact_instagram";
+      if (link.startsWith("https://www.tiktok.com/")) return "tiktok";
+      if (el.matches(".card-video")) return "destaque_" + el.querySelector("h3").textContent.split(":")[0].trim();
+      if (el.matches(".filtro")) return "filtro_" + el.dataset.filtro;
+      if (el.matches("[data-lang]")) return "idioma_" + el.dataset.lang;
+      if (el.matches(".foto-btn")) return "foto_ampliada";
+      if (el.id === "mostrar-mais") return "mostrar_mais_vídeos";
+      if (el.id === "mais-fotos") return "mostrar_mais_fotos";
+      if (el.id === "player-link") return "abrir_no_youtube";
+      if (el.closest("#sobre-certificado")) return "certificado";
+      if (el.matches('.btn[href="#contato"]')) return "falar_comigo";
+      if (el.matches('.btn[href="#trabalhos"]')) return "ver_os_trabalhos";
+      if (el.closest("#menu") && link.startsWith("#")) return "menu_" + link.slice(1);
+      return null; // fechar, setas e outros botões de navegação não contam
+    }
+
+    document.addEventListener("click", (e) => {
+      const el = e.target.closest && e.target.closest("a, button");
+      if (!el) return;
+      if (el.matches(".video-btn")) {
+        const v = videos.find((x) => x.id === el.dataset.id);
+        if (v) registrar("video_view", v.id, { title: v.marca, category: v.sub ? `${v.nicho} · ${v.sub}` : v.nicho });
+        return;
+      }
+      const nome = nomeDoClique(el);
+      if (nome) registrar("button_click", nome.toLowerCase().replace(/\s+/g, "_"));
+    }, true);
     // Depois de trocar o idioma, volta para o mesmo ponto da página
     try {
       const rolagem = sessionStorage.getItem("rolagem");
