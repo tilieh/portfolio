@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | meu.painel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Supabase pelo CDN e depois a autenticação compartilhada -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth.js"></script>
+
+  <style>
+    /* ===== Design system ===== */
+    :root {
+      --coral: #D4572A;
+      --coral-escuro: #B8461F;
+      --coral-claro: #FBEDE7;
+      --creme: #F5F3EF;
+      --branco: #FFFFFF;
+      --grafite: #1A1816;
+      --suave: #6B645C;
+      --borda: #DDD8D0;
+      --verde: #2D7A4F;
+      --vermelho: #C4453C;
+      --raio-p: 12px;
+      --raio-m: 16px;
+      --raio-g: 24px;
+      --sombra: 0 1px 2px rgba(26, 24, 22, 0.04), 0 12px 32px -14px rgba(26, 24, 22, 0.14);
+      --serifada: "Fraunces", Georgia, serif;
+      --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --largura-menu: 260px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--creme); color: var(--grafite);
+      font: 400 0.98rem/1.55 var(--sans);
+      visibility: hidden; /* só aparece depois do guarda de login */
+    }
+    body.pronto { visibility: visible; }
+    h1, h2, h3 { font-family: var(--serifada); font-weight: 400; letter-spacing: -0.02em; margin: 0; line-height: 1.15; }
+    a { color: var(--coral-escuro); }
+    button { font-family: inherit; }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; border-radius: 8px; }
+    [hidden] { display: none !important; }
+
+    /* ===== Estrutura: menu lateral + conteúdo ===== */
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; width: var(--largura-menu);
+      background: var(--branco); border-right: 1px solid var(--borda);
+      display: flex; flex-direction: column;
+      padding: 28px 18px 20px;
+      z-index: 50;
+    }
+    .logo { font-family: var(--serifada); font-weight: 600; font-size: 1.35rem; margin: 0 10px 36px; }
+    .logo span { color: var(--coral); }
+    .abas { display: grid; gap: 6px; }
+    .aba {
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; text-align: left;
+      padding: 12px 14px;
+      border: 0; border-radius: var(--raio-p);
+      background: transparent; color: var(--suave);
+      font-size: 0.96rem; font-weight: 500; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .aba svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .aba:hover { background: var(--creme); color: var(--grafite); }
+    .aba.ativa { background: var(--coral-claro); color: var(--coral-escuro); font-weight: 600; }
+    .sidebar-rodape { margin-top: auto; border-top: 1px solid var(--borda); padding: 18px 10px 0; }
+    .sidebar-rodape small { display: block; color: var(--suave); font-size: 0.78rem; }
+    .usuario { display: block; font-weight: 600; font-size: 0.9rem; overflow-wrap: anywhere; margin-bottom: 14px; }
+    .btn-sair {
+      width: 100%; padding: 10px; border-radius: var(--raio-p);
+      border: 1.5px solid var(--borda); background: var(--branco); color: var(--grafite);
+      font-weight: 600; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-sair:hover { border-color: var(--vermelho); color: var(--vermelho); }
+
+    .conteudo { margin-left: var(--largura-menu); padding: 28px clamp(18px, 4vw, 48px) 60px; min-width: 0; }
+    .topo {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 28px;
+    }
+    .topo-esq { display: flex; align-items: center; gap: 12px; }
+    .topo h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .menu-btn {
+      display: none; width: 44px; height: 44px; border-radius: var(--raio-p);
+      border: 1px solid var(--borda); background: var(--branco); cursor: pointer;
+      place-items: center;
+    }
+    .menu-btn svg { width: 22px; height: 22px; }
+    .periodos {
+      display: inline-flex; background: var(--branco); border: 1px solid var(--borda);
+      border-radius: 999px; padding: 4px; gap: 2px;
+    }
+    .periodo {
+      border: 0; background: transparent; color: var(--suave);
+      padding: 8px 16px; border-radius: 999px;
+      font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .periodo:hover { color: var(--grafite); }
+    .periodo[aria-pressed="true"] { background: var(--grafite); color: var(--branco); }
+
+    /* ===== Elementos comuns ===== */
+    .cartao {
+      background: var(--branco); border: 1px solid var(--borda);
+      border-radius: var(--raio-g); box-shadow: var(--sombra);
+      padding: clamp(20px, 3vw, 28px);
+      min-width: 0;
+    }
+    .cartao h2 { font-size: 1.35rem; margin-bottom: 4px; }
+    .cartao .desc { color: var(--suave); font-size: 0.88rem; margin: 0 0 20px; }
+    .vazio {
+      color: var(--suave); text-align: center;
+      padding: 28px 12px; margin: 0;
+      background: var(--creme); border-radius: var(--raio-m);
+    }
+    .faixa { border-radius: var(--raio-p); padding: 14px 16px; margin-bottom: 22px; font-weight: 500; }
+    .faixa.erro { background: #FBEDEB; color: var(--vermelho); border: 1px solid #F1CBC6; }
+    .carregando-msg { color: var(--suave); padding: 40px 0; text-align: center; }
+
+    /* ===== Aba Menu Principal ===== */
+    .saudacao { font-size: clamp(1.25rem, 2.2vw, 1.55rem); margin-bottom: 22px; }
+    .numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .numero {
+      background: var(--branco); border: 1px solid var(--borda);
+      border-radius: var(--raio-m); box-shadow: var(--sombra);
+      padding: 20px 22px;
+    }
+    .numero .rotulo { font-size: 0.85rem; font-weight: 600; color: var(--suave); }
+    .numero .valor { font-family: var(--serifada); font-size: 2.4rem; line-height: 1.1; margin-top: 8px; display: block; font-variant-numeric: tabular-nums; }
+    .numero.destaque { background: var(--coral); border-color: var(--coral); color: var(--branco); }
+    .numero.destaque .rotulo { color: rgba(255, 255, 255, 0.92); }
+
+    .contato-destaque {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px;
+      background: var(--grafite); color: var(--creme);
+      border-radius: var(--raio-g); padding: 24px 28px; margin-bottom: 18px;
+    }
+    .contato-destaque .valor { font-family: var(--serifada); font-size: 3rem; line-height: 1; color: #F3A27F; }
+    .contato-destaque h2 { font-size: 1.3rem; margin-bottom: 4px; }
+    .contato-destaque small { color: #CFC8BF; font-size: 0.84rem; }
+
+    .grafico {
+      display: grid; grid-template-columns: repeat(14, 1fr); gap: clamp(4px, 1vw, 10px);
+      align-items: end; height: 220px;
+      padding-top: 30px; border-bottom: 1px solid var(--borda);
+    }
+    .coluna { height: 100%; display: flex; align-items: flex-end; position: relative; }
+    .barra {
+      width: 100%; min-height: 3px;
+      background: var(--coral); border-radius: 8px 8px 3px 3px;
+      position: relative; cursor: default;
+      transition: background 0.2s;
+    }
+    .barra.zero { background: var(--borda); }
+    .barra:hover, .barra:focus-visible { background: var(--coral-escuro); }
+    .barra::after {
+      content: attr(data-dica);
+      position: absolute; bottom: calc(100% + 8px); left: 50%;
+      transform: translateX(-50%);
+      background: var(--grafite); color: var(--branco);
+      font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+      padding: 6px 10px; border-radius: 8px;
+      opacity: 0; pointer-events: none; transition: opacity 0.15s;
+      z-index: 2;
+    }
+    .barra:hover::after, .barra:focus-visible::after { opacity: 1; }
+    .coluna:first-child .barra::after { left: 0; transform: none; }
+    .coluna:last-child .barra::after { left: auto; right: 0; transform: none; }
+    .dias { display: grid; grid-template-columns: repeat(14, 1fr); gap: clamp(4px, 1vw, 10px); margin-top: 8px; }
+    .dias span { text-align: center; font-size: 0.72rem; color: var(--suave); }
+
+    /* ===== Aba Portfólio ===== */
+    .grade-portfolio { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grade-portfolio .largo { grid-column: 1 / -1; }
+    .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .item-barra .cabeca { display: flex; justify-content: space-between; gap: 12px; font-size: 0.92rem; margin-bottom: 6px; }
+    .item-barra .cabeca strong { font-variant-numeric: tabular-nums; }
+    .trilho { height: 8px; background: var(--creme); border-radius: 999px; overflow: hidden; }
+    .trilho span { display: block; height: 100%; background: var(--coral); border-radius: 999px; }
+
+    .video { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; align-items: center; }
+    .video img { width: 112px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: var(--creme); display: block; }
+    .video a:hover img { opacity: 0.85; }
+    .video .titulo { font-weight: 600; font-size: 0.92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .video .meta { color: var(--suave); font-size: 0.8rem; margin-bottom: 6px; }
+
+    .leads { display: grid; gap: 12px; }
+    .lead { border: 1px solid var(--borda); border-radius: var(--raio-m); background: var(--branco); }
+    .lead summary {
+      list-style: none; cursor: pointer;
+      display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 14px; align-items: center;
+      padding: 16px 18px;
+    }
+    .lead summary::-webkit-details-marker { display: none; }
+    .lead summary::after { content: "+"; font-size: 1.3rem; color: var(--suave); grid-column: 3; grid-row: 1 / span 2; }
+    .lead[open] summary::after { content: "−"; }
+    .lead .nome { font-weight: 700; overflow-wrap: anywhere; }
+    .lead .linha2 { grid-column: 1 / 3; color: var(--suave); font-size: 0.85rem; overflow-wrap: anywhere; }
+    .selo {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--coral-claro); color: var(--coral-escuro);
+    }
+    .selo.popup { background: #E9F4EE; color: var(--verde); }
+    .lead-corpo { padding: 0 18px 18px; border-top: 1px solid var(--borda); }
+    .lead-corpo dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 16px 0; font-size: 0.92rem; }
+    .lead-corpo dt { color: var(--suave); }
+    .lead-corpo dd { margin: 0; overflow-wrap: anywhere; }
+    .lead-msg { background: var(--creme); border-radius: var(--raio-p); padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 16px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+    .acao {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--raio-p);
+      font-weight: 600; font-size: 0.9rem; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .acao.email { background: var(--coral); color: var(--branco); }
+    .acao.email:hover { background: var(--coral-escuro); }
+    .acao.whats { background: var(--verde); color: var(--branco); }
+    .acao.whats:hover { background: #22603D; }
+
+    /* ===== Celular: menu vira gaveta ===== */
+    .fundo-gaveta { position: fixed; inset: 0; background: rgba(26, 24, 22, 0.4); z-index: 40; }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); transition: transform 0.3s ease; box-shadow: 0 0 40px rgba(26, 24, 22, 0.2); }
+      .sidebar.aberta { transform: none; }
+      .conteudo { margin-left: 0; }
+      .menu-btn { display: grid; }
+      .grade-portfolio { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .periodos { width: 100%; }
+      .periodo { flex: 1; padding: 8px 6px; }
+      .numeros { grid-template-columns: 1fr 1fr; }
+      .numero .valor { font-size: 2rem; }
+      .numero.destaque { grid-column: 1 / -1; }
+      .dias span:nth-child(even) { visibility: hidden; }
+      .video { grid-template-columns: 88px minmax(0, 1fr); }
+      .video img { width: 88px; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+    <p class="logo">meu<span>.</span>painel</p>
+    <nav class="abas" aria-label="Seções do painel">
+      <button type="button" class="aba ativa" data-tab="aba-principal" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg>
+        Menu Principal
+      </button>
+      <button type="button" class="aba" data-tab="aba-portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
+        Portfólio
+      </button>
+    </nav>
+    <div class="sidebar-rodape">
+      <small>Conectada como</small>
+      <span class="usuario" id="usuario-email"></span>
+      <button type="button" class="btn-sair" id="btn-sair">Sair</button>
+    </div>
+  </aside>
+  <div class="fundo-gaveta" id="fundo-gaveta" hidden></div>
+
+  <main class="conteudo">
+    <header class="topo">
+      <div class="topo-esq">
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <h1 id="titulo-pagina">Menu Principal</h1>
+      </div>
+      <div class="periodos" role="group" aria-label="Período">
+        <button type="button" class="periodo" data-dias="0" aria-pressed="true">Tudo</button>
+        <button type="button" class="periodo" data-dias="7" aria-pressed="false">7d</button>
+        <button type="button" class="periodo" data-dias="30" aria-pressed="false">30d</button>
+        <button type="button" class="periodo" data-dias="90" aria-pressed="false">90d</button>
+      </div>
+    </header>
+
+    <div class="faixa erro" id="erro-carga" role="alert" hidden></div>
+    <p class="carregando-msg" id="carregando" role="status">Carregando seus números...</p>
+
+    <!-- ABA 1: Menu Principal -->
+    <section id="aba-principal" class="painel-aba" aria-labelledby="titulo-pagina" hidden>
+      <p class="saudacao">Olá! Aqui estão os números do seu portfólio.</p>
+
+      <div class="numeros">
+        <div class="numero destaque"><span class="rotulo">Visitas</span><span class="valor" id="n-visitas">0</span></div>
+        <div class="numero"><span class="rotulo">Visitantes únicos</span><span class="valor" id="n-unicos">0</span></div>
+        <div class="numero"><span class="rotulo">Cliques em botões</span><span class="valor" id="n-cliques">0</span></div>
+        <div class="numero"><span class="rotulo">Vídeos vistos</span><span class="valor" id="n-videos">0</span></div>
+        <div class="numero"><span class="rotulo">Mensagens</span><span class="valor" id="n-mensagens">0</span></div>
+      </div>
+
+      <div class="contato-destaque">
+        <span class="valor" id="n-contato">0</span>
+        <div>
+          <h2>Clicaram para entrar em contato</h2>
+          <small>Conta quem clicou em WhatsApp, e-mail, Instagram ou no botão de enviar o formulário.</small>
+        </div>
+      </div>
+
+      <div class="cartao">
+        <h2>Visitas por dia</h2>
+        <p class="desc">Últimos 14 dias. Passe o mouse numa barra para ver a data e a contagem.</p>
+        <div id="grafico-area"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: Portfólio -->
+    <section id="aba-portfolio" class="painel-aba" aria-labelledby="titulo-pagina" hidden>
+      <div class="grade-portfolio">
+        <div class="cartao largo">
+          <h2>Vídeos mais vistos</h2>
+          <p class="desc">Quantas vezes cada vídeo do mural recebeu play.</p>
+          <div id="bloco-videos"></div>
+        </div>
+        <div class="cartao">
+          <h2>Botões mais clicados</h2>
+          <p class="desc">Todos os cliques em botões do site.</p>
+          <div id="bloco-botoes"></div>
+        </div>
+        <div class="cartao">
+          <h2>Cliques para contato</h2>
+          <p class="desc">Por qual canal as pessoas mais tentam falar com você.</p>
+          <div id="bloco-contato"></div>
+        </div>
+        <div class="cartao largo">
+          <h2>Mensagens recebidas</h2>
+          <p class="desc">Clique numa mensagem para ver os detalhes.</p>
+          <div id="bloco-leads"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (async function () {
+      const $ = (id) => document.getElementById(id);
+
+      if (!window.Auth) {
+        document.body.classList.add("pronto");
+        $("carregando").hidden = true;
+        $("erro-carga").textContent = "Não foi possível carregar o sistema de login. Verifique sua conexão e recarregue a página.";
+        $("erro-carga").hidden = false;
+        return;
+      }
+
+      // ---------- Guarda: sem sessão, volta para o login ----------
+      const auth = await Auth.checkAuth();
+      if (!auth) return;
+      document.body.classList.add("pronto");
+      $("usuario-email").textContent = auth.email || "";
+
+      const sb = Auth.sb;
+
+      // ---------- Utilidades ----------
+      // Protege qualquer texto vindo do banco antes de colocar no HTML
+      const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const num = (n) => n.toLocaleString("pt-BR");
+      const dataHora = (iso) => new Date(iso).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+      // "botao_ver_trabalhos" vira "Botao Ver Trabalhos"
+      const legivel = (nome) => String(nome || "sem nome").replace(/_/g, " ").replace(/\s+/g, " ").trim()
+        .replace(/(^|\s)(\S)/g, (m, esp, letra) => esp + letra.toUpperCase());
+
+      // Nomes amigáveis para os canais de contato
+      const CANAIS = { whatsapp: "WhatsApp", email: "E-mail", "e-mail": "E-mail", instagram: "Instagram", form: "Formulário", formulario: "Formulário", form_submit: "Formulário", submit: "Formulário" };
+      const nomeCanal = (eventName) => {
+        const resto = String(eventName).replace(/^contact_/, "");
+        return CANAIS[resto.toLowerCase()] || legivel(resto);
+      };
+
+      // Agrupa uma lista por uma chave e devolve [{chave, total, exemplo}] do maior para o menor
+      function agrupar(lista, chaveFn) {
+        const mapa = new Map();
+        lista.forEach((item) => {
+          const chave = chaveFn(item);
+          const atual = mapa.get(chave) || { chave, total: 0, itens: [] };
+          atual.total++;
+          atual.itens.push(item);
+          mapa.set(chave, atual);
+        });
+        return [...mapa.values()].sort((a, b) => b.total - a.total);
+      }
+
+      const vazio = (texto) => `<p class="vazio">${esc(texto)}</p>`;
+
+      // ---------- Leitura paginada ----------
+      // O Supabase devolve no máximo 1000 linhas por consulta (e ignora limites maiores
+      // sem avisar). Por isso buscamos em blocos de 1000 até vir um bloco incompleto.
+      async function buscarTudo(tabela) {
+        const TAMANHO = 1000;
+        const todas = [];
+        let inicio = 0;
+        while (true) {
+          const { data, error } = await sb
+            .from(tabela)
+            .select("*")
+            .order("created_at", { ascending: false })
+            .order("id", { ascending: false }) // desempate estável entre blocos
+            .range(inicio, inicio + TAMANHO - 1);
+          if (error) throw error;
+          todas.push(...data);
+          if (data.length < TAMANHO) break;
+          inicio += TAMANHO;
+        }
+        return todas;
+      }
+
+      // ---------- Cache em memória (carregado uma vez só) ----------
+      const cache = { eventos: [], leads: [] };
+      let diasPeriodo = 0; // 0 = Tudo
+
+      const [resEventos, resLeads] = await Promise.allSettled([buscarTudo("portfolio_events"), buscarTudo("portfolio_leads")]);
+      const falhas = [];
+      if (resEventos.status === "fulfilled") cache.eventos = resEventos.value; else { falhas.push("eventos do site"); console.error(resEventos.reason); }
+      if (resLeads.status === "fulfilled") cache.leads = resLeads.value; else { falhas.push("mensagens"); console.error(resLeads.reason); }
+      if (falhas.length) {
+        $("erro-carga").textContent = `Não consegui carregar ${falhas.join(" e ")}. Confira se você rodou o setup.sql no Supabase e recarregue a página.`;
+        $("erro-carga").hidden = false;
+      }
+      $("carregando").hidden = true;
+
+      // Filtra uma lista pelo período escolhido (sem buscar de novo no banco)
+      function noPeriodo(lista) {
+        if (!diasPeriodo) return lista;
+        const desde = Date.now() - diasPeriodo * 24 * 60 * 60 * 1000;
+        return lista.filter((l) => new Date(l.created_at).getTime() >= desde);
+      }
+
+      // ---------- Aba Menu Principal ----------
+      function desenharPrincipal() {
+        const eventos = noPeriodo(cache.eventos);
+        const leads = noPeriodo(cache.leads);
+        const visitas = eventos.filter((e) => e.event_type === "page_view");
+        const cliques = eventos.filter((e) => e.event_type === "button_click");
+        const videos = eventos.filter((e) => e.event_type === "video_view");
+        const unicos = new Set(visitas.map((v) => v.session_id).filter(Boolean));
+        const contato = cliques.filter((c) => String(c.event_name || "").startsWith("contact_"));
+
+        $("n-visitas").textContent = num(visitas.length);
+        $("n-unicos").textContent = num(unicos.size);
+        $("n-cliques").textContent = num(cliques.length);
+        $("n-videos").textContent = num(videos.length);
+        $("n-mensagens").textContent = num(leads.length);
+        $("n-contato").textContent = num(contato.length);
+
+        desenharGrafico();
+      }
+
+      // Gráfico dos últimos 14 dias (sempre 14 dias, independente do filtro)
+      function desenharGrafico() {
+        const chaveDia = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const dias = [];
+        const hoje = new Date();
+        hoje.setHours(0, 0, 0, 0);
+        for (let i = 13; i >= 0; i--) {
+          const d = new Date(hoje);
+          d.setDate(hoje.getDate() - i);
+          dias.push({ chave: chaveDia(d), data: d, total: 0 });
+        }
+        const porChave = new Map(dias.map((d) => [d.chave, d]));
+        cache.eventos.forEach((e) => {
+          if (e.event_type !== "page_view") return;
+          const dia = porChave.get(chaveDia(new Date(e.created_at)));
+          if (dia) dia.total++;
+        });
+
+        const area = $("grafico-area");
+        const maximo = Math.max(...dias.map((d) => d.total));
+        if (maximo === 0) {
+          area.innerHTML = vazio("Nenhuma visita registrada ainda.");
+          return;
+        }
+        const rotuloData = (d) => d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+        area.innerHTML = `
+          <div class="grafico">
+            ${dias.map((d) => {
+              const dica = `${rotuloData(d.data)}: ${num(d.total)} ${d.total === 1 ? "visita" : "visitas"}`;
+              return `<div class="coluna"><div class="barra ${d.total ? "" : "zero"}" style="height:${(d.total / maximo) * 100}%"
+                        data-dica="${dica}" tabindex="0" role="img" aria-label="${dica}"></div></div>`;
+            }).join("")}
+          </div>
+          <div class="dias" aria-hidden="true">${dias.map((d) => `<span>${d.data.getDate()}</span>`).join("")}</div>`;
+      }
+
+      // ---------- Aba Portfólio ----------
+      function listaBarras(grupos, nomeFn) {
+        const maximo = grupos[0].total;
+        return `<ul class="lista">${grupos.map((g) => `
+          <li class="item-barra">
+            <div class="cabeca"><span>${esc(nomeFn(g.chave))}</span><strong>${num(g.total)}</strong></div>
+            <div class="trilho"><span style="width:${(g.total / maximo) * 100}%"></span></div>
+          </li>`).join("")}</ul>`;
+      }
+
+      function desenharPortfolio() {
+        const eventos = noPeriodo(cache.eventos);
+        const cliques = eventos.filter((e) => e.event_type === "button_click");
+
+        // 1. Vídeos mais vistos (event_name é o id do vídeo no YouTube)
+        const videos = agrupar(eventos.filter((e) => e.event_type === "video_view"), (e) => e.event_name || "sem-id");
+        $("bloco-videos").innerHTML = !videos.length ? vazio("Nenhum vídeo assistido ainda.") : `
+          <ul class="lista">${videos.map((v) => {
+            const id = encodeURIComponent(v.chave);
+            const meta = (v.itens.find((i) => i.metadata && i.metadata.title) || v.itens[0]).metadata || {};
+            const titulo = meta.title || v.chave;
+            const detalhes = [meta.brand, meta.category].filter(Boolean).join(" · ");
+            return `<li class="video">
+              <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="Abrir ${esc(titulo)} no YouTube">
+                <img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt="" loading="lazy">
+              </a>
+              <div class="item-barra">
+                <div class="cabeca"><span class="titulo">${esc(titulo)}</span><strong>${num(v.total)}</strong></div>
+                ${detalhes ? `<div class="meta">${esc(detalhes)}</div>` : ""}
+                <div class="trilho"><span style="width:${(v.total / videos[0].total) * 100}%"></span></div>
+              </div>
+            </li>`;
+          }).join("")}</ul>`;
+
+        // 2. Botões mais clicados
+        const botoes = agrupar(cliques, (e) => e.event_name || "sem_nome");
+        $("bloco-botoes").innerHTML = !botoes.length ? vazio("Nenhum clique registrado ainda.") : listaBarras(botoes, legivel);
+
+        // 3. Cliques para contato
+        const contato = agrupar(cliques.filter((c) => String(c.event_name || "").startsWith("contact_")), (e) => e.event_name);
+        $("bloco-contato").innerHTML = !contato.length ? vazio("Ninguém clicou para falar com você ainda.") : listaBarras(contato, nomeCanal);
+
+        // 4. Mensagens recebidas (já vêm das mais recentes para as mais antigas)
+        const leads = noPeriodo(cache.leads);
+        $("bloco-leads").innerHTML = !leads.length ? vazio("Nenhuma mensagem por enquanto.") : `
+          <div class="leads">${leads.map(cartaoLead).join("")}</div>`;
+      }
+
+      function cartaoLead(l) {
+        const origem = l.source === "popup" ? "popup" : "contact";
+        let digitos = String(l.phone || "").replace(/\D/g, "");
+        // Telefone brasileiro sem código do país: acrescenta o 55 para o WhatsApp funcionar
+        if (digitos.length === 10 || digitos.length === 11) digitos = "55" + digitos;
+        const assunto = encodeURIComponent("Seu contato pelo meu portfólio");
+        const campo = (rotulo, valor) => `<dt>${rotulo}</dt><dd>${valor ? esc(valor) : "<span style=\"color:var(--suave)\">não informado</span>"}</dd>`;
+        return `
+          <details class="lead">
+            <summary>
+              <span class="selo ${origem}">${origem}</span>
+              <span class="nome">${esc(l.name || "Sem nome")}</span>
+              <span class="linha2">${esc(dataHora(l.created_at))}${l.email ? " · " + esc(l.email) : ""}</span>
+            </summary>
+            <div class="lead-corpo">
+              <dl>
+                ${campo("Telefone", l.phone)}
+                ${campo("Marca", l.brand)}
+                ${campo("Orçamento", l.budget)}
+              </dl>
+              ${l.message ? `<p class="lead-msg">${esc(l.message)}</p>` : ""}
+              <div class="acoes">
+                ${l.email ? `<a class="acao email" href="mailto:${esc(l.email)}?subject=${assunto}">Responder por e-mail</a>` : ""}
+                ${digitos ? `<a class="acao whats" href="https://wa.me/${digitos}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+              </div>
+            </div>
+          </details>`;
+      }
+
+      function desenharTudo() {
+        desenharPrincipal();
+        desenharPortfolio();
+      }
+
+      // ---------- Abas ----------
+      const sidebar = $("sidebar");
+      const fundo = $("fundo-gaveta");
+      const menuBtn = $("menu-btn");
+
+      function abrirAba(idAba) {
+        document.querySelectorAll(".painel-aba").forEach((p) => (p.hidden = p.id !== idAba));
+        document.querySelectorAll(".aba").forEach((b) => {
+          const ativa = b.dataset.tab === idAba;
+          b.classList.toggle("ativa", ativa);
+          if (ativa) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+          if (ativa) $("titulo-pagina").textContent = b.textContent.trim();
+        });
+        fecharGaveta();
+      }
+      document.querySelectorAll(".aba").forEach((b) => b.addEventListener("click", () => abrirAba(b.dataset.tab)));
+
+      // ---------- Gaveta no celular ----------
+      function abrirGaveta() {
+        sidebar.classList.add("aberta");
+        fundo.hidden = false;
+        menuBtn.setAttribute("aria-expanded", "true");
+        sidebar.querySelector(".aba.ativa").focus();
+      }
+      function fecharGaveta() {
+        if (!sidebar.classList.contains("aberta")) return;
+        sidebar.classList.remove("aberta");
+        fundo.hidden = true;
+        menuBtn.setAttribute("aria-expanded", "false");
+      }
+      menuBtn.addEventListener("click", abrirGaveta);
+      fundo.addEventListener("click", fecharGaveta);
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") fecharGaveta(); });
+
+      // ---------- Filtro de período ----------
+      document.querySelectorAll(".periodo").forEach((b) => b.addEventListener("click", () => {
+        diasPeriodo = Number(b.dataset.dias);
+        document.querySelectorAll(".periodo").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        desenharTudo();
+      }));
+
+      // ---------- Sair ----------
+      $("btn-sair").addEventListener("click", () => Auth.logout());
+
+      // Primeira renderização
+      desenharTudo();
+      abrirAba("aba-principal");
+    })();
+  </script>
+</body>
+</html>
