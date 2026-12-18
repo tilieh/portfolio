@@ -1310,9 +1310,9 @@
       // "porPagina" é quantos vídeos aparecem antes do botão "Mostrar mais vídeos".
       trabalhos: {
         titulo: "Mural de *trabalhos*",
-        intro: "Quase 80 vídeos para marcas de tecnologia, beleza, moda, casa, saúde, gastronomia e muito mais. Escolha um nicho e dê o play.",
+        intro: "Mais de 80 vídeos para marcas de tecnologia, beleza, moda, casa, saúde, gastronomia e muito mais. Escolha um nicho e dê o play.",
         porPagina: 12,
-        nichos: ["Tecnologia", "Beleza", "Haircare", "Moda", "Casa & decor", "Saúde", "Experiências", "Gastronomia e bebidas", "Eletrônicos", "Pet", "YouTube"],
+        nichos: ["Tecnologia", "Beleza", "Haircare", "Moda", "Casa & decor", "Saúde", "Fitness", "Experiências", "Gastronomia e bebidas", "Eletrônicos", "Pet", "YouTube"],
         itens: [
           // Tecnologia
           { marca: "OLX",                 nicho: "Tecnologia", youtube: "https://youtube.com/shorts/LI9ABCzBU3I" },
@@ -1334,12 +1334,13 @@
           { marca: "Bora",                nicho: "Tecnologia", youtube: "https://youtube.com/shorts/m96mn2-VLyQ" },
 
           // Saúde
-          { marca: "Every Fucking Day",   nicho: "Saúde", youtube: "https://youtube.com/shorts/cgilaVFie7o" },
-          { marca: "Fly Pro",             nicho: "Saúde", youtube: "https://youtube.com/shorts/Z4tBYIu87VM" },
-          { marca: "Glyze",               nicho: "Saúde", youtube: "https://youtube.com/shorts/rfG3SNruHaA" },
+          { marca: "Every Fucking Day",   nicho: "Saúde", sub: "Fitness", youtube: "https://youtube.com/shorts/cgilaVFie7o" },
+          { marca: "Fly Pro",             nicho: "Saúde", sub: "Fitness", youtube: "https://youtube.com/shorts/Z4tBYIu87VM" },
+          { marca: "Glyze",               nicho: "Saúde", sub: "Fitness", youtube: "https://youtube.com/shorts/rfG3SNruHaA" },
           { marca: "Apis Brasil",         nicho: "Saúde", youtube: "https://youtube.com/shorts/HtSNXdnUefY" },
           { marca: "+ Life",              nicho: "Saúde", youtube: "https://youtube.com/shorts/RqTmUCM_s98" },
           { marca: "Apis Brasil",         nicho: "Saúde", youtube: "https://youtube.com/shorts/4UWQ1EYBY0Q" },
+          { marca: "Academia",            nicho: "Saúde", sub: "Fitness", youtube: "https://youtube.com/shorts/FwvZtBq7vK8" },
 
           // Beleza
           { marca: "Blu",                 nicho: "Beleza", youtube: "https://youtube.com/shorts/FMdeOyE7UTU" },
@@ -1360,11 +1361,12 @@
           { marca: "Ilike",               nicho: "Beleza", sub: "Haircare", youtube: "https://youtube.com/shorts/xR-zSg08flQ" },
 
           // Eletrônicos
-          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/OLgBqc5bs2Q" },
-          { marca: "Top Viagens",        nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/z-Z0qdbR_6k" },
           { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/gVd-LBJnJZo" },
           { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/TzIId7lvfpA" },
           { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/W9S-61xAmew" },
+          { marca: "Fone de ouvido",      nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/fzmMHdHhbXo" },
+          { marca: "Fancy",               nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/OLgBqc5bs2Q" },
+          { marca: "Top Viagens",        nicho: "Eletrônicos", youtube: "https://youtube.com/shorts/z-Z0qdbR_6k" },
 
           // Experiências
           { marca: "Rústico e Acústico",  nicho: "Experiências", youtube: "https://youtube.com/shorts/cJtkBQruEeU" },
@@ -1391,7 +1393,7 @@
           { marca: "Modelise",            nicho: "Moda", youtube: "https://youtube.com/shorts/GL7Q7LnzYVA" },
           { marca: "La Princesa",         nicho: "Moda", youtube: "https://youtube.com/shorts/bZwQ069V14k" },
           { marca: "Cygnuss",             nicho: "Moda", youtube: "https://youtube.com/shorts/gdjgLloglyM" },
-          { marca: "Grupo de Promoções",  nicho: "Moda", youtube: "https://youtube.com/shorts/0fzn_V-DY-E" },
+          { marca: "Grupo de Promoções",  nicho: "Moda", sub: "Fitness", youtube: "https://youtube.com/shorts/0fzn_V-DY-E" },
           { marca: "Colorido",            nicho: "Moda", youtube: "https://youtube.com/shorts/_ekpIAtsNck" },
           { marca: "M&A Styllus",         nicho: "Moda", youtube: "https://youtube.com/shorts/i8TNlUjeUT4" },
           { marca: "Sleepo",              nicho: "Moda", youtube: "https://youtube.com/shorts/R8p1iYJ9UUs" },
@@ -1407,6 +1409,7 @@
           { marca: "Sofá na Caixa",       nicho: "Casa & decor", youtube: "https://youtube.com/shorts/dAg5JWzVY3Q" },
           { marca: "H2O Purificadores",   nicho: "Casa & decor", youtube: "https://youtube.com/shorts/IbcFffzfNf0" },
           { marca: "Coperalcool",         nicho: "Casa & decor", youtube: "https://youtube.com/shorts/f1qblYcdl0g" },
+          { marca: "Ypê",                 nicho: "Casa & decor", youtube: "https://youtube.com/shorts/T_vmw0dnao0" },
 
           // Pet
           { marca: "Petsqué",             nicho: "Pet", youtube: "https://youtube.com/shorts/zluee6xLfxM" },
@@ -1476,7 +1479,7 @@
           { valor: 3.9,  casas: 1, antes: "+", depois: "M", legenda: "de visualizações em um único reels orgânico" },
           { valor: 1.1,  casas: 1, antes: "+", depois: "M", legenda: "de impressões em uma campanha de mídia paga" },
           { valor: 2.27, casas: 2, antes: "",  depois: "%", legenda: "de CTR de link em anúncio" },
-          { valor: 9,    casas: 0, antes: "",  depois: "",  legenda: "nichos atendidos, de tecnologia a pet" }
+          { valor: 10,   casas: 0, antes: "",  depois: "",  legenda: "nichos atendidos, de tecnologia a pet" }
         ],
         // Resultados reais de campanha.
         resultados: [
@@ -1585,10 +1588,10 @@
 
       trabalhos: {
         titulo: "Video *wall*",
-        intro: "Nearly 80 videos for brands in tech, beauty, fashion, home, health, food and much more. Pick a niche and hit play.",
+        intro: "More than 80 videos for brands in tech, beauty, fashion, home, health, food and much more. Pick a niche and hit play.",
         // nome de cada nicho em inglês (os filtros continuam funcionando igual)
         nomesNichos: {
-          "Tecnologia": "Tech", "Beleza": "Beauty", "Haircare": "Haircare", "Moda": "Fashion",
+          "Tecnologia": "Tech", "Beleza": "Beauty", "Haircare": "Haircare", "Moda": "Fashion", "Fitness": "Fitness",
           "Casa & decor": "Home & decor", "Saúde": "Health", "Experiências": "Experiences",
           "Gastronomia e bebidas": "Food & drinks", "Eletrônicos": "Electronics", "Pet": "Pets", "YouTube": "YouTube"
         }
