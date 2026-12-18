@@ -13,6 +13,7 @@
   <!-- Supabase pelo CDN e depois a autenticação compartilhada -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="auth.js"></script>
+  <script src="marcas.js"></script>
 
   <style>
     /* ===== Design system ===== */
@@ -228,6 +229,78 @@
     .acao.whats { background: var(--verde); color: var(--branco); }
     .acao.whats:hover { background: #22603D; }
 
+    /* ===== Aba Marcas ===== */
+    .numero .valor-medio { font-size: clamp(1.3rem, 2.2vw, 1.75rem); overflow-wrap: anywhere; }
+    .lembrete {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+      background: var(--coral-claro); border: 1px solid #F1CFC1; border-radius: var(--raio-m);
+      padding: 14px 18px; margin-bottom: 18px; font-weight: 600;
+    }
+    .lembrete p { margin: 0; }
+    .marcas-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      border: 1px solid var(--borda); background: var(--branco); color: var(--grafite);
+      border-radius: 999px; padding: 8px 14px; font-weight: 600; font-size: 0.86rem; cursor: pointer;
+    }
+    .chip small { color: var(--suave); font-size: 0.78rem; }
+    .chip:hover { border-color: var(--grafite); }
+    .chip[aria-pressed="true"] { background: var(--grafite); border-color: var(--grafite); color: var(--branco); }
+    .chip[aria-pressed="true"] small { color: #CFC8BF; }
+    .marcas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+    .marcas-lista .vazio { grid-column: 1 / -1; }
+    .marca-card {
+      background: var(--branco); border: 1px solid var(--borda); border-radius: var(--raio-m);
+      box-shadow: var(--sombra); padding: 18px 20px; min-width: 0;
+    }
+    .marca-card.etapa-perdida { opacity: 0.72; }
+    .marca-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .marca-topo > div { min-width: 0; }
+    .marca-card h3 { font-size: 1.2rem; overflow-wrap: anywhere; }
+    .marca-meta { color: var(--suave); font-size: 0.82rem; margin: 4px 0 0; overflow-wrap: anywhere; }
+    .campo-etapa {
+      flex-shrink: 0; max-width: 160px; font: 600 0.84rem var(--sans); color: var(--grafite);
+      background: var(--creme); border: 1px solid var(--borda); border-radius: 10px; padding: 8px 10px; cursor: pointer;
+    }
+    .etapa-nova .campo-etapa { background: var(--coral-claro); color: var(--coral-escuro); }
+    .etapa-fechada .campo-etapa { background: #E9F4EE; color: var(--verde); }
+    .marca-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; }
+    .retorno { font-size: 0.82rem; font-weight: 600; color: var(--suave); }
+    .retorno.atrasado { background: #FBEDEB; color: var(--vermelho); border-radius: 999px; padding: 4px 10px; }
+    .marca-msg { margin-top: 12px; }
+    .marca-msg summary { cursor: pointer; font-size: 0.86rem; font-weight: 600; color: var(--coral-escuro); }
+    .marca-msg .lead-msg { margin: 10px 0 0; }
+    .marca-notas { margin: 12px 0 0; font-size: 0.9rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .marca-card .acoes { margin-top: 16px; }
+    button.acao { border: 0; cursor: pointer; }
+    .acao.neutra { background: var(--creme); color: var(--grafite); }
+    .acao.neutra:hover { background: var(--borda); }
+    .acao.principal { background: var(--coral); color: var(--branco); }
+    .acao.principal:hover { background: var(--coral-escuro); }
+    .acao.perigo { background: transparent; color: var(--vermelho); margin-right: auto; }
+    .marca-dialogo {
+      width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      border: 0; border-radius: var(--raio-g); padding: clamp(20px, 4vw, 30px); color: var(--grafite);
+    }
+    .marca-dialogo::backdrop { background: rgba(26, 24, 22, 0.5); }
+    .marca-dialogo h2 { font-size: 1.5rem; margin-bottom: 18px; overflow-wrap: anywhere; }
+    .marca-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .marca-campos .largo { grid-column: 1 / -1; }
+    .marca-campos label, .gerador label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 5px; }
+    .marca-campos input, .marca-campos select, .marca-campos textarea, .gerador input {
+      width: 100%; font: 400 1rem/1.4 var(--sans); color: var(--grafite);
+      background: var(--creme); border: 1.5px solid var(--borda); border-radius: var(--raio-p); padding: 11px 12px;
+    }
+    .marca-campos textarea { min-height: 90px; resize: vertical; }
+
+    /* ===== Origem das visitas ===== */
+    .gerador { background: var(--creme); border-radius: var(--raio-m); padding: 16px; margin-bottom: 18px; }
+    .gerador .linha { display: flex; gap: 10px; }
+    .gerador .acao { flex-shrink: 0; white-space: nowrap; }
+    .gerador input { background: var(--branco); min-width: 0; }
+    .gerador-link { margin: 10px 0 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+    .item-barra .meta { color: var(--suave); font-size: 0.8rem; margin-bottom: 6px; }
+
     /* ===== Celular: menu vira gaveta ===== */
     .fundo-gaveta { position: fixed; inset: 0; background: rgba(26, 24, 22, 0.4); z-index: 40; }
     @media (max-width: 900px) {
@@ -241,6 +314,11 @@
       .periodos { width: 100%; }
       .periodo { flex: 1; padding: 8px 6px; }
       .numeros { grid-template-columns: 1fr 1fr; }
+      .marca-campos { grid-template-columns: 1fr; }
+      .numero { padding: 16px; }
+      .numero .valor.valor-medio { font-size: 1.2rem; }
+      .chips { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 4px; }
+      .chip { flex-shrink: 0; }
       .numero .valor { font-size: 2rem; }
       .numero.destaque { grid-column: 1 / -1; }
       .dias span:nth-child(even) { visibility: hidden; }
@@ -261,6 +339,10 @@
       <button type="button" class="aba" data-tab="aba-portfolio">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg>
         Portfólio
+      </button>
+      <button type="button" class="aba" data-tab="aba-marcas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18"/></svg>
+        Marcas
       </button>
     </nav>
     <div class="sidebar-rodape">
@@ -294,6 +376,11 @@
     <section id="aba-principal" class="painel-aba" aria-labelledby="titulo-pagina" hidden>
       <p class="saudacao">Olá! Aqui estão os números do seu portfólio.</p>
 
+      <div class="lembrete" id="lembrete-retorno" hidden>
+        <p id="lembrete-texto"></p>
+        <button type="button" class="acao principal" id="lembrete-ver">Ver marcas</button>
+      </div>
+
       <div class="numeros">
         <div class="numero destaque"><span class="rotulo">Visitas</span><span class="valor" id="n-visitas">0</span></div>
         <div class="numero"><span class="rotulo">Visitantes únicos</span><span class="valor" id="n-unicos">0</span></div>
@@ -320,6 +407,24 @@
     <!-- ABA 2: Portfólio -->
     <section id="aba-portfolio" class="painel-aba" aria-labelledby="titulo-pagina" hidden>
       <div class="grade-portfolio">
+        <div class="cartao">
+          <h2>De onde vêm as visitas</h2>
+          <p class="desc">O lugar em que a pessoa estava antes de abrir o seu portfólio.</p>
+          <div id="bloco-origens"></div>
+        </div>
+        <div class="cartao">
+          <h2>Links por marca</h2>
+          <p class="desc">Crie um link para cada marca e veja aqui se ele foi aberto.</p>
+          <form class="gerador" id="gerador">
+            <label for="gerador-nome">Nome da marca</label>
+            <div class="linha">
+              <input id="gerador-nome" type="text" maxlength="60" autocomplete="off">
+              <button type="submit" class="acao principal">Copiar link</button>
+            </div>
+            <p class="gerador-link" id="gerador-link" role="status"></p>
+          </form>
+          <div id="bloco-links"></div>
+        </div>
         <div class="cartao largo">
           <h2>Vídeos mais vistos</h2>
           <p class="desc">Quantas vezes cada vídeo do mural recebeu play.</p>
@@ -342,7 +447,49 @@
         </div>
       </div>
     </section>
+
+    <!-- ABA 3: Marcas -->
+    <section id="aba-marcas" class="painel-aba" aria-labelledby="titulo-pagina" hidden>
+      <div class="faixa erro" id="marcas-erro" role="alert" hidden></div>
+      <div class="numeros" id="marcas-resumo"></div>
+      <div class="marcas-barra">
+        <div class="chips" id="marcas-filtros" role="group" aria-label="Filtrar por etapa"></div>
+        <button type="button" class="acao principal" id="marca-nova">+ Nova marca</button>
+      </div>
+      <div class="marcas-lista" id="marcas-lista"></div>
+    </section>
   </main>
+
+  <dialog class="marca-dialogo" id="marca-dialogo" aria-labelledby="marca-form-titulo">
+    <form id="marca-form" novalidate>
+      <h2 id="marca-form-titulo">Nova marca</h2>
+      <div class="faixa erro" id="marca-form-erro" role="alert" hidden></div>
+      <div class="marca-campos">
+        <div><label for="m-brand">Marca</label><input id="m-brand" name="brand" maxlength="120" autocomplete="off"></div>
+        <div><label for="m-name">Nome do contato</label><input id="m-name" name="name" maxlength="120" autocomplete="off"></div>
+        <div><label for="m-phone">WhatsApp</label><input id="m-phone" name="phone" type="tel" maxlength="40" autocomplete="off"></div>
+        <div><label for="m-email">E-mail</label><input id="m-email" name="email" type="email" maxlength="200" autocomplete="off"></div>
+        <div><label for="m-status">Etapa</label>
+          <select id="m-status" name="status">
+            <option value="nova">Nova</option><option value="respondida">Respondida</option>
+            <option value="proposta">Proposta enviada</option><option value="fechada">Fechada</option><option value="perdida">Perdida</option>
+          </select></div>
+        <div id="campo-canal"><label for="m-source">Por onde chegou</label>
+          <select id="m-source" name="source">
+            <option value="whatsapp">WhatsApp</option><option value="instagram">Instagram</option><option value="email">E-mail</option>
+            <option value="indicacao">Indicação</option><option value="outro">Outro</option>
+          </select></div>
+        <div><label for="m-value">Valor da proposta (R$)</label><input id="m-value" name="value" inputmode="decimal" placeholder="1.500,00" autocomplete="off"></div>
+        <div><label for="m-follow">Retornar em</label><input id="m-follow" name="follow_up" type="date"></div>
+        <div class="largo"><label for="m-notes">Anotações</label><textarea id="m-notes" name="notes" maxlength="4000"></textarea></div>
+      </div>
+      <div class="acoes">
+        <button type="button" class="acao perigo" id="marca-excluir" hidden>Excluir</button>
+        <button type="button" class="acao neutra" id="marca-cancelar">Cancelar</button>
+        <button type="submit" class="acao principal" id="marca-salvar">Salvar</button>
+      </div>
+    </form>
+  </dialog>
 
   <script>
     (async function () {
@@ -439,10 +586,13 @@
         return lista.filter((l) => new Date(l.created_at).getTime() >= desde);
       }
 
+      // Mensagens do formulário (as marcas cadastradas à mão ficam só na aba Marcas)
+      const veioDoSite = (l) => !l.source || l.source === "contact" || l.source === "popup";
+
       // ---------- Aba Menu Principal ----------
       function desenharPrincipal() {
         const eventos = noPeriodo(cache.eventos);
-        const leads = noPeriodo(cache.leads);
+        const leads = noPeriodo(cache.leads).filter(veioDoSite);
         const visitas = eventos.filter((e) => e.event_type === "page_view");
         const cliques = eventos.filter((e) => e.event_type === "button_click");
         const videos = eventos.filter((e) => e.event_type === "video_view");
@@ -538,7 +688,7 @@
         $("bloco-contato").innerHTML = !contato.length ? vazio("Ninguém clicou para falar com você ainda.") : listaBarras(contato, nomeCanal);
 
         // 4. Mensagens recebidas (já vêm das mais recentes para as mais antigas)
-        const leads = noPeriodo(cache.leads);
+        const leads = noPeriodo(cache.leads).filter(veioDoSite);
         $("bloco-leads").innerHTML = !leads.length ? vazio("Nenhuma mensagem por enquanto.") : `
           <div class="leads">${leads.map(cartaoLead).join("")}</div>`;
       }
@@ -565,6 +715,7 @@
               </dl>
               ${l.message ? `<p class="lead-msg">${esc(l.message)}</p>` : ""}
               <div class="acoes">
+                <button type="button" class="acao neutra" data-editar="${esc(l.id)}">Acompanhar</button>
                 ${l.email ? `<a class="acao email" href="mailto:${esc(l.email)}?subject=${assunto}">Responder por e-mail</a>` : ""}
                 ${digitos ? `<a class="acao whats" href="https://wa.me/${digitos}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
               </div>
@@ -572,9 +723,43 @@
           </details>`;
       }
 
+      // ---------- Origem das visitas e links por marca ----------
+      function desenharOrigens() {
+        const eventos = noPeriodo(cache.eventos);
+        const visitas = eventos.filter((e) => e.event_type === "page_view");
+        const origens = agrupar(visitas, (e) => (e.metadata && e.metadata.source) || "Sem registro");
+        $("bloco-origens").innerHTML = origens.length ? listaBarras(origens, (n) => n) : vazio("Nenhuma visita registrada ainda.");
+
+        const links = agrupar(visitas.filter((e) => e.metadata && e.metadata.campaign), (e) => e.metadata.campaign);
+        $("bloco-links").innerHTML = !links.length ? vazio("Nenhum link de marca foi aberto ainda.") : `
+          <ul class="lista">${links.map((g) => {
+            const contatos = eventos.filter((e) => e.event_type === "button_click" && e.metadata && e.metadata.campaign === g.chave
+              && String(e.event_name || "").startsWith("contact_")).length;
+            const ultima = g.itens.reduce((m, e) => (new Date(e.created_at) > new Date(m) ? e.created_at : m), g.itens[0].created_at);
+            return `<li class="item-barra">
+              <div class="cabeca"><span>${esc(legivel(g.chave.replace(/-/g, " ")))}</span><strong>${num(g.total)} ${g.total === 1 ? "visita" : "visitas"}</strong></div>
+              <div class="meta">Última em ${esc(dataHora(ultima))} · ${num(contatos)} ${contatos === 1 ? "clique" : "cliques"} em contato</div>
+            </li>`;
+          }).join("")}</ul>`;
+      }
+
+      $("gerador").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const codigo = $("gerador-nome").value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if (!codigo) { $("gerador-link").textContent = "Escreva o nome da marca."; return; }
+        const link = "https://portfolio.tilieharnoni.com.br/?de=" + codigo;
+        $("gerador-link").textContent = "Copie o link: " + link;
+        try { await navigator.clipboard.writeText(link); $("gerador-link").textContent = "Link copiado: " + link; } catch (erro) {}
+      });
+
+      const marcas = window.iniciarMarcas({ sb, cache, esc, num, aoMudar: () => desenharTudo() });
+
       function desenharTudo() {
         desenharPrincipal();
         desenharPortfolio();
+        desenharOrigens();
+        marcas.desenhar();
       }
 
       // ---------- Abas ----------
@@ -590,8 +775,11 @@
           if (ativa) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
           if (ativa) $("titulo-pagina").textContent = b.textContent.trim();
         });
+        // a aba Marcas mostra sempre tudo, sem filtro de período
+        document.querySelector(".periodos").hidden = idAba === "aba-marcas";
         fecharGaveta();
       }
+      $("lembrete-ver").addEventListener("click", () => { marcas.mostrarRetornos(); abrirAba("aba-marcas"); });
       document.querySelectorAll(".aba").forEach((b) => b.addEventListener("click", () => abrirAba(b.dataset.tab)));
 
       // ---------- Gaveta no celular ----------

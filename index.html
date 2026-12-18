@@ -1128,7 +1128,7 @@
               <textarea id="f-mensagem" name="mensagem" required placeholder="Qual é o produto, o objetivo da campanha e o prazo?" data-i18n-ph="formPlaceholder"></textarea>
             </div>
             <button type="submit" class="btn" data-i18n="formEnviar">Enviar mensagem</button>
-            <p class="aviso-dados" data-i18n="formDados">Seus dados ficam guardados só para eu responder você.</p>
+            <p class="aviso-dados" data-i18n="formDados">Seus dados ficam guardados só para eu responder e acompanhar o seu contato.</p>
             <p class="status" id="status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -1145,7 +1145,7 @@
       </div>
       <div class="rodape-base">
         <p id="direitos"></p>
-        <p data-i18n="avisoVisitas">Este site conta visitas e cliques sem identificar você.</p>
+        <p data-i18n="avisoVisitas">Este site registra visitas, cliques e por onde você chegou.</p>
         <p><a href="#capa" data-i18n="voltarTopo">Voltar ao topo ↑</a></p>
       </div>
     </div>
@@ -1700,8 +1700,8 @@
         subResultados: "Resultados de <em>campanha</em>", subDepoimentos: "O que as marcas <em>dizem</em>",
         formTitulo: "Me conta sobre a sua <em>marca</em>", formNome: "Seu nome", formEmail: "Seu e-mail",
         formMensagem: "Mensagem", formPlaceholder: "Qual é o produto, o objetivo da campanha e o prazo?",
-        formDados: "Seus dados ficam guardados só para eu responder você.",
-        avisoVisitas: "Este site conta visitas e cliques sem identificar você.",
+        formDados: "Seus dados ficam guardados só para eu responder e acompanhar o seu contato.",
+        avisoVisitas: "Este site registra visitas, cliques e por onde você chegou.",
         formEnviar: "Enviar mensagem", formErro: "Preencha nome, um e-mail válido e a mensagem, por favor.",
         formOk: "Prontinho! Seu aplicativo de e-mail foi aberto com a mensagem preenchida. É só clicar em enviar.",
         saudacaoEmail: "Olá, Tilieh!", redesAria: "Redes sociais", voltarTopo: "Voltar ao topo ↑",
@@ -1728,8 +1728,8 @@
         subResultados: "Campaign <em>results</em>", subDepoimentos: "What brands <em>say</em>",
         formTitulo: "Tell me about your <em>brand</em>", formNome: "Your name", formEmail: "Your email",
         formMensagem: "Message", formPlaceholder: "What's the product, the campaign goal and the deadline?",
-        formDados: "Your details are stored only so I can reply to you.",
-        avisoVisitas: "This site counts visits and clicks without identifying you.",
+        formDados: "Your details are stored only so I can reply and follow up with you.",
+        avisoVisitas: "This site records visits, clicks and how you got here.",
         formEnviar: "Send message", formErro: "Please fill in your name, a valid email and the message.",
         formOk: "All set! Your email app opened with the message filled in. Just hit send.",
         saudacaoEmail: "Hi Tilieh,", redesAria: "Social media", voltarTopo: "Back to top ↑",
@@ -2169,7 +2169,7 @@
       const email = form.email.value.trim();
       const mensagem = form.mensagem.value.trim();
       registrar("button_click", "contact_form");
-      enviarAoPainel("registrar_mensagem", { p_nome: nome, p_email: email, p_mensagem: mensagem });
+      enviarAoPainel("registrar_mensagem", { p_nome: nome, p_email: email, p_mensagem: mensagem, p_origem: ORIGEM.campaign ? `${ORIGEM.source} (link ${ORIGEM.campaign})` : ORIGEM.source });
       const corpo = `${TX.saudacaoEmail}\n\n${mensagem}\n\n${nome}\n${email}`;
       window.location.href = `mailto:${P.email}?subject=${encodeURIComponent(CONFIG.contato.assuntoEmail + ": " + nome)}&body=${encodeURIComponent(corpo)}`;
       status.style.color = "";
@@ -2285,9 +2285,42 @@
 
     function registrar(tipo, nome, meta) {
       enviarAoPainel("registrar_evento", {
-        p_tipo: tipo, p_nome: nome || null, p_sessao: idVisitante(), p_pagina: location.pathname, p_meta: meta || {}
+        p_tipo: tipo, p_nome: nome || null, p_sessao: idVisitante(), p_pagina: location.pathname, p_meta: { ...meta, ...ORIGEM }
       });
     }
+
+    // De onde a pessoa veio: link com ?de=nome-da-marca, site anterior ou aplicativo
+    function descobrirOrigem() {
+      const parametros = new URLSearchParams(location.search);
+      const campanha = (parametros.get("de") || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+      let site = "";
+      try { site = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+      if (site === location.hostname) site = "";
+      const conhecidos = [
+        [/(^|\.)instagram\.com$/, "Instagram"], [/(^|\.)tiktok\.com$/, "TikTok"], [/(^|\.)google\.[a-z.]+$/, "Google"],
+        [/(^|\.)(youtube\.com|youtu\.be)$/, "YouTube"], [/(^|\.)(facebook\.com|fb\.com)$/, "Facebook"],
+        [/(^|\.)(whatsapp\.com|wa\.me)$/, "WhatsApp"], [/(^|\.)(linkedin\.com|lnkd\.in)$/, "LinkedIn"], [/(^|\.)bing\.com$/, "Bing"]
+      ];
+      const achado = conhecidos.find(([regra]) => regra.test(site));
+      let origem = achado ? achado[1] : site;
+      if (!origem && /Instagram/i.test(navigator.userAgent)) origem = "Instagram";
+      if (!origem && /musical_ly|BytedanceWebview|TikTok/i.test(navigator.userAgent)) origem = "TikTok";
+      if (!origem) origem = campanha ? "Link de marca" : "Direto";
+      return campanha ? { source: origem, campaign: campanha } : { source: origem };
+    }
+
+    // A origem vale para a aba inteira, mesmo depois de recarregar ou trocar o idioma
+    const ORIGEM = (function () {
+      const nova = descobrirOrigem();
+      try {
+        const salva = JSON.parse(sessionStorage.getItem("origem") || "null");
+        if (salva && (!nova.campaign || nova.campaign === salva.campaign)) return salva;
+        sessionStorage.setItem("origem", JSON.stringify(nova));
+        if (salva) sessionStorage.removeItem("visita"); // abriu o link de outra marca na mesma aba: conta como visita nova
+      } catch (e) {}
+      return nova;
+    })();
 
     // Uma visita por aba aberta: recarregar ou trocar o idioma não conta de novo
     (function () {
